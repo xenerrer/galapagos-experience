@@ -294,3 +294,7 @@ section,header{position:relative}
 #trilha .leaf-l{z-index:80;left:-9vw;top:-9vw;width:clamp(300px,34vw,660px)}
 #trilha .leaf-r{z-index:80;right:-9vw;bottom:-9vw;width:clamp(280px,32vw,620px)}
 @media(max-width:700px){#trilha .leaf-l{left:-14vw;top:-12vw;width:52vw}#trilha .leaf-r{right:-14vw;bottom:-14vw;width:50vw}}
+html{overflow-x:clip}
+.conn{width:fit-content;max-width:100%;margin-inline:auto;padding-left:0;text-align:left}
+.conn .c{margin-top:-.28em;text-align:right}
+.conn .a{max-width:none}
