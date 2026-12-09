@@ -89,7 +89,13 @@ function place(q,len){var L=len*q,a=p.getPointAtLength(L),ang=window.__ang(p,len
 pl.style.left=(a.x/vb.width*100)+'%';pl.style.top=(a.y/vb.height*100)+'%';pl.style.transform='translate(-50%,-50%) rotate('+(ang+45)+'deg)'}
 place(0,p.getTotalLength());window.__route(p,'.trw','top 80%','top+=45% 40%',place)})();
 
-(function(){var p=document.getElementById('pathZ');if(!p||!window.__route)return;window.__route(p,'#zona','top 80%','top 45%');var p2=document.getElementById('pathZ2');if(p2)window.__route(p2,'#zona','top 45%','top 20%')})();
+(function(){var p1=document.getElementById('pathZ'),p2=document.getElementById('pathZ2');if(!p1||!p2||!window.gsap||!window.__drawable)return;
+var ps=[].slice.call(document.querySelectorAll('#zona p.cr'));
+var t1=ps.filter(function(e){return /Três dias/.test(e.textContent)})[0],t3=ps.filter(function(e){return /Dormindo/.test(e.textContent)})[0];if(!t1||!t3)return;
+var c1=window.__drawable(p1),c2=window.__drawable(p2);gsap.set([c1,c2],{strokeDashoffset:1});
+function top(e){return e.getBoundingClientRect().top+window.scrollY}
+var tl=gsap.timeline({scrollTrigger:{start:function(){return top(document.getElementById('zona'))-innerHeight*.85},end:function(){return top(t3)-innerHeight*.88},scrub:.6,invalidateOnRefresh:true}});
+tl.to(c1,{strokeDashoffset:0,ease:'none',duration:.6}).to(c2,{strokeDashoffset:0,ease:'none',duration:.4});})();
 
 (function(){var p=document.getElementById('pathF'),pl=document.getElementById('planeF');if(!p||!pl||!window.gsap)return;
 function place(q,len){var L=len*q,a=p.getPointAtLength(L),ang=window.__ang(p,len,L);
