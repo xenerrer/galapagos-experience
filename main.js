@@ -7,7 +7,7 @@ $$('video[data-src]').forEach(function(v){var s=v.getAttribute('data-src');if(s)
 if(reduce||!window.gsap||!window.ScrollTrigger){$$('.vframe').forEach(function(f){f.style.clipPath='none'});return}
 gsap.registerPlugin(ScrollTrigger);
 var lenis=null;
-if(window.Lenis){lenis=new Lenis({duration:1.15,easing:function(t){return 1-Math.pow(1-t,4)},smoothWheel:true});
+if(window.Lenis){lenis=new Lenis({lerp:0.075,wheelMultiplier:0.95,smoothWheel:true,syncTouch:false,anchors:false});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;var el=document.querySelector(h);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:-20,duration:1.6})});
 lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
 // progress
 var bar=$('.prog i');ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){bar.style.transform='scaleX('+s.progress+')'}});
