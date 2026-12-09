@@ -357,3 +357,9 @@ p.sm{text-wrap:balance}
 .pair .sq{font-size:clamp(22px,3.8cqw,44px)}
 .pair .sq .cic{width:clamp(56px,9cqw,104px)}
 @media(max-width:700px){.pair .sq{font-size:clamp(16px,4.6cqw,24px)}.pair .sq .cic{width:clamp(36px,10cqw,56px)}}
+#falls .in:before{display:none!important;content:none!important}
+#zona p.cr,#zona .reconw,#zona .abs.cr{z-index:8!important}#zona .fgm{z-index:4!important}#zona .fg:not(.fgm){z-index:5!important}
+
+.bubble2.hold{opacity:0!important;transform:scale(.9)!important;transition:opacity .5s ease,transform .5s ease!important}
+.bubble2.hold.on{opacity:1!important;transform:none!important}
+.roadsec .plant{bottom:-1vw;right:-1vw}
