@@ -329,3 +329,5 @@ p.sm{text-wrap:balance}
 .realst .cardA,.realst .cardB{box-shadow:0 1px 0 rgba(11,51,49,.06),0 18px 40px -22px rgba(11,51,49,.35)}.realst .cardA{background:#F1C25F}.realst .cardB{background:var(--orange)}
 .realst .cardA,.realst .cardB{border-radius:clamp(18px,3.4cqw,32px)}
 .logos img{height:clamp(32px,4.8cqw,48px)}
+
+.md.center{max-width:min(720px,100%);margin-inline:auto}
