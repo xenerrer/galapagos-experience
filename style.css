@@ -371,3 +371,9 @@ p.sm{text-wrap:balance}
 #acredita:before{display:none!important}
 #acredita{padding-top:clamp(30px,5vw,80px)!important}
 .fadewhite{display:none!important}
+#zona p.cvt{z-index:3!important}
+
+.cloudsec{position:relative;background:#050505!important}
+.cloudsec .stage .frame{-webkit-mask-image:none!important;mask-image:none!important}
+.cloudsec .stage:before{display:none!important}
+.cloudband{position:absolute;left:0;top:-1px;width:100%;height:auto;z-index:4;pointer-events:none;display:block}
