@@ -298,3 +298,6 @@ html{overflow-x:clip}
 .conn{width:fit-content;max-width:100%;margin-inline:auto;padding-left:0;text-align:left}
 .conn .c{margin-top:-.28em;text-align:right}
 .conn .a{max-width:none}
+#falls .frame:before{height:30%;background:linear-gradient(180deg,#002D30 0,rgba(0,45,48,.92) 14%,rgba(0,45,48,.7) 38%,rgba(0,45,48,.32) 66%,rgba(0,45,48,0) 100%)}
+#falls .frame:after{height:32%;background:linear-gradient(180deg,rgba(0,45,48,0) 0,rgba(0,45,48,.3) 34%,rgba(0,45,48,.68) 62%,rgba(0,45,48,.92) 84%,#002D30 100%)}
+.cloud-a,.cloud-b,.cloud-c{filter:blur(2px)}
