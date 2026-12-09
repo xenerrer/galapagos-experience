@@ -1,7 +1,7 @@
 /* Galapagos Experience - carrega o conteudo editado (textos, imagens, link do botao) */
 (function(){
 var SB='https://tgfblejuizlvyyhozjkx.supabase.co',K='sb_publishable_FNnmNqiN7x6U2p_QAiRe9Q_d9T7vMr9';
-var OK_TAGS={B:1,I:1,EM:1,STRONG:1,BR:1,SPAN:1,U:1};
+var OK_TAGS={B:1,I:1,EM:1,STRONG:1,BR:1,SPAN:1,U:1,SMALL:1,SUP:1,SUB:1};
 function clean(html){
   var d=document.createElement('div');d.innerHTML=String(html==null?'':html);
   (function walk(n){
@@ -14,7 +14,7 @@ function clean(html){
         n.removeChild(c);return;
       }
       Array.prototype.slice.call(c.attributes).forEach(function(a){
-        if(!(c.tagName==='SPAN'&&a.name==='class'&&/^light$/.test(a.value)))c.removeAttribute(a.name);
+        var okc=a.name==='class'&&/^[a-z0-9_ -]{1,40}$/i.test(a.value);var okd=a.name==='data-to'&&c.tagName==='SPAN'&&/^[0-9]{1,7}$/.test(a.value);if(!okc&&!okd)c.removeAttribute(a.name);
       });
     });
   })(d);
