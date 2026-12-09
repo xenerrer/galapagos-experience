@@ -393,3 +393,9 @@ p.sm{text-wrap:balance}
 .cloudsec .stage:before{display:block!important;content:"";position:absolute;left:0;right:0;top:0;height:15vw;background:linear-gradient(180deg,#050505 0,rgba(5,5,5,.78) 30%,rgba(5,5,5,.3) 65%,rgba(5,5,5,0) 100%);z-index:2;pointer-events:none}
 .cloudsec .stage{padding-top:9vw!important}
 .roadsec .plant{z-index:100!important;width:min(26vw,420px)!important;right:-2vw!important;bottom:-2vw!important}
+.cloudsec .stage:before{top:-6px!important;height:calc(16vw + 6px)!important;background:linear-gradient(180deg,#050505 0,#050505 14%,rgba(5,5,5,.82) 34%,rgba(5,5,5,.35) 66%,rgba(5,5,5,0) 100%)!important;z-index:5!important}
+.cloudband{top:2px!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 20%,#000 70%)!important;mask-image:linear-gradient(180deg,transparent 0,transparent 20%,#000 70%)!important}
+.cloudsec{margin-top:-2px}
+
+.roadsec .stage{position:relative}
+.roadsec .stage:before{content:"";position:absolute;left:0;right:0;top:0;height:28vw;background:linear-gradient(180deg,#e3e9f0 0,#e3e9f0 22%,rgba(227,233,240,.72) 52%,rgba(227,233,240,.28) 78%,rgba(227,233,240,0) 100%);z-index:2;pointer-events:none}
