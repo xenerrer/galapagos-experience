@@ -307,3 +307,21 @@ html{overflow-x:clip}
 .realst .plane.dk,.realst .plane.dk svg{color:#0B3331;stroke:#0B3331}
 .rkf{width:100vw;max-width:none}
 @media(min-width:1500px){.realst .in{width:100%;max-width:none}}
+#convite,.brown{background:#020202!important}
+.rkf:after{background:linear-gradient(rgba(2,2,2,0),#020202)}
+
+.trw{position:relative}.trw>.sq-path{display:block}.trroute{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.trw .plane{z-index:4;width:clamp(26px,4.2cqw,44px)}.trw .transf,.trw .tri{position:relative;z-index:1}
+.cloudsec{background:linear-gradient(180deg,#050505 0,#050505 5%,#cfd6df 22%,#e3e9f0 100%)}
+.cloudsec .stage{background:transparent}
+.cloudsec .stage .frame{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 10%,#000 26%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 10%,#000 26%,#000 84%,transparent 100%)}
+.cloudsec .stage .frame:after{display:none}
+.cloudsec .stage:before{content:"";position:absolute;left:0;right:0;top:0;height:18%;z-index:2;pointer-events:none;background:radial-gradient(ellipse 14% 60% at 8% 0,#050505 60%,transparent 100%),radial-gradient(ellipse 18% 75% at 30% 0,#050505 55%,transparent 100%),radial-gradient(ellipse 12% 55% at 52% 0,#050505 60%,transparent 100%),radial-gradient(ellipse 20% 80% at 74% 0,#050505 55%,transparent 100%),radial-gradient(ellipse 14% 60% at 94% 0,#050505 60%,transparent 100%);filter:blur(10px)}
+
+.roadsec .stage{background:linear-gradient(#e3e9f0 0,#e3e9f0 22%,var(--teal) 70%)}
+.roadsec .bg.sky{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 48%);mask-image:linear-gradient(180deg,transparent 0,#000 48%)}
+
+p.sm{text-wrap:balance}
+.grain{inset:0;width:100%;height:100%;opacity:.15;mix-blend-mode:normal;background-image:url(img/noise.gif);background-size:256px 256px;background-repeat:repeat;animation:none!important;transform:none!important}
+
+.bub-w .sq-path.static{overflow:visible}.bub-w{overflow:visible}
