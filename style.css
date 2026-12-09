@@ -383,3 +383,7 @@ p.sm{text-wrap:balance}
 .grain{opacity:.0375!important}
 .cloudsec .stage{padding-top:14vw!important}
 .cloudband{z-index:2}
+.cloudsec{background:#e3e9f0!important}
+.cloudsec .stage .frame{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)!important}
+.roadsec .bg.sky{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 60%)!important}
+.roadsec .stage{background:linear-gradient(#e3e9f0 0,#e3e9f0 30%,var(--teal) 75%)!important}
