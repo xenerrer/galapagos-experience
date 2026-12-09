@@ -363,3 +363,11 @@ p.sm{text-wrap:balance}
 .bubble2.hold{opacity:0!important;transform:scale(.9)!important;transition:opacity .5s ease,transform .5s ease!important}
 .bubble2.hold.on{opacity:1!important;transform:none!important}
 .roadsec .plant{bottom:-1vw;right:-1vw}
+.leaf-b{right:calc(min(44vw,560px) / -3)!important}
+#convite,.brown{background:#000!important}
+.rkf:after{background:linear-gradient(rgba(0,0,0,0),#000)}
+
+.mtnwide{display:block;width:100vw;max-width:none;position:relative;left:50%;transform:translateX(-50%);margin:0 0 -2px;z-index:3;pointer-events:none}
+#acredita:before{display:none!important}
+#acredita{padding-top:clamp(30px,5vw,80px)!important}
+.fadewhite{display:none!important}
