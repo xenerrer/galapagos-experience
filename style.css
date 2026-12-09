@@ -331,3 +331,4 @@ p.sm{text-wrap:balance}
 .logos img{height:clamp(32px,4.8cqw,48px)}
 
 .md.center{max-width:min(720px,100%);margin-inline:auto}
+#falls .frame:before,#falls .frame:after{display:none!important;content:none!important;background:none!important}
