@@ -46,9 +46,6 @@ ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){gs
 el.textContent='0'});
 // (re)conexão
 gsap.fromTo('.recon span',{yPercent:42,autoAlpha:0},{yPercent:0,autoAlpha:1,ease:'none',scrollTrigger:{trigger:'.recon',start:'top 105%',end:'top 55%',scrub:true}});
-// video band expands
-gsap.to('.vframe',{clipPath:'inset(0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.vband',start:'top 85%',end:'center 45%',scrub:true}});
-gsap.fromTo('.vframe video',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'.vband',start:'top bottom',end:'bottom top',scrub:true}});
 // dashed routes: reveal through mask, plane follows
 var NS='http://www.w3.org/2000/svg',mid=0;
 function drawable(path){var svg=path.ownerSVGElement,vb=svg.viewBox.baseVal;var defs=svg.querySelector('defs')||svg.insertBefore(document.createElementNS(NS,'defs'),svg.firstChild);

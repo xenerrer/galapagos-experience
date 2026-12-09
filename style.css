@@ -301,3 +301,4 @@ html{overflow-x:clip}
 #falls .frame:before{height:30%;background:linear-gradient(180deg,#002D30 0,rgba(0,45,48,.92) 14%,rgba(0,45,48,.7) 38%,rgba(0,45,48,.32) 66%,rgba(0,45,48,0) 100%)}
 #falls .frame:after{height:32%;background:linear-gradient(180deg,rgba(0,45,48,0) 0,rgba(0,45,48,.3) 34%,rgba(0,45,48,.68) 62%,rgba(0,45,48,.92) 84%,#002D30 100%)}
 .cloud-a,.cloud-b,.cloud-c{filter:blur(2px)}
+#acredita{padding-top:clamp(130px,19vw,320px)}
