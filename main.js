@@ -31,7 +31,7 @@ gsap.fromTo(el,{y:-sp*7},{y:sp*7,ease:'none',scrollTrigger:{trigger:el.closest('
 $$('.rv').forEach(function(el){if(el.parentElement.matches('.pair,.vgrid,.who-cards,.tri'))return;gsap.fromTo(el,{y:34,autoAlpha:0},{y:0,autoAlpha:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
 $$('.ph.rv,.tent').forEach(function(){});
 $$('.split').forEach(function(p){var l=$$('.ln',p);gsap.from(l,{yPercent:40,autoAlpha:0,filter:'blur(8px)',duration:1.1,ease:'power3.out',stagger:.16,scrollTrigger:{trigger:p,start:'top 82%',once:true}})});
-['.vale','.stage .cen','.loc','.vz','.al','.zn','.pres','.up','.hund','.d22','.y26','.side','.conx','.topa','.real-h','.why','.transf','.vv'].forEach(function(sel){$$(sel).forEach(function(el){
+['.vale','.stage .cen','.loc','.vz','.al','.zn','.pres','.up','.hund','.d22','.y26','.side','.conx','.topa','.real-h','.why','.transf','.vv'].forEach(function(sel){$$(sel).forEach(function(el){if(el.classList.contains('rv'))return;
  gsap.from(el,{y:50,autoAlpha:0,duration:1.25,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})})});
 $$('.stage .abs.bold,.stage .abs.cr,.stage .abs.wh,.stage .abs.tl,.lab,.ibox').forEach(function(el){
  if(el.matches('.vale,.cen,.loc,.vz,.al,.zn,.pres,.up,.hund,.d22,.y26,.side'))return;
@@ -57,7 +57,8 @@ function drawable(path){var svg=path.ownerSVGElement,vb=svg.viewBox.baseVal;var 
  var cl=path.cloneNode();cl.removeAttribute('stroke-dasharray');cl.setAttribute('stroke','#fff');cl.setAttribute('stroke-width',16);cl.setAttribute('pathLength','1');cl.setAttribute('stroke-dasharray','1');cl.setAttribute('stroke-dashoffset','1');cl.removeAttribute('id');
  m.appendChild(cl);defs.appendChild(m);path.setAttribute('mask','url(#'+id+')');return cl}
 function route(path,trigger,start,end,onProg){var cl=drawable(path),len=path.getTotalLength(),o={p:0};
- gsap.to(cl,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:trigger,start:start,end:end,scrub:.6,onUpdate:function(s){if(onProg)onProg(s.progress,len)}}});}
+ gsap.set(cl,{strokeDashoffset:1});
+ gsap.to(o,{p:1,ease:'none',scrollTrigger:{trigger:trigger,start:start,end:end,scrub:.5},onUpdate:function(){cl.style.strokeDashoffset=String(1-o.p);if(onProg)onProg(o.p,len)}});}
 var pA=$('#pathA'),plane=$('#planeA');
 if(pA&&plane){var vb=pA.ownerSVGElement.viewBox.baseVal;
  var place=function(p,len){var L=len*p,pt=pA.getPointAtLength(L),pt2=pA.getPointAtLength(Math.min(len,L+2)),ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
