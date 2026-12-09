@@ -287,3 +287,5 @@ section,header{position:relative}
 .duo-b .nowifi{width:var(--ic);right:5cqw;top:calc(72.6cqw - var(--ic)*.5);z-index:3}
 .duo-b .duo-t{margin-top:calc(var(--ic)*.62 + 14px)}
 @media(max-width:700px){.duo-b .nowifi{bottom:auto}}
+#cave{background:transparent!important}
+#cave .frame{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 9%,rgba(0,0,0,.8) 17%,#000 28%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 9%,rgba(0,0,0,.8) 17%,#000 28%)}
