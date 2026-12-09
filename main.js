@@ -41,8 +41,10 @@ gsap.utils.toArray('.pair,.vgrid,.who-cards,.tri').forEach(function(g){var kids=
 gsap.from(kids,{y:44,autoAlpha:0,scale:.96,duration:1,ease:'power3.out',stagger:.14,scrollTrigger:{trigger:g,start:'top 85%',once:true}})});
 $$('.st').forEach(function(el,i){gsap.from(el,{y:30,autoAlpha:0,duration:1,delay:i*.12,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 88%',once:true}})});
 // counters
-$$('.cnt').forEach(function(el){var to=parseFloat(el.dataset.to),o={v:0};
-ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){gsap.to(o,{v:to,duration:to>200?2.4:1.6,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v)}})}});
+$$('.cnt').forEach(function(el){var to=parseFloat(el.dataset.to);if(isNaN(to))return;var o={v:0},tw=null;
+function run(){if(tw)tw.kill();o.v=0;el.textContent='0';tw=gsap.to(o,{v:to,duration:to>200?2.8:2.1,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)},onComplete:function(){el.textContent=String(to)}})}
+function reset(){if(tw)tw.kill();o.v=0;el.textContent='0'}
+ScrollTrigger.create({trigger:el,start:'top 82%',end:'bottom 5%',onEnter:run,onEnterBack:run,onLeave:reset,onLeaveBack:reset});
 el.textContent='0'});
 // (re)conexão
 gsap.fromTo('.recon span',{yPercent:42,autoAlpha:0},{yPercent:0,autoAlpha:1,ease:'none',scrollTrigger:{trigger:'.recon',start:'top 105%',end:'top 55%',scrub:true}});
@@ -116,7 +118,7 @@ document.querySelectorAll('.tc').forEach(function(c){
  var base=null;
  c.addEventListener('mouseenter',function(){
   if(base===null)base=gsap.getProperty(c,'rotation');
-  gsap.killTweensOf(c);
+  gsap.killTweensOf(c,'y,scale,rotation');gsap.to(c,{autoAlpha:1,duration:.3,overwrite:false});
   var tl=gsap.timeline();
   tl.to(c,{y:-16,scale:1.07,duration:.45,ease:'back.out(2.6)'},0)
     .to(c,{rotation:base-4,duration:.12,ease:'power1.out'},0)
@@ -127,7 +129,7 @@ document.querySelectorAll('.tc').forEach(function(c){
  });
  c.addEventListener('mouseleave',function(){
   if(base===null)return;
-  gsap.killTweensOf(c);
+  gsap.killTweensOf(c,'y,scale,rotation');
   gsap.to(c,{y:0,scale:1,rotation:base,duration:.55,ease:'elastic.out(1,.55)',onComplete:function(){c.style.zIndex='';}});
   c.classList.remove('pop');
  });
