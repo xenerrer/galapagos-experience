@@ -1,0 +1,42 @@
+.edit-mode{cursor:auto}
+.edit-mode .rv,.edit-mode [class*="rv"]{opacity:1!important;visibility:visible!important;transform:none!important}
+.edit-mode .bubble2.hold{opacity:1!important;transform:none!important}
+.edit-mode .fg,.edit-mode .cut,.edit-mode .grain,.edit-mode .cloudband,.edit-mode .mtnwide{pointer-events:none!important}
+.edit-mode .grain{display:none}
+.edit-mode .abs{z-index:20}
+.gx-ed{outline:1.5px dashed rgba(247,166,0,.0);outline-offset:4px;border-radius:4px;transition:outline-color .15s,background .15s;cursor:text}
+.gx-on .gx-ed:hover{outline-color:rgba(247,166,0,.95);background:rgba(247,166,0,.10)}
+.gx-on .gx-ed:focus{outline:2px solid #F7A600;background:rgba(247,166,0,.14)}
+body.gx-on{padding-top:64px}
+#gx-bar{position:fixed;z-index:100000;left:0;right:0;top:0;height:64px;display:none;align-items:center;gap:10px;padding:0 18px;background:#0b1d1f;color:#fff2d6;font:600 14px/1 Urbanist,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+body.gx-on #gx-bar{display:flex}
+#gx-bar .gx-t{margin-right:auto;display:flex;flex-direction:column;gap:4px}
+#gx-bar .gx-t b{font-size:15px}#gx-bar .gx-t small{font-weight:500;opacity:.72;font-size:12px}
+.gx-btn{appearance:none;border:1px solid rgba(255,242,214,.35);background:transparent;color:#fff2d6;padding:11px 16px;border-radius:999px;font:600 14px Urbanist,system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.gx-btn:hover{background:rgba(255,242,214,.12)}
+.gx-btn:active{transform:scale(.97)}
+.gx-pub{background:#F7A600;color:#0b1d1f;border-color:#F7A600}
+.gx-pub:hover{background:#ffb81f}
+.gx-pub[disabled]{opacity:.55;cursor:wait}
+#gx-gate{position:fixed;inset:0;z-index:100001;background:#0b1d1f;display:flex;align-items:center;justify-content:center;padding:24px}
+#gx-gate form{width:min(420px,100%);display:flex;flex-direction:column;gap:14px;color:#fff2d6;font-family:Urbanist,system-ui,sans-serif}
+#gx-gate h1{margin:0 0 4px;font-size:26px;line-height:1.1}
+#gx-gate p{margin:0;opacity:.75;font-size:15px;line-height:1.4}
+#gx-gate input{padding:14px 16px;border-radius:12px;border:1px solid rgba(255,242,214,.3);background:rgba(255,242,214,.06);color:#fff2d6;font:600 16px Urbanist,system-ui,sans-serif;outline:none}
+#gx-gate input:focus{border-color:#F7A600}
+#gx-gate .gx-err{color:#ff9a8a;min-height:18px;font-size:14px}
+#gx-panel{position:fixed;z-index:100000;top:64px;right:0;bottom:0;width:min(420px,100%);background:#0f2426;color:#fff2d6;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:18px;font-family:Urbanist,system-ui,sans-serif;box-shadow:-10px 0 30px rgba(0,0,0,.35)}
+#gx-panel.open{transform:none}
+#gx-panel h3{margin:0 0 6px;font-size:18px}#gx-panel .gx-sub{margin:0 0 14px;font-size:13px;opacity:.7;line-height:1.35}
+.gx-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gx-it{background:#163134;border:1px solid rgba(255,242,214,.14);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.gx-it:hover{border-color:#F7A600}
+.gx-it .gx-th{height:92px;border-radius:8px;background:#0b1d1f center/contain no-repeat;background-color:#2a4144}
+.gx-it span{font-size:12px;opacity:.85;line-height:1.2;word-break:break-word}
+.gx-it .gx-rs{font-size:11px;color:#F7A600;opacity:1;text-decoration:underline}
+.gx-link input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,242,214,.3);background:rgba(255,242,214,.06);color:#fff2d6;font:600 15px Urbanist,system-ui,sans-serif;outline:none}
+.gx-link input:focus{border-color:#F7A600}
+#gx-toast{position:fixed;z-index:100002;left:50%;bottom:26px;transform:translate(-50%,20px);background:#fff2d6;color:#0b1d1f;padding:14px 20px;border-radius:14px;font:700 15px Urbanist,system-ui,sans-serif;opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 14px 40px rgba(0,0,0,.4);max-width:90vw}
+#gx-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#gx-toast a{color:#0b1d1f;text-decoration:underline}
+@media(max-width:700px){#gx-bar .gx-t small{display:none}.gx-btn{padding:10px 12px;font-size:13px}}
