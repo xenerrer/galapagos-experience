@@ -54,7 +54,7 @@ var NS='http://www.w3.org/2000/svg',mid=0;
 function drawable(path){var svg=path.ownerSVGElement,vb=svg.viewBox.baseVal;var defs=svg.querySelector('defs')||svg.insertBefore(document.createElementNS(NS,'defs'),svg.firstChild);
  var id='m'+(mid++),m=document.createElementNS(NS,'mask');m.setAttribute('id',id);m.setAttribute('maskUnits','userSpaceOnUse');
  ['x','y'].forEach(function(a){m.setAttribute(a,-200)});m.setAttribute('width',vb.width+400);m.setAttribute('height',vb.height+400);
- var cl=path.cloneNode();cl.removeAttribute('stroke-dasharray');cl.setAttribute('stroke','#fff');cl.setAttribute('stroke-width',16);cl.setAttribute('pathLength','1');cl.setAttribute('stroke-dasharray','1');cl.setAttribute('stroke-dashoffset','1');cl.removeAttribute('id');
+ var cl=path.cloneNode();cl.removeAttribute('stroke-dasharray');cl.setAttribute('stroke','#fff');cl.setAttribute('stroke-width',4);cl.setAttribute('pathLength','1');cl.setAttribute('stroke-dasharray','1');cl.setAttribute('stroke-dashoffset','1');cl.removeAttribute('id');
  m.appendChild(cl);defs.appendChild(m);path.setAttribute('mask','url(#'+id+')');return cl}
 function route(path,trigger,start,end,onProg){var cl=drawable(path),len=path.getTotalLength(),o={p:0};
  gsap.set(cl,{strokeDashoffset:1});
