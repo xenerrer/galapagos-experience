@@ -56,9 +56,9 @@ function drawable(path){var svg=path.ownerSVGElement,vb=svg.viewBox.baseVal;var 
 function route(path,trigger,start,end,onProg){var cl=drawable(path),len=path.getTotalLength(),o={p:0};
  gsap.set(cl,{strokeDashoffset:1});
  gsap.to(o,{p:1,ease:'none',scrollTrigger:{trigger:trigger,start:start,end:end,scrub:.5},onUpdate:function(){cl.style.strokeDashoffset=String(1-o.p);if(onProg)onProg(o.p,len)}});}
-window.__route=route;window.__drawable=drawable;var pA=$('#pathA'),plane=$('#planeA');
+window.__ang=function(path,len,L){var s=path.ownerSVGElement,vb=s.viewBox.baseVal,r=s.getBoundingClientRect(),kx=r.width/vb.width,ky=r.height/vb.height,d=Math.max(4,len*.015),a=path.getPointAtLength(Math.max(0,L-d)),b=path.getPointAtLength(Math.min(len,L+d));return Math.atan2((b.y-a.y)*ky,(b.x-a.x)*kx)*180/Math.PI};window.__route=route;window.__drawable=drawable;var pA=$('#pathA'),plane=$('#planeA');
 if(pA&&plane){var vb=pA.ownerSVGElement.viewBox.baseVal;
- var place=function(p,len){var L=len*p,pt=pA.getPointAtLength(L),pt2=pA.getPointAtLength(Math.min(len,L+2)),ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;
+ var place=function(p,len){var L=len*p,pt=pA.getPointAtLength(L),ang=window.__ang(pA,len,L);
   plane.style.left=(pt.x/vb.width*100)+'%';plane.style.top=(pt.y/vb.height*100)+'%';plane.style.transform='translate(-50%,-50%) rotate('+(ang+45)+'deg)'};
  place(0,pA.getTotalLength());
  route(pA,'#cave','top 40%','bottom 30%',place)}
@@ -79,20 +79,20 @@ $$('img[loading=lazy]').forEach(function(i){i.addEventListener('load',function()
 
 (function(){var pR=document.getElementById('pathR'),pl=document.getElementById('planeR');if(!pR||!pl||!window.gsap)return;
 var vb=pR.ownerSVGElement.viewBox.baseVal;
-function place(p,len){var L=len*p,a=pR.getPointAtLength(L),b=pR.getPointAtLength(Math.min(len,L+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+function place(p,len){var L=len*p,a=pR.getPointAtLength(L),ang=window.__ang(pR,len,L);
 pl.style.left=(a.x/vb.width*100)+'%';pl.style.top=(a.y/vb.height*100)+'%';pl.style.transform='translate(-50%,-50%) rotate('+(ang+45)+'deg)'}
 place(0,pR.getTotalLength());window.__route(pR,pR,'top 85%','bottom 35%',place)})();
 
 (function(){var p=document.getElementById('pathT'),pl=document.getElementById('planeT');if(!p||!pl||!window.gsap)return;
 var vb=p.ownerSVGElement.viewBox.baseVal;
-function place(q,len){var L=len*q,a=p.getPointAtLength(L),b=p.getPointAtLength(Math.min(len,L+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+function place(q,len){var L=len*q,a=p.getPointAtLength(L),ang=window.__ang(p,len,L);
 pl.style.left=(a.x/vb.width*100)+'%';pl.style.top=(a.y/vb.height*100)+'%';pl.style.transform='translate(-50%,-50%) rotate('+(ang+45)+'deg)'}
 place(0,p.getTotalLength());window.__route(p,'.trw','top 80%','top+=45% 40%',place)})();
 
 (function(){var p=document.getElementById('pathZ');if(!p||!window.__route)return;window.__route(p,'#zona','top 80%','top 40%');var p2=document.getElementById('pathZ2');if(p2)window.__route(p2,'#zona','top 40%','top 12%')})();
 
 (function(){var p=document.getElementById('pathF'),pl=document.getElementById('planeF');if(!p||!pl||!window.gsap)return;
-function place(q,len){var L=len*q,a=p.getPointAtLength(L),b=p.getPointAtLength(Math.min(len,L+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+function place(q,len){var L=len*q,a=p.getPointAtLength(L),ang=window.__ang(p,len,L);
 pl.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(ang+45)+')')}
 var bub=document.getElementById('bubF');place(0,p.getTotalLength());window.__route(p,p.ownerSVGElement,'top 85%','bottom 45%',function(q,len){place(q,len);if(bub)bub.classList.toggle('on',q>0.985)})})();
 
