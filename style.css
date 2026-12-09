@@ -377,3 +377,4 @@ p.sm{text-wrap:balance}
 .cloudsec .stage .frame{-webkit-mask-image:none!important;mask-image:none!important}
 .cloudsec .stage:before{display:none!important}
 .cloudband{position:absolute;left:0;top:-1px;width:100%;height:auto;z-index:4;pointer-events:none;display:block}
+.grain{opacity:.075!important}
