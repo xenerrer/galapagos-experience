@@ -387,3 +387,9 @@ p.sm{text-wrap:balance}
 .cloudsec .stage .frame{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)!important}
 .roadsec .bg.sky{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 60%)!important}
 .roadsec .stage{background:linear-gradient(#e3e9f0 0,#e3e9f0 30%,var(--teal) 75%)!important}
+.tc{cursor:pointer}.tc img{transition:scale .7s cubic-bezier(.2,.8,.2,1)}.tc.pop img{scale:1.1}.tc{transition:box-shadow .35s ease}.tc.pop{box-shadow:0 44px 60px -26px #000}
+#zona .route{z-index:7!important}
+.cloudband{height:17vw!important;object-fit:cover;object-position:50% 100%;opacity:.38;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 55%);mask-image:linear-gradient(180deg,transparent 0,#000 55%);z-index:3}
+.cloudsec .stage:before{display:block!important;content:"";position:absolute;left:0;right:0;top:0;height:15vw;background:linear-gradient(180deg,#050505 0,rgba(5,5,5,.78) 30%,rgba(5,5,5,.3) 65%,rgba(5,5,5,0) 100%);z-index:2;pointer-events:none}
+.cloudsec .stage{padding-top:9vw!important}
+.roadsec .plant{z-index:100!important;width:min(26vw,420px)!important;right:-2vw!important;bottom:-2vw!important}

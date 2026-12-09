@@ -89,7 +89,7 @@ function place(q,len){var L=len*q,a=p.getPointAtLength(L),ang=window.__ang(p,len
 pl.style.left=(a.x/vb.width*100)+'%';pl.style.top=(a.y/vb.height*100)+'%';pl.style.transform='translate(-50%,-50%) rotate('+(ang+45)+'deg)'}
 place(0,p.getTotalLength());window.__route(p,'.trw','top 80%','top+=45% 40%',place)})();
 
-(function(){var p=document.getElementById('pathZ');if(!p||!window.__route)return;window.__route(p,'#zona','top 80%','top 40%');var p2=document.getElementById('pathZ2');if(p2)window.__route(p2,'#zona','top 40%','top 12%')})();
+(function(){var p=document.getElementById('pathZ');if(!p||!window.__route)return;window.__route(p,'#zona','top 80%','top 45%');var p2=document.getElementById('pathZ2');if(p2)window.__route(p2,'#zona','top 45%','top 20%')})();
 
 (function(){var p=document.getElementById('pathF'),pl=document.getElementById('planeF');if(!p||!pl||!window.gsap)return;
 function place(q,len){var L=len*q,a=p.getPointAtLength(L),ang=window.__ang(p,len,L);
@@ -103,4 +103,26 @@ document.querySelectorAll('.duo .ph').forEach(function(im,i){
  tl.to(im,{opacity:1,filter:'blur(0px)',ease:'none',duration:.28})
    .to(im,{opacity:1,filter:'blur(0px)',duration:.44})
    .to(im,{opacity:0,filter:'blur(18px)',ease:'none',duration:.28});
+});})();
+
+(function(){if(!window.gsap)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.tc').forEach(function(c){
+ var base=null;
+ c.addEventListener('mouseenter',function(){
+  if(base===null)base=gsap.getProperty(c,'rotation');
+  gsap.killTweensOf(c);
+  var tl=gsap.timeline();
+  tl.to(c,{y:-16,scale:1.07,duration:.45,ease:'back.out(2.6)'},0)
+    .to(c,{rotation:base-4,duration:.12,ease:'power1.out'},0)
+    .to(c,{rotation:base+3.5,duration:.14,ease:'power1.inOut'})
+    .to(c,{rotation:base-1.5,duration:.12,ease:'power1.inOut'})
+    .to(c,{rotation:base,duration:.16,ease:'power1.out'});
+  c.style.zIndex=6;c.classList.add('pop');
+ });
+ c.addEventListener('mouseleave',function(){
+  if(base===null)return;
+  gsap.killTweensOf(c);
+  gsap.to(c,{y:0,scale:1,rotation:base,duration:.55,ease:'elastic.out(1,.55)',onComplete:function(){c.style.zIndex='';}});
+  c.classList.remove('pop');
+ });
 });})();
