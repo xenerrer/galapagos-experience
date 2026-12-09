@@ -302,3 +302,8 @@ html{overflow-x:clip}
 #falls .frame:after{height:32%;background:linear-gradient(180deg,rgba(0,45,48,0) 0,rgba(0,45,48,.3) 34%,rgba(0,45,48,.68) 62%,rgba(0,45,48,.92) 84%,#002D30 100%)}
 .cloud-a,.cloud-b,.cloud-c{filter:blur(2px)}
 #acredita{padding-top:clamp(130px,19vw,320px)}
+
+.realst .plane{z-index:5;width:clamp(26px,4.2cqw,44px);height:clamp(26px,4.2cqw,44px)}
+.realst .plane.dk,.realst .plane.dk svg{color:#0B3331;stroke:#0B3331}
+.rkf{width:100vw;max-width:none}
+@media(min-width:1500px){.realst .in{width:100%;max-width:none}}

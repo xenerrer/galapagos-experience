@@ -62,7 +62,7 @@ if(pA&&plane){var vb=pA.ownerSVGElement.viewBox.baseVal;
   plane.style.left=(pt.x/vb.width*100)+'%';plane.style.top=(pt.y/vb.height*100)+'%';plane.style.transform='translate(-50%,-50%) rotate('+(ang+45)+'deg)'};
  place(0,pA.getTotalLength());
  route(pA,'#cave','top 40%','bottom 30%',place)}
-$$('.dsh').forEach(function(p){route(p,p.closest('.stage')||'#zona','top 70%','center 40%')});$$('.bg2').forEach(function(img){gsap.fromTo(img,{yPercent:1.5},{yPercent:-1.5,ease:'none',scrollTrigger:{trigger:img.closest('.stage'),start:'top bottom',end:'bottom top',scrub:true}})});gsap.fromTo('.rk',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.rkf',start:'top bottom',end:'bottom top',scrub:true}});
+$$('.dsh:not(#pathR)').forEach(function(p){route(p,p.closest('.stage')||'#zona','top 70%','center 40%')});$$('.bg2').forEach(function(img){gsap.fromTo(img,{yPercent:1.5},{yPercent:-1.5,ease:'none',scrollTrigger:{trigger:img.closest('.stage'),start:'top bottom',end:'bottom top',scrub:true}})});gsap.fromTo('.rk',{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:'.rkf',start:'top bottom',end:'bottom top',scrub:true}});
 var pB=$('#pathB');
 if(pB){var items=$$('#quando .dot,#quando .pin,#quando .lab');gsap.set(items,{autoAlpha:0});var seq=[[.0,'.lab:nth-of-type(1)']];
  var dots=$$('#quando .dot'),labs=$$('#quando .lab'),pin=$('#quando .pin'),th=[0.02,0.36,0.62,0.78,0.97],shown=[];
@@ -76,3 +76,9 @@ if($('.plane2'))gsap.to('.plane2',{y:-8,rotate:-18,duration:2.4,ease:'sine.inOut
 window.addEventListener('load',function(){ScrollTrigger.refresh()});
 $$('img[loading=lazy]').forEach(function(i){i.addEventListener('load',function(){ScrollTrigger.refresh()},{once:true})});
 })();
+
+(function(){var pR=document.getElementById('pathR'),pl=document.getElementById('planeR');if(!pR||!pl||!window.gsap)return;
+var vb=pR.ownerSVGElement.viewBox.baseVal;
+function place(p,len){var L=len*p,a=pR.getPointAtLength(L),b=pR.getPointAtLength(Math.min(len,L+2)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+pl.style.left=(a.x/vb.width*100)+'%';pl.style.top=(a.y/vb.height*100)+'%';pl.style.transform='translate(-50%,-50%) rotate('+(ang+45)+'deg)'}
+place(0,pR.getTotalLength());route(pR,pR,'top 85%','bottom 35%',place)})();
