@@ -283,3 +283,7 @@ section,header{position:relative}
 .cloudsec .stage .frame:after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(rgba(227,233,240,0),#e3e9f0);z-index:1;pointer-events:none}
 
 @media(max-width:700px){#zona .in{aspect-ratio:900/880}.ritz{top:66cqw!important}.reconw{top:80cqw!important}}
+.duo-b{container-type:inline-size;--ic:clamp(56px,19cqw,96px)}
+.duo-b .nowifi{width:var(--ic);right:5cqw;top:calc(72.6cqw - var(--ic)*.5);z-index:3}
+.duo-b .duo-t{margin-top:calc(var(--ic)*.62 + 14px)}
+@media(max-width:700px){.duo-b .nowifi{bottom:auto}}
