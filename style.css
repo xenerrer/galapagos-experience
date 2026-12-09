@@ -410,4 +410,4 @@ p,li{orphans:2}
 p,li,figcaption{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 #sun .abs{z-index:3}#sun .fg{z-index:5;pointer-events:none}
 #sun .in{width:100%}
-.stage .fg{object-position:50% 40%}
+.stage .bg,.stage .fg{object-position:50% 50%}
