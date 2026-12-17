@@ -215,9 +215,9 @@ window.GE_CONTEUDO = {
     titulo: "Parceiros que viraram <em>parte da história.</em>",
     itens: [
       { nome: "Chevrolet", papel: "Mobilidade off-road e coprodução da 2ª edição", logo: "img/logo-chevrolet-br.png" },
-      { nome: "Zerezes", papel: "Proteção solar na travessia do Pati", logo: "" },
-      { nome: "Nutrata", papel: "Energia e proteína pra trilha", logo: "" },
-      { nome: "Boutique de Aromas", papel: "A memória olfativa da caixa pós-expedição", logo: "" }
+      { nome: "Zerezes", papel: "Proteção solar na travessia do Pati", logo: "img/logo-zerezes.svg" },
+      { nome: "Nutrata", papel: "Energia e proteína pra trilha", logo: "img/logo-nutrata.png" },
+      { nome: "Boutique de Aromas", papel: "A memória olfativa da caixa pós-expedição", logo: "img/logo-boutique.png" }
     ]
   },
 
