@@ -177,7 +177,7 @@ a{color:inherit}
 .bub.t1 .av{background:var(--orange-2);color:var(--teal)}
 .bub.t2 .av{background:var(--cream);color:var(--teal)}
 .bub.t3 .av{background:var(--teal-2);color:var(--cream)}
-.bub b{display:block;font-size:clamp(13px,1.15vw,16px);font-weight:600;line-height:1.2;word-break:break-word}
+.bub b{display:block;font-size:clamp(12px,1.05vw,15px);font-weight:600;line-height:1.2;white-space:nowrap;margin-inline:-20px}
 .bub small{display:block;font-size:clamp(13px,1.1vw,15px);color:var(--orange-2);margin-top:2px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
