@@ -169,8 +169,8 @@ window.GE_CENAS = {
   "ed1": {
     "img": "img/cenas/ed1",
     "k0": 0.3,
-    "k1": 1.5,
-    "ponteiro": 0.01,
+    "k1": 1.0,
+    "ponteiro": 0.008,
     "frente": false,
     "moldura": false,
     "larga": {
@@ -218,13 +218,14 @@ window.GE_CENAS = {
         0.275
       ],
       "brilho": 0.898
-    }
+    },
+    "z": 0.45
   },
   "ed2": {
     "img": "img/cenas/ed2",
     "k0": 0.3,
-    "k1": 1.5,
-    "ponteiro": 0.01,
+    "k1": 1.0,
+    "ponteiro": 0.008,
     "frente": false,
     "letra": "clara",
     "larga": {
@@ -272,7 +273,8 @@ window.GE_CENAS = {
         0.335
       ],
       "brilho": 0.572
-    }
+    },
+    "z": 0.45
   },
   "itatiaia": {
     "img": "img/cenas/itatiaia",
@@ -330,8 +332,8 @@ window.GE_CENAS = {
   "contato": {
     "img": "img/cenas/contato",
     "k0": 0.3,
-    "k1": 1.5,
-    "ponteiro": 0.01,
+    "k1": 1.0,
+    "ponteiro": 0.008,
     "frente": false,
     "moldura": false,
     "larga": {
@@ -379,7 +381,8 @@ window.GE_CENAS = {
         0.27
       ],
       "brilho": 0.857
-    }
+    },
+    "z": 0.3
   },
   "mata": {
     "img": "img/cenas/mata",

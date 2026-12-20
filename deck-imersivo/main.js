@@ -481,6 +481,7 @@
 
   if (STATIC || typeof gsap === 'undefined') { document.documentElement.classList.add('static'); cenas.forEach(function (c) { c.el.classList.add('sem-gl'); }); return; }
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });   /* no celular a barra do navegador some e volta: não recalcular tudo a cada vez */
 
   var lenis = null;
   if (typeof Lenis !== 'undefined') {
@@ -508,7 +509,7 @@
   var TOQUE = window.matchMedia('(hover: none)').matches, alvoP = [0, 0];
   if (!TOQUE) window.addEventListener('pointermove', function (ev) { alvoP = [(ev.clientX / window.innerWidth - .5) * 2, (ev.clientY / window.innerHeight - .5) * 2]; }, { passive: true });
   if ('IntersectionObserver' in window) {
-    var perto = new IntersectionObserver(function (es) { es.forEach(function (en) { var c = en.target.__cena; if (en.isIntersecting) c.ligar(); else if (c.palco.gl) c.desligar(); }); }, { rootMargin: '200% 0px' });
+    var perto = new IntersectionObserver(function (es) { es.forEach(function (en) { var c = en.target.__cena; if (en.isIntersecting) c.ligar(); else if (c.palco.gl) c.desligar(); }); }, { rootMargin: '130% 0px' });
     var naTela = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.__cena.ativa = en.isIntersecting; }); });
     cenas.forEach(function (c) { c.el.__cena = c; perto.observe(c.el); naTela.observe(c.el); });
   } else cenas.forEach(function (c) { c.ativa = true; c.ligar(); });

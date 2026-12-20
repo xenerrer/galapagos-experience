@@ -25,8 +25,17 @@
     '}',
     'void main(){',
     '  vec2 uv=(v-uR.xy)/uR.zw; vec2 s=uv; float d=0.;',
-    /* fundo: cada ponto anda conforme a distância (ponto fixo; o mapa do fundo é suave) */
-    '  for(int i=0;i<7;i++){ d=texture2D(uD,clamp(s,0.,1.)).r; s=uC+(uv-uC)/(1.+uZ*(uK0+uK1*d))+uP*uPA*(d-.2); }',
+    /* fundo: cada ponto anda conforme a distância. Para cada ponto da tela, anda sobre a reta que vem do ponto de
+       fuga, do mais perto para o mais longe, e fica com a primeira superfície que encontra (a que está na frente).
+       Assim uma pessoa ou um braço perto da câmera continuam inteiros; só o fundo atrás deles estica um pouco. */
+    '  vec2 r=uv-uC; float ta=1./(1.+uZ*(uK0+uK1)), tb=1., dt=(1.-ta)/26., t=ta;',
+    '  for(int i=0;i<27;i++){',
+    '    d=texture2D(uD,clamp(uC+r*t,0.,1.)).r;',
+    '    if(t*(1.+uZ*(uK0+uK1*d))>=1.){ tb=t; break; }',
+    '    ta=t; t+=dt;',
+    '  }',
+    '  for(int i=0;i<5;i++){ float tm=.5*(ta+tb); d=texture2D(uD,clamp(uC+r*tm,0.,1.)).r; if(tm*(1.+uZ*(uK0+uK1*d))>=1.) tb=tm; else ta=tm; }',
+    '  s=uC+r*tb; d=texture2D(uD,clamp(s,0.,1.)).r; s+=uP*uPA*(d-.2);',
     '  s=clamp(s,.0015,.9985);',
     '  vec3 c=texture2D(uT,s).rgb;',
     '  float terra=texture2D(uD,s).b;',
