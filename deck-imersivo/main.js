@@ -116,19 +116,25 @@
 
   function nav() {
     return '<nav class="nav" aria-label="Topo"><a class="nav-logo" href="#topo"><img src="' + attr(C.marca.logo) + '" alt="Galapagos Experience"></a>' +
+      '<div class="nav-caps">' + (C.menu.capitulos || []).map(function (k) { return '<a href="' + attr(k.alvo) + '">' + k.rotulo + '</a>'; }).join('') + '</div>' +
       '<a class="nav-cta" href="' + attr(C.menu.alvo) + '">' + C.menu.rotulo + '</a></nav>';
   }
 
   function oQueE() {
-    var s = C.oQueE;
+    var s = C.oQueE, resto = s.paragrafos.slice(1);
     return '<section class="sec teal split sobe" id="o-que-e">' + subida() +
       '<div class="wrap grid-2">' +
         '<div class="col-txt">' +
           '<h2 class="display" data-rv>' + s.titulo + '</h2>' +
-          '<div class="body" data-rv>' + paras(s.paragrafos) + '</div>' +
+          '<div class="body" data-rv>' + paras(s.paragrafos.slice(0, 1)) + '</div>' +
         '</div>' +
         '<div class="col-img" data-rv>' + parImg(s.imagem, 0.1, 'tall') + '</div>' +
-      '</div></section>';
+      '</div></section>' +
+      /* entrar na mata: a câmera avança para a cachoeira e os parágrafos passam por ela */
+      (resto.length && CENAS.mata ? '<div class="stage voo" data-palco="mata" data-coreo="voo" style="--viagem:' + (0.5 + resto.length * 1.3) + '"><div class="st-pin"><div class="st-view">' +
+        palcoBase('mata', ' loading="lazy"') + '</div>' +
+        '<div class="vo-over">' + resto.map(function (p) { return '<p class="vo-txt">' + p + '</p>'; }).join('') + '</div>' +
+      '</div></div>' : (resto.length ? '<section class="sec teal"><div class="wrap body">' + paras(resto) + '</div></section>' : ''));
   }
 
   function conceito() {
@@ -204,7 +210,11 @@
       return '<figure class="mo m' + i + '" data-rv>' + parImg(f, 0.08 + (i % 3) * 0.04) + '</figure>';
     }).join('');
     var logoP = s.logoParceira ? '<img class="ed-logo" src="' + attr(s.logoParceira) + '" alt="">' : '';
-    return cenaCeu(cena, id, s.titulo, { kicker: s.kicker, cls: 'ed-cena', extra: '<p class="cx-base"><span class="cx-local">' + s.local + logoP + '</span></p>' }) +
+    var s10 = cena === 'ed2' && CENAS.s10;
+    return (s10 ? '<div class="stage s10" id="' + id + '" data-palco="s10" data-coreo="s10" style="--viagem:1.7"><div class="st-pin"><div class="st-view">' +
+        palcoBase('s10', ' loading="lazy"') + '<div class="s10-tit" data-tit><p class="st-type" data-camada="0">' + palavras(s.kicker) + '</p></div>' +
+      '</div></div></div>' : '') +
+      cenaCeu(cena, s10 ? id + '-titulo' : id, s.titulo, { kicker: s10 ? '' : s.kicker, cls: 'ed-cena', extra: '<p class="cx-base"><span class="cx-local">' + s.local + logoP + '</span></p>' }) +
       '<section class="sec ed ' + tone + ' sobe">' + subida() +
       '<div class="wrap">' +
         '<div class="ed-intro">' +
@@ -272,7 +282,7 @@
     d += ' C1080,' + (base - 140) + ' 1140,' + (base - 100) + ' ' + W + ',' + (base - 70) + ' L' + W + ',' + base + ' L0,' + base + ' Z';
     var route = 'M60,' + (base - 40) + ' C200,' + (base - 120) + ' 280,' + (base - 190) + ' ' + pts[0].x + ',' + (pts[0].y + 10) + ' S' + (pts[1].x - 40) + ',' + (pts[1].y + 60) + ' ' + pts[1].x + ',' + (pts[1].y + 8) + ' S' + (pts[2].x - 50) + ',' + (pts[2].y + 70) + ' ' + pts[2].x + ',' + (pts[2].y + 8);
     var labels = pts.map(function (pt) {
-      return '<g class="pk"><circle cx="' + pt.x + '" cy="' + pt.y + '" r="7"/><text x="' + pt.x + '" y="' + (pt.y - 44) + '" class="alt" text-anchor="middle">' + fmt(pt.p.alt) + ' m</text>' +
+      return '<g class="pk" data-alt="' + pt.p.alt + '" data-nome="' + attr(pt.p.nome) + '"><circle cx="' + pt.x + '" cy="' + pt.y + '" r="7"/><text x="' + pt.x + '" y="' + (pt.y - 44) + '" class="alt" text-anchor="middle">' + fmt(pt.p.alt) + ' m</text>' +
         '<text x="' + pt.x + '" y="' + (pt.y - 18) + '" class="nm" text-anchor="middle">' + pt.p.nome + '</text></g>';
     }).join('');
     return '<svg class="ridge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ilustração dos três cumes: ' + picos.map(function (p) { return p.nome + ' ' + fmt(p.alt) + ' m'; }).join(', ') + '">' +
@@ -286,7 +296,10 @@
     var fotos = (s.fotos || []).length ? '<div class="it-fotos">' + s.fotos.map(function (f) { return '<figure data-rv>' + parImg(f, 0.08) + '</figure>'; }).join('') + '</div>' : '';
     return cenaCeu('itatiaia', 'itatiaia', s.titulo) +
       '<section class="sec dark-teal it sobe">' + subida() + '<div class="wrap">' +
-      '<div class="ridge-w" data-rv>' + ridge(s.picos) + '<p class="src">' + s.fontePicos + ' · ilustração fora de escala</p></div>' +
+      '<div class="subida"><div class="subida-pin">' +
+        '<p class="alti" aria-hidden="true"><span class="alti-n">' + fmt(Math.max.apply(null, s.picos.map(function (p) { return p.alt; }))) + '</span><span class="alti-u">m</span><small class="alti-nome">' + (s.altimetro || '') + '</small></p>' +
+        '<div class="ridge-w">' + ridge(s.picos) + '<p class="src">' + s.fontePicos + ' · ilustração fora de escala</p></div>' +
+      '</div></div>' +
       fotos +
       '<ul class="it-list">' + s.itens.map(function (i) {
         return '<li data-rv><h3>' + i.t + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '</li>';
@@ -452,6 +465,13 @@
     }
   };
 
+  COREO.voo = {};
+  COREO.s10 = { layout: function (c) {       /* o selo da edição fica no céu, ao lado do motorista */
+    var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetHeight : 0;
+    encaixar(c.view.querySelector('[data-tit]'), Math.max(g, P.naTela(Math.max(0, b[0]), 0)[0]), Math.min(P.vw - g, P.naTela(Math.min(1, b[2]), 0)[0]), nh + Math.max(10, P.vh * .03), P.naTela(0, b[3])[1] - Math.max(12, P.vh * .04));
+    c.e.A.mult = .5;
+  } };
+
   Array.prototype.forEach.call(document.querySelectorAll('.stage[data-palco]'), function (el) { if (CENAS[el.getAttribute('data-palco')]) cenas.push(new Cena(el)); });
   function medirCenas(forcar) { cenas.forEach(function (c) { c.medir(forcar); }); }
   medirCenas(true);
@@ -547,6 +567,25 @@
     gsap.fromTo(c.e.A, { iy: .34 }, { iy: 0, ease: 'power2.out', scrollTrigger: { trigger: c.el, start: 'top 80%', end: 'top 8%', scrub: .3 } });
   };
 
+  /* textos que passam pela câmera enquanto ela avança (cena sem título dentro da foto) */
+  COREO.voo.linha = function (c, tl, D) {
+    var e = c.e, ts = c.pin.querySelectorAll('.vo-txt');
+    tl.to(e, { z: c.cfg.z || .8, duration: D }, 0).to(e, { fog: .3, duration: .4 }, .15).to(e, { fog: 0, duration: .35 }, D - .45);
+    Array.prototype.forEach.call(ts, function (t, i) {
+      var t0 = .25 + i * 1.3;
+      tl.fromTo(t, { autoAlpha: 0, scale: .84, y: 34 }, { autoAlpha: 1, scale: 1, y: 0, duration: .45, ease: 'power2.out' }, t0)
+        .to(t, { scale: 1.04, duration: .5 }, t0 + .45)
+        .to(t, { autoAlpha: 0, scale: 1.2, y: -26, duration: .35, ease: 'power2.in' }, t0 + .95);
+    });
+  };
+  /* dentro da S10: a moldura (volante, mãos, motorista) passa pela câmera e sobra a estrada */
+  COREO.s10.linha = function (c, tl, D) {
+    var e = c.e;
+    tl.to(e, { z: c.cfg.z || .3, duration: D }, 0)
+      .to(e, { zf: 26, duration: D * .82, ease: 'power2.in' }, .1)
+      .to(e, { fa: 0, duration: D * .22 }, D * .68)
+      .to(e.A, { a: 0, dy: -.06, duration: .45 }, D * .32);
+  };
   COREO.ceu.chegada = COREO.trilha.chegada;
   COREO.ceu.linha = function (c, tl, D) {
     var e = c.e, fica = c.el.hasAttribute('data-fica'), extras = c.view.querySelectorAll('.cx-kick, .cx-base');
@@ -580,8 +619,10 @@
   });
 
   /* entradas */
+  var DO_FUNDO = '.opp-card, .stat, .plano-list li, .parc-list li, .cota, .quote, .ter-nums > div';   /* estes chegam "de longe", crescendo */
   gsap.utils.toArray('[data-rv]').forEach(function (el) {
-    gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    var z = el.matches(DO_FUNDO), i = z ? Array.prototype.indexOf.call(el.parentNode.children, el) % 4 : 0;
+    gsap.from(el, { y: z ? 54 : 36, scale: z ? .82 : 1, opacity: 0, duration: z ? 1.05 : .9, delay: i * .07, ease: 'power3.out', transformOrigin: '50% 70%', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
 
   /* contadores */
@@ -606,12 +647,29 @@
   /* impressão direta pelo navegador: números e barra já no valor final */
   window.addEventListener('beforeprint', function () { finais.forEach(function (f) { f(); }); });
 
-  /* rota e picos */
-  var route = document.querySelector('.ridge .route');
-  if (route) {
-    var L = route.getTotalLength();
-    gsap.set(route, { strokeDasharray: '10 12' });
-    gsap.from(route, { strokeDashoffset: L, duration: 2.4, ease: 'power2.inOut', scrollTrigger: { trigger: '.ridge', start: 'top 75%', once: true } });
+  /* subida do Itatiaia: a rota se desenha com a rolagem e o altímetro acompanha, parando nos três cumes */
+  var route = document.querySelector('.ridge .route'), altiN = document.querySelector('.alti-n'), altiNome = document.querySelector('.alti-nome');
+  if (route && altiN) {
+    var L = route.getTotalLength(), pks = gsap.utils.toArray('.ridge .pk'), rotulo = altiNome ? altiNome.textContent : '';
+    var marcos = pks.map(function (g) {                    /* em que ponto do caminho a rota chega a cada cume */
+      var cx = parseFloat(g.querySelector('circle').getAttribute('cx')), lo = 0, hi = L;
+      for (var k = 0; k < 22; k++) { var m = (lo + hi) / 2; if (route.getPointAtLength(m).x < cx) lo = m; else hi = m; }
+      return lo / L;
+    });
+    var alts = pks.map(function (g) { return parseFloat(g.getAttribute('data-alt')); }), noms = pks.map(function (g) { return g.getAttribute('data-nome'); });
+    gsap.set(route, { strokeDasharray: L + ' ' + L, strokeDashoffset: L }); gsap.set(pks, { autoAlpha: 0 });
+    var sub = { p: 0 };
+    function pintar() {
+      var p = sub.p, a, k = 0, onde = rotulo;
+      route.style.strokeDashoffset = L * (1 - p);
+      if (p <= marcos[0]) a = alts[0] * (p / marcos[0]);
+      else { while (k < marcos.length - 1 && p > marcos[k + 1]) k++; a = k >= marcos.length - 1 ? alts[k] : alts[k] + (alts[k + 1] - alts[k]) * Math.min(1, (p - marcos[k]) / (marcos[k + 1] - marcos[k])); }
+      pks.forEach(function (g, n) { var on = p >= marcos[n] - .004; g.style.opacity = on ? 1 : 0; g.style.visibility = on ? 'visible' : 'hidden'; if (on) onde = noms[n]; });
+      altiN.textContent = fmt(Math.round(a)); if (altiNome) altiNome.textContent = onde;
+    }
+    gsap.to(sub, { p: 1, ease: 'none', onUpdate: pintar, scrollTrigger: { trigger: '.subida', start: 'top 18%', end: 'bottom 82%', scrub: .25 } });
+    pintar();
+    finais.push(function () { sub.p = 1; pintar(); });
   }
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });

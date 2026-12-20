@@ -10,7 +10,7 @@
     'uniform sampler2D uT,uF,uD,uA,uB;',                 /* fundo, camada da frente, dados (R prof. fundo, G prof. frente, B terreno), textos */
     'uniform vec4 uR,uFog,uLA,uLB,uQA,uQB;',
     'uniform vec2 uC,uP,uOm;',
-    'uniform float uZ,uK0,uK1,uPA,uTemF;',
+    'uniform float uZ,uK0,uK1,uPA,uTemF,uZf,uFa;',            /* uZf: quanto a camada da frente avança a mais; uFa: opacidade dela */
     'varying vec2 v;',
     /* camada de texto: L = (dx, dy, escala, opacidade), Q = (pivô x, pivô y, multiply, limiar de profundidade) */
     'vec4 cam(sampler2D t,vec4 L,vec4 Q){',
@@ -34,8 +34,8 @@
     '  vec4 f=vec4(0.);',
     '  if(uTemF>.5){',
     '    vec2 q=uv; float e=0.;',
-    '    for(int i=0;i<6;i++){ e=texture2D(uD,clamp(q,0.,1.)).g; q=uC+(uv-uC)/(1.+uZ*(uK0+uK1*e))+uP*uPA*(e-.2); }',
-    '    f=texture2D(uF,q)*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);',
+    '    for(int i=0;i<6;i++){ e=texture2D(uD,clamp(q,0.,1.)).g; q=uC+(uv-uC)/(1.+uZ*uZf*(uK0+uK1*e))+uP*uPA*(e-.2); }',
+    '    f=texture2D(uF,q)*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.)*uFa;',
     '  }',
     '  c=pinta(c,cam(uA,uLA,uQA),uQA.z,1.-max(max(terra*uOm.x,f.a),smoothstep(uQA.w-.03,uQA.w+.03,d)));',
     '  c=pinta(c,cam(uB,uLB,uQB),uQB.z,1.-max(max(terra*uOm.y,f.a),smoothstep(uQB.w-.03,uQB.w+.03,d)));',
@@ -43,7 +43,7 @@
     '  gl_FragColor=vec4(mix(c,uFog.rgb,uFog.a),1.);',
     '}'
   ].join('\n');
-  var UN = ['uT', 'uF', 'uD', 'uA', 'uB', 'uR', 'uFog', 'uLA', 'uLB', 'uQA', 'uQB', 'uC', 'uP', 'uOm', 'uZ', 'uK0', 'uK1', 'uPA', 'uTemF'];
+  var UN = ['uT', 'uF', 'uD', 'uA', 'uB', 'uR', 'uFog', 'uLA', 'uLB', 'uQA', 'uQB', 'uC', 'uP', 'uOm', 'uZ', 'uK0', 'uK1', 'uPA', 'uTemF', 'uZf', 'uFa'];
 
   /* onde a foto fica na tela: cobre tudo, respeita o foco e, se houver âncora, põe a linha pedida na altura pedida */
   function retangulo(vw, vh, V, folga) {
@@ -64,7 +64,7 @@
   function Palco(canvas, cfg) {
     this.c = canvas; this.cfg = cfg; this.gl = null; this.ok = false; this.serie = 0; this.fontes = [null, null]; this.ultimo = '';
     /* estado da cena: quem anima mexe aqui e chama desenhar() */
-    this.e = { z: 0, px: 0, py: 0, fog: 0, cor: [0, .176, .188], A: camada(), B: camada() };
+    this.e = { z: 0, zf: 1, fa: 1, px: 0, py: 0, fog: 0, cor: [0, .176, .188], A: camada(), B: camada() };
   }
   Palco.suportado = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } })();
 
@@ -91,8 +91,8 @@
     if (!this.nome && !this.medir()) return Promise.resolve(false);
     this.ligando = true;
     var serie = ++this.serie, base = this.cfg.img + (this.nome === 'alta' ? '-m' : '');
-    var fr = !!this.cfg.frente;
-    this.pronto = Promise.all([img(base + (fr ? '-b' : '') + '.webp'), img(base + '-d.webp'), fr ? img(base + '-f.webp') : null]).then(function (r) {
+    var fr = !!(this.cfg.frente || this.cfg.moldura);        /* frente: recortada da própria foto (fundo refeito em -b); moldura: vinda de outra foto */
+    this.pronto = Promise.all([img(base + (this.cfg.frente ? '-b' : '') + '.webp'), img(base + '-d.webp'), fr ? img(base + '-f.webp') : null]).then(function (r) {
       if (serie !== me.serie) return false;
       var c = me.c, gl = c.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) || c.getContext('experimental-webgl');
       if (!gl) throw new Error('sem webgl');
@@ -141,14 +141,14 @@
   Palco.prototype.desenhar = function (forcar) {
     if (!this.ok || !this.rect) return false;
     var e = this.e, A = e.A, B = e.B, V = this.V, r = this.rect, cfg = this.cfg;
-    var k = [e.z, e.px, e.py, e.fog, A.dx + A.ix, A.dy + A.iy, A.s, A.a * A.ia, A.cx, A.cy, A.mult, A.lim, A.rec, B.dx + B.ix, B.dy + B.iy, B.s, B.a * B.ia, B.cx, B.cy, B.mult, B.lim, B.rec].join();
+    var k = [e.z, e.zf, e.fa, e.px, e.py, e.fog, A.dx + A.ix, A.dy + A.iy, A.s, A.a * A.ia, A.cx, A.cy, A.mult, A.lim, A.rec, B.dx + B.ix, B.dy + B.iy, B.s, B.a * B.ia, B.cx, B.cy, B.mult, B.lim, B.rec].join();
     if (!forcar && k === this.ultimo) return false;
     this.ultimo = k;
     var gl = this.gl, u = this.u, rec = 1;
     gl.viewport(0, 0, this.c.width, this.c.height);
     gl.uniform4f(u.uR, r.x / this.vw, r.y / this.vh, r.w / this.vw, r.h / this.vh);
     gl.uniform2f(u.uC, V.fuga[0], V.fuga[1]); gl.uniform2f(u.uP, e.px, e.py);
-    gl.uniform1f(u.uZ, e.z); gl.uniform1f(u.uK0, cfg.k0); gl.uniform1f(u.uK1, cfg.k1); gl.uniform1f(u.uPA, cfg.ponteiro || 0);
+    gl.uniform1f(u.uZ, e.z); gl.uniform1f(u.uZf, e.zf); gl.uniform1f(u.uFa, e.fa); gl.uniform1f(u.uK0, cfg.k0); gl.uniform1f(u.uK1, cfg.k1); gl.uniform1f(u.uPA, cfg.ponteiro || 0);
     gl.uniform4f(u.uFog, e.cor[0], e.cor[1], e.cor[2], e.fog);
     gl.uniform4f(u.uLA, A.dx + A.ix, A.dy + A.iy, A.s, A.a * A.ia); gl.uniform4f(u.uQA, A.cx, A.cy, A.mult, A.lim);
     gl.uniform4f(u.uLB, B.dx + B.ix, B.dy + B.iy, B.s, B.a * B.ia); gl.uniform4f(u.uQB, B.cx, B.cy, B.mult, B.lim);

@@ -10,6 +10,7 @@ window.GE_CENAS = {
     "k1": 1.7,
     "ponteiro": 0.012,
     "frente": false,
+    "moldura": false,
     "larga": {
       "w": 2560,
       "h": 1707,
@@ -30,7 +31,8 @@ window.GE_CENAS = {
         0.0,
         0.98,
         0.387
-      ]
+      ],
+      "brilho": 0.796
     },
     "alta": {
       "w": 1440,
@@ -52,7 +54,8 @@ window.GE_CENAS = {
         0.0,
         1.2143,
         0.387
-      ]
+      ],
+      "brilho": 0.772
     }
   },
   "trilha": {
@@ -61,6 +64,7 @@ window.GE_CENAS = {
     "k1": 1.7,
     "ponteiro": 0.008,
     "frente": true,
+    "moldura": false,
     "larga": {
       "w": 2560,
       "h": 2304,
@@ -81,7 +85,8 @@ window.GE_CENAS = {
         -0.2833,
         0.74,
         0.2167
-      ]
+      ],
+      "brilho": 0.884
     },
     "alta": {
       "w": 1440,
@@ -103,7 +108,8 @@ window.GE_CENAS = {
         0.0,
         0.74,
         0.3
-      ]
+      ],
+      "brilho": 0.899
     }
   },
   "agora": {
@@ -166,6 +172,7 @@ window.GE_CENAS = {
     "k1": 1.5,
     "ponteiro": 0.01,
     "frente": false,
+    "moldura": false,
     "larga": {
       "w": 2560,
       "h": 1711,
@@ -326,6 +333,7 @@ window.GE_CENAS = {
     "k1": 1.5,
     "ponteiro": 0.01,
     "frente": false,
+    "moldura": false,
     "larga": {
       "w": 2560,
       "h": 1711,
@@ -371,6 +379,86 @@ window.GE_CENAS = {
         0.27
       ],
       "brilho": 0.857
+    }
+  },
+  "mata": {
+    "img": "img/cenas/mata",
+    "k0": 0.5,
+    "k1": 0.3,
+    "ponteiro": 0.008,
+    "frente": false,
+    "moldura": false,
+    "z": 0.9,
+    "larga": {
+      "w": 2560,
+      "h": 1707,
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "fuga": [
+        0.5,
+        0.34
+      ]
+    },
+    "alta": {
+      "w": 1440,
+      "h": 1455,
+      "foco": [
+        0.3939,
+        0.5
+      ],
+      "fuga": [
+        0.3939,
+        0.34
+      ]
+    }
+  },
+  "s10": {
+    "img": "img/cenas/s10",
+    "k0": 0.3,
+    "k1": 1.2,
+    "ponteiro": 0.008,
+    "frente": false,
+    "moldura": true,
+    "z": 0.3,
+    "larga": {
+      "w": 2560,
+      "h": 1707,
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "fuga": [
+        0.62,
+        0.4
+      ],
+      "ceu": [
+        0.33,
+        0.0,
+        0.97,
+        0.47
+      ],
+      "brilho": 0.87
+    },
+    "alta": {
+      "w": 1440,
+      "h": 1600,
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "fuga": [
+        0.7,
+        0.4
+      ],
+      "ceu": [
+        0.2167,
+        0.0,
+        1.2833,
+        0.47
+      ],
+      "brilho": 0.835
     }
   }
 };

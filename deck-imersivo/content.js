@@ -6,7 +6,9 @@
 
    Regras rápidas
    - Texto aceita <b>negrito</b> e <br> (quebra de linha).
-   - Imagem: caminho dentro da pasta img/ (ex.: "img/capa.webp").
+   - Imagem: caminho dentro da pasta img/ (ex.: "img/pati-1.webp").
+     As fotos de tela cheia (capa, conceito, por que agora, edições, Itatiaia, contato) são
+     cenas imersivas e ficam em img/cenas/ (ver LEIA-ME.md).
      Para trocar uma foto, salve a nova em img/ e troque o caminho aqui.
    - Para esconder um item opcional, apague a linha ou deixe "".
    ============================================================ */
@@ -25,11 +27,19 @@ window.GE_CONTEUDO = {
     parceira: { nome: "Goldko", logo: "img/logo-goldko.svg", logoEscuro: "img/logo-goldko-esc.svg" }   // deixe logo "" para esconder
   },
 
-  menu: { rotulo: "Ver cotas", alvo: "#cotas" },
+  /* Menu do topo: botão e atalhos para os capítulos (aparecem em telas largas) */
+  menu: {
+    rotulo: "Ver cotas", alvo: "#cotas",
+    capitulos: [
+      { rotulo: "O projeto", alvo: "#o-que-e" },
+      { rotulo: "Edições", alvo: "#edicao-1" },
+      { rotulo: "Itatiaia 2027", alvo: "#terceira" },
+      { rotulo: "Plano", alvo: "#plano" }
+    ]
+  },
 
   /* 01 · Capa */
   capa: {
-    imagem: "img/capa.webp",
     kicker: "Edição 5 anos",
     titulo: "Parque Nacional<br>do Itatiaia",
     data: "Mai/Jun 2027",
@@ -49,7 +59,6 @@ window.GE_CONTEUDO = {
 
   /* 03 · Conceito central */
   conceito: {
-    imagem: "img/conceito.webp",
     titulo: "O maior desafio nem sempre é <em>a trilha.</em>",
     paragrafos: [
       "Pessoas que vivem online são desafiadas a desligar, encarar desconfortos físicos, superar limites e reencontrar o próprio ritmo na natureza.",
@@ -60,7 +69,6 @@ window.GE_CONTEUDO = {
 
   /* 04 · Por que agora */
   porQueAgora: {
-    imagem: "img/agora.webp",
     titulo: "O offline virou <em>o novo luxo.</em>",
     paragrafos: [
       "Cresce o cansaço da hiperconexão e a busca por experiências analógicas, intensas e autênticas. As pessoas querem menos tela e mais vivência.",
@@ -108,7 +116,6 @@ window.GE_CONTEUDO = {
 
   /* 07 · Edição 1 */
   edicao1: {
-    imagem: "img/ed1-bg.webp",
     kicker: "Edição 1 · Março de 2026 · A estreia",
     titulo: "Vale do Pati",
     local: "Chapada Diamantina (BA)",
@@ -142,7 +149,6 @@ window.GE_CONTEUDO = {
 
   /* 08 · Edição 2 */
   edicao2: {
-    imagem: "img/ed2-bg.webp",
     kicker: "Edição 2 · Setembro/outubro de 2026 · A primeira coprodução",
     titulo: "Chapada dos Veadeiros",
     local: "Goiás · em parceria com a Chevrolet",
@@ -266,8 +272,9 @@ window.GE_CONTEUDO = {
       { t: "Paisagem que muda a escala.", d: "Campos de altitude, formações rochosas únicas e vista aberta da Serra da Mantiqueira." },
       { t: "Frio de montanha.", d: "No Agulhas Negras, as temperaturas podem ficar negativas no inverno. Isso põe produto e pessoas à prova." }
     ],
-    /* Fotos do Itatiaia. PROVISÓRIAS: as duas abaixo e a capa (img/capa.webp) foram geradas por IA. Troque pelas fotos reais quando chegarem. */
-    fotos: ["img/itatiaia-1.webp", "img/itatiaia-2.webp"]
+    /* Fotos reais do parque (Wikimedia Commons; os autores estão em "creditos", no fim do arquivo). */
+    fotos: ["img/itatiaia-a.webp", "img/itatiaia-b.webp", "img/itatiaia-c.webp"],
+    altimetro: "altitude"
   },
 
   /* 13 · Quem vai */
@@ -370,7 +377,6 @@ window.GE_CONTEUDO = {
 
   /* Encerramento. Preencha "link" (WhatsApp, e-mail ou formulário) para exibir o botão. */
   contato: {
-    imagem: "img/cta.webp",
     titulo: "Vamos caminhar <em>juntos?</em>",
     texto: "Escolha a cota que faz sentido para a sua marca e venha viver a edição de 5 anos.",
     botao: "Falar com a Galapagos",
@@ -380,5 +386,5 @@ window.GE_CONTEUDO = {
   rodape: "Galapagos Experience · Edição 5 anos · Material confidencial",
 
   /* Crédito obrigatório das fotos do Itatiaia (licença Creative Commons). Se trocar essas fotos, atualize aqui. */
-  creditos: "Fotos do Parque Nacional do Itatiaia: Marcio Metello (CC BY-SA 4.0) e KarlaFPaiva (CC BY-SA 3.0), via Wikimedia Commons."
+  creditos: "Fotos do Parque Nacional do Itatiaia via Wikimedia Commons: Marcio Metello, Henriquelb e Gilcimar Soares Liberato (CC BY-SA 4.0); KarlaFPaiva e Henrique Boney (CC BY-SA 3.0)."
 };
