@@ -371,7 +371,7 @@ html.anim .subida-pin{position:sticky;top:calc(var(--lvh)*11)}
 .grp+.grp{margin-top:clamp(16px,1.8vw,26px)}
 .grp h4{font-size:clamp(13px,1.1vw,15px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
 .grp li{position:relative;padding-left:1.3em;font-size:clamp(15px,1.25vw,18px);line-height:1.4;margin-top:.5em}
-.grp li::before{content:"";position:absolute;left:0;top:.55em;width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.55}
+
 .cota-nota{margin-top:clamp(18px,2vw,28px);padding-top:clamp(16px,1.8vw,24px);border-top:1px solid rgba(255,242,214,.35);font-size:clamp(14px,1.15vw,17px);line-height:1.45;opacity:.92}
 
 /* encerramento */
@@ -451,3 +451,8 @@ html.static .pillc,html.print .pillc{white-space:normal}
 
 /* ícones da 3ª edição */
 .ter-ic{display:block;width:clamp(44px,5vw,72px);height:auto;color:var(--teal);margin-bottom:clamp(14px,1.6vw,24px)}
+
+/* itens das cotas: ícone no lugar da bolinha */
+.grp li{display:flex;gap:.7em;padding-left:0;align-items:flex-start}
+.grp li .bi{flex:none;width:1.35em;height:1.35em;margin-top:.12em;opacity:.8}
+.cota.hl .bi{color:var(--teal)}.cota.trail .bi{color:var(--rust)}.cota.camp .bi{color:var(--orange-2)}

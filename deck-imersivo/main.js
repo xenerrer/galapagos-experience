@@ -363,13 +363,46 @@
     '</div></section>';
   }
 
+  /* um ícone de traço para cada item das cotas, escolhido pelo assunto do texto (SVG embutido) */
+  var BI = {
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    ticket: '<path d="M3 9a2 2 0 002-2V6h14v1a2 2 0 002 2v1.5a2 2 0 000 3V15a2 2 0 00-2 2v1H5v-1a2 2 0 00-2-2z" transform="translate(0 -1)"/><path d="M14 7v10" stroke-dasharray="2 2.4"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8z"/>',
+    camera: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/>',
+    news: '<path d="M5 4h11a2 2 0 012 2v14H7a2 2 0 01-2-2z"/><path d="M18 9h2a1 1 0 011 1v8a2 2 0 01-2 2M8.5 8.5h6M8.5 12h6M8.5 15.5h4"/>',
+    pen: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3M13 20h8"/>',
+    userplus: '<circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-7 7-7s7 3 7 7M19 5v6M16 8h6"/>',
+    flag: '<path d="M5 21V4M5 5h12l-2.5 4L17 13H5"/>',
+    flask: '<path d="M9 3h6M10 3v6L4.5 18.2A2 2 0 006.2 21h11.6a2 2 0 001.7-2.8L14 9V3"/><path d="M7.5 15h9"/>',
+    zap: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    megaphone: '<path d="M3 11v3a1 1 0 001 1h2l9 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M19 9a4 4 0 010 6M7 15l1 5h2.5l-1-4.5"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.6"/>'
+  };
+  var BI_REGRAS = [
+    [/quantidade|unidades/i, 'layers'], [/uso de imagem|conteúdos oficiais/i, 'image'], [/report/i, 'chart'],
+    [/exclusividade|categoria/i, 'lock'], [/press kit|caixa de memória|uso livre/i, 'box'], [/cupom|benefício/i, 'ticket'],
+    [/mailing/i, 'mail'], [/youtube|episód/i, 'play'], [/instagram|teaser|marcação/i, 'camera'], [/\bPR\b/, 'news'],
+    [/assinatura|apoiador/i, 'pen'], [/vaga|casting/i, 'userplus'], [/momento assinado/i, 'flag'], [/\blab\b|novidade/i, 'flask'],
+    [/ativação/i, 'zap'], [/presença|comunicação/i, 'megaphone']
+  ];
+  function bi(t) {
+    var k = 'check';
+    for (var i = 0; i < BI_REGRAS.length; i++) if (BI_REGRAS[i][0].test(t)) { k = BI_REGRAS[i][1]; break; }
+    return '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BI[k] + '</svg>';
+  }
+
   function cotas() {
     var s = C.cotas;
     var cards = s.itens.map(function (c) {
       return '<article class="cota ' + c.id + (c.destaque ? ' hl' : '') + '" data-rv>' +
         '<header><h3>' + c.nome + '</h3><p class="valor">' + c.valor + '</p><p class="frase">' + c.frase + '</p></header>' +
         c.grupos.map(function (g) {
-          return '<div class="grp"><h4>' + g.titulo + '</h4><ul>' + g.itens.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>';
+          return '<div class="grp"><h4>' + g.titulo + '</h4><ul>' + g.itens.map(function (i) { return '<li>' + bi(i) + '<span>' + i + '</span></li>'; }).join('') + '</ul></div>';
         }).join('') +
         (c.nota ? '<p class="cota-nota">' + c.nota + '</p>' : '') +
       '</article>';
