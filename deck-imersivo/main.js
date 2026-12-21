@@ -818,6 +818,8 @@
       mpAtivo = i;
       mpCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
       if (mpLeg) mpLeg.textContent = nomes[i];
+      if (emReserva) { atualizarReserva(i); return; }
+      if (!mpDog && i > 0) mpDog = setTimeout(function () { if (!mpLoadOk) reserva(); }, 9000);   /* vigia: 9 s com o mapa à vista e nada carregado */
       voar(i);
     };
     /* a biblioteca do mapa (210 KB) só é baixada quando a pessoa chega perto: ela não pesa na abertura da página */
@@ -833,6 +835,22 @@
     };
     /* aquecimento: já na segunda dobra, baixa em segundo plano os blocos de imagem e de relevo dos três cumes (para o voo não esperar a rede) */
     var aquecido = false;
+    /* reserva: se o navegador não conseguir o mapa 3D (WebGL indisponível ou rede bloqueada), mostra o Google Maps incorporado, que não precisa de chave */
+    var emReserva = false, mpIframe = null, mpLoadOk = false, mpDog = null;
+    var gmUrl = function (lat, lng, z) { return 'https://maps.google.com/maps?q=' + lat + ',' + lng + '&t=k&z=' + z + '&ie=UTF8&iwloc=&output=embed'; };
+    var reserva = function () {
+      if (emReserva) return; emReserva = true;
+      if (mpMap) { try { mpMap.remove(); } catch (e) {} mpMap = null; }
+      mpEl.style.display = 'none';
+      mpIframe = document.createElement('iframe'); mpIframe.className = 'mp-gm'; mpIframe.setAttribute('title', 'Mapa'); mpIframe.setAttribute('loading', 'lazy'); mpIframe.setAttribute('tabindex', '-1');
+      mpEl.parentNode.insertBefore(mpIframe, mpEl); atualizarReserva(mpAtivo);
+    };
+    var atualizarReserva = function (i) {
+      if (!mpIframe) return;
+      var lat = MP.geral.lat, lng = MP.geral.lng, z = 12;
+      if (i > 0) { var c = mpCards[i - 1]; lat = +c.dataset.lat; lng = +c.dataset.lng; z = 14; }
+      mpIframe.src = gmUrl(lat, lng, z);
+    };
     var ocioso = function (fn, ms) { if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: ms + 1500 }); else setTimeout(fn, ms); };
     var aquecerMapa = function () {
       if (aquecido || window.GE_NOAQ) return; aquecido = true;
@@ -860,7 +878,7 @@
       ocioso(proximo, 1500);
     };
     var criarMapa = function () {
-      if (mpMap) return;
+      if (mpMap || emReserva) return;
       if (!window.maplibregl) { carregarLib(criarMapa); return; }
       try {
         mpMap = new maplibregl.Map({
@@ -879,10 +897,12 @@
             terrain: { source: 'dem', exaggeration: MP.exagero || 1.5 }
           }
         });
-      } catch (e) { mpEl.parentNode.classList.add('sem-gl'); return; }
+      } catch (e) { reserva(); return; }
+      mpEl.addEventListener('webglcontextlost', function () { reserva(); }, false);
       window.GE_MAPA = mpMap;
       mpMap.on('error', function (e) { if (window.console) console.warn('mapa:', e && e.error && e.error.message); });
       mpMap.on('load', function () {
+        mpLoadOk = true;
         mpCards.forEach(function (c) {
           var pin = document.createElement('div'); pin.className = 'mp-pin';
           pin.innerHTML = '<i></i><b>' + c.querySelector('h3').textContent + '</b>';
