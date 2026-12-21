@@ -686,3 +686,6 @@ html.anim .stage.voo{background:transparent}
   .tr-card.k0::after{right:2%;bottom:-23px;clip-path:polygon(0 0,100% 0,100% 100%);width:46px}
   .tr-card.k1::after{left:3%;bottom:-23px;clip-path:polygon(0 0,100% 0,0 100%);width:46px}
 }
+/* contato: o cartão desce para a base da tela, livre das cabeças dos caminhantes */
+[data-palco=contato] .cx-cta{top:auto;bottom:calc(var(--barra) + clamp(14px,3.5vh,36px));padding-block:.8em}
+@media(max-width:700px){[data-palco=contato] .cx-cta{top:auto;bottom:calc(var(--barra) + 4vh)}}
