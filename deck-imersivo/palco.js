@@ -81,7 +81,7 @@
     var c = this.c, vw = c.clientWidth, vh = c.clientHeight;
     if (!vw || !vh) return null;
     var nome = (vh / vw > 1.05 && this.cfg.alta) ? 'alta' : 'larga';
-    var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4.2e6 / (vw * vh))));
+    var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8.5e6 / (vw * vh))));
     var W = Math.round(vw * dpr), H = Math.round(vh * dpr);
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
     this.vw = vw; this.vh = vh; this.dpr = dpr; this.V = this.cfg[nome];

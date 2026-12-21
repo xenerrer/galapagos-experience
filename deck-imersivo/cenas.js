@@ -121,8 +121,8 @@ window.GE_CENAS = {
     "frente": false,
     "z": 0.16,
     "larga": {
-      "w": 2560,
-      "h": 1707,
+      "w": 3200,
+      "h": 2133,
       "foco": [
         0.48,
         0.5
@@ -169,9 +169,9 @@ window.GE_CENAS = {
   },
   "ed1": {
     "img": "img/cenas/ed1",
-    "k0": 0.3,
-    "k1": 1.0,
-    "ponteiro": 0.008,
+    "k0": 0.6,
+    "k1": 0,
+    "ponteiro": 0,
     "frente": false,
     "moldura": false,
     "larga": {
@@ -224,9 +224,9 @@ window.GE_CENAS = {
   },
   "ed2": {
     "img": "img/cenas/ed2",
-    "k0": 0.3,
-    "k1": 1.0,
-    "ponteiro": 0.008,
+    "k0": 0.6,
+    "k1": 0,
+    "ponteiro": 0,
     "frente": false,
     "letra": "clara",
     "larga": {
@@ -332,9 +332,9 @@ window.GE_CENAS = {
   },
   "contato": {
     "img": "img/cenas/contato",
-    "k0": 0.3,
-    "k1": 1.0,
-    "ponteiro": 0.008,
+    "k0": 0.6,
+    "k1": 0,
+    "ponteiro": 0,
     "frente": false,
     "moldura": false,
     "larga": {
