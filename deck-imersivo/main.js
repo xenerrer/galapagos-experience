@@ -546,6 +546,7 @@
       var x0 = Math.max(g, P.naTela(Math.max(0, b[0]), 0)[0]), x1 = Math.min(P.vw - g, P.naTela(Math.min(1, b[2]), 0)[0]);
       encaixar(c.view.querySelector('[data-tit]'), x0, x1, nh + Math.max(10, P.vh * .025), P.naTela(0, b[3])[1] - Math.max(12, P.vh * .028));
       c.e.A.mult = c.el.classList.contains('noite') ? 0 : .5;
+      c.e.A.rec = c.cfg.semMascara ? 0 : 1;   /* cena em que o terreno não separa bem do céu (neblina): o título fica sempre inteiro por cima */
     }
   };
 
@@ -678,7 +679,8 @@
     tl.to(e, { z: c.cfg.z || (fica ? .35 : .6), duration: D }, 0);
     if (fica) return;
     var t0 = Math.max(.3, D - 1.5);
-    tl.to(e.A, { dy: .44, duration: .85, ease: 'power1.in' }, t0);
+    if (c.cfg.semMascara) tl.to(e.A, { a: 0, duration: .7, ease: 'power1.in' }, t0);   /* sem máscara: o título some em vez de descer atrás do terreno */
+    else tl.to(e.A, { dy: .44, duration: .85, ease: 'power1.in' }, t0);
     if (extras.length) tl.to(extras, { autoAlpha: 0, duration: .3 }, t0);
   };
 

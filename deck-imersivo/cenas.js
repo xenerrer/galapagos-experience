@@ -328,7 +328,8 @@ window.GE_CENAS = {
         0.45
       ],
       "brilho": 0.507
-    }
+    },
+    "semMascara": true
   },
   "contato": {
     "img": "img/cenas/contato",
