@@ -210,7 +210,7 @@
       return '<figure class="mo m' + i + '" data-rv>' + parImg(f, 0.08 + (i % 3) * 0.04) + '</figure>';
     }).join('');
     var logoP = s.logoParceira ? '<img class="ed-logo" src="' + attr(s.logoParceira) + '" alt="">' : '';
-    var s10 = cena === 'ed2' && CENAS.s10;
+    var s10 = false;   // cena do volante (montagem) removida
     return (s10 ? '<div class="stage s10" id="' + id + '" data-palco="s10" data-coreo="s10" style="--viagem:1.7"><div class="st-pin"><div class="st-view">' +
         palcoBase('s10', ' loading="lazy"') + '<div class="s10-tit" data-tit><p class="st-type" data-camada="0">' + palavras(s.kicker) + '</p></div>' +
       '</div></div></div>' : '') +
