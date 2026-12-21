@@ -45,7 +45,7 @@
       (n.sufixo ? '<span class="u">' + n.sufixo + '</span>' : '') + '</span>';
   }
   function parImg(src, speed, cls) {
-    return '<div class="pw ' + (cls || '') + '"><img class="par" data-speed="' + (speed || 0.12) + '" src="' + attr(src) + '" alt="" loading="lazy" decoding="async"></div>';
+    return '<div class="pw ' + (cls || '') + '"><div class="pz"><img class="par" data-speed="' + (speed || 0.12) + '" src="' + attr(src) + '" alt="" loading="lazy" decoding="async"></div></div>';
   }
 
   /* ---------- seções ---------- */
@@ -201,12 +201,14 @@
 
   /* ícones animados em loop (SVG + CSS, sem biblioteca): a chave "icone" de cada item em content.js escolhe qual usar */
   var OI = {
-    publicos: '<circle class="rp" cx="32" cy="34" r="11"/><circle class="rp r2" cx="32" cy="34" r="11"/><circle cx="32" cy="27" r="6"/><path d="M20 47c0-7 5-11 12-11s12 4 12 11"/>',
+    publicos: '<circle class="rp" cx="32" cy="32" r="8"/><circle class="rp r2" cx="32" cy="32" r="8"/><circle class="rp r3" cx="32" cy="32" r="8"/><circle cx="32" cy="26" r="6"/><path d="M20 46c0-7 5-11 12-11s12 4 12 11"/>',
     produto: '<path d="M14 23h36l-3 30H17z"/><path d="M24 23v-4a8 8 0 0116 0v4"/><path class="hb" fill="currentColor" stroke="none" d="M32 47s-8-5-8-10.5a4.6 4.6 0 018-2.6 4.6 4.6 0 018 2.6C40 42 32 47 32 47z"/>',
+    territorio: '<circle cx="32" cy="32" r="19"/><path d="M32 9v5M32 50v5M9 32h5M50 32h5"/><path class="ndl" fill="currentColor" stroke="none" d="M32 19l6 15-6-3-6 3z"/><circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/>',
+    lead: '<path d="M12 26h40L38.5 41v10l-13 5V41z"/><circle class="dr" cx="22" cy="10" r="2.6" fill="currentColor" stroke="none"/><circle class="dr d2" cx="32" cy="8" r="2.6" fill="currentColor" stroke="none"/><circle class="dr d3" cx="42" cy="10" r="2.6" fill="currentColor" stroke="none"/>',
     conteudo: '<rect class="bar" x="12" y="38" width="9" height="15" rx="2"/><rect class="bar b2" x="27.5" y="28" width="9" height="25" rx="2"/><rect class="bar b3" x="43" y="15" width="9" height="38" rx="2"/><path class="tr" d="M12 26l14-9 11 6 15-13"/>'
   };
   function oicone(i, k) {
-    var c = i.icone || ['publicos', 'produto', 'conteudo'][k];
+    var c = i.icone || ['publicos', 'produto', 'conteudo', 'territorio', 'lead'][k];
     return OI[c] ? '<svg class="oi" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="fundo" cx="32" cy="32" r="31" stroke="none"/>' + OI[c] + '</svg>' : '';
   }
 
@@ -426,9 +428,9 @@
     var cards = s.itens.map(function (c) {
       return '<article class="cota ' + c.id + (c.destaque ? ' hl' : '') + '" data-rv>' +
         '<header><h3>' + c.nome + '</h3><p class="valor">' + c.valor + '</p><p class="frase">' + c.frase + '</p></header>' +
-        c.grupos.map(function (g) {
+        '<div class="grps">' + c.grupos.map(function (g) {
           return '<div class="grp"><h4>' + g.titulo + '</h4><ul>' + g.itens.map(function (i) { return '<li>' + bi(i) + '<span>' + i + '</span></li>'; }).join('') + '</ul></div>';
-        }).join('') +
+        }).join('') + '</div>' +
         (c.nota ? '<p class="cota-nota">' + c.nota + '</p>' : '') +
       '</article>';
     }).join('');

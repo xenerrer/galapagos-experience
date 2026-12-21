@@ -443,11 +443,6 @@ html.static .pillc,html.print .pillc{white-space:normal}
 .dest-l{font-size:clamp(14px,1.6vw,24px);line-height:1.2;font-weight:600;color:var(--cream);max-width:9em}
 @media(max-width:520px){.dest li{padding:0 12px}}
 
-/* fotos das galerias: zoom leve ao passar o mouse (a propriedade "scale" soma com o parallax) */
-.mo .pw img,.it-fotos .pw img{transition:scale .7s cubic-bezier(.23,1,.32,1)}
-@media(hover:hover) and (pointer:fine){
-  .mo:hover .pw img,.it-fotos figure:hover .pw img{scale:1.07}
-}
 
 /* ícones da 3ª edição */
 .ter-ic{display:block;width:clamp(44px,5vw,72px);height:auto;color:var(--teal);margin-bottom:clamp(14px,1.6vw,24px)}
@@ -488,11 +483,6 @@ html.static .pillc,html.print .pillc{white-space:normal}
 @media(prefers-reduced-motion:reduce){.oi .rp,.oi .hb,.oi .bar,.oi .tr{animation:none}.oi .rp{opacity:.4}}
 html.static .oi .rp,html.static .oi .hb,html.static .oi .bar,html.static .oi .tr,html.print .oi *{animation:none}
 
-/* zoom das fotos das galerias: o GSAP (parallax) é dono do "transform" e do "scale" da imagem, então o zoom vem do tamanho dela dentro da moldura */
-.mo .pw img,.it-fotos .pw img{transition:width .7s cubic-bezier(.23,1,.32,1),height .7s cubic-bezier(.23,1,.32,1),left .7s cubic-bezier(.23,1,.32,1),top .7s cubic-bezier(.23,1,.32,1)}
-@media(hover:hover) and (pointer:fine){
-  .mo:hover .pw img,.it-fotos figure:hover .pw img{width:108%;height:127%;left:-4%;top:-13.5%;scale:none}
-}
 
 /* zoom da bolinha: o @ e os seguidores descem junto, para não ficarem por baixo da foto */
 .bub b,.bub small{transition:transform .35s cubic-bezier(.23,1,.32,1)}
@@ -536,16 +526,6 @@ html.static .galho img,html.print .galho{animation:none}
 /* gráfico dos cumes: as bordas esmaecem (esquerda, direita e base) em vez de terminarem cortadas */
 .ridge{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
 
-/* cotas: uma embaixo da outra (largura toda). O cabeçalho (nome, valor, frase) fica à esquerda e os grupos de itens em duas colunas à direita */
-@media(min-width:1000px){
-  .cotas-grid{grid-template-columns:1fr;gap:clamp(18px,2vw,30px)}
-  .cota{display:grid;grid-template-columns:minmax(240px,.8fr) 1fr 1fr;column-gap:clamp(24px,3.2vw,56px);row-gap:clamp(18px,2vw,30px);align-items:start;padding:clamp(28px,3.2vw,52px)}
-  .cota header{grid-column:1;grid-row:1 / span 3;margin-bottom:0;position:sticky;top:calc(var(--svh)*12)}
-  .cota .grp{grid-column:auto}
-  .cota .grp+.grp{margin-top:0}
-  .cota .cota-nota{grid-column:2 / -1;margin-top:0}
-  .cota .valor{font-size:clamp(38px,4.4vw,68px)}
-}
 
 /* segunda dobra: portal */
 .portal{position:relative;background:var(--teal);color:var(--cream)}
@@ -575,3 +555,49 @@ html.anim .portal{height:calc(var(--lvh)*100*(1 + var(--viagem,1.7)))}
   .chip:hover{background-size:100% 100%;color:var(--cream)}
   .chips.mini .chip:hover{color:var(--teal)}
 }
+
+/* ícone "novos públicos": três ondas finas que se abrem a partir da pessoa, sem engrossar (traço de espessura fixa) */
+.oi .rp{fill:none;stroke:currentColor;stroke-width:1.6;vector-effect:non-scaling-stroke;animation:oi-onda 3.2s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.oi .rp.r2{animation-delay:1.05s}.oi .rp.r3{animation-delay:2.1s}
+@keyframes oi-onda{0%{transform:scale(1);opacity:.55}80%{opacity:0}100%{transform:scale(3.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.oi .rp{animation:none;opacity:.25;transform:scale(2)}}
+
+/* ícones 4 e 5: bússola (a agulha oscila) e funil (pontos caem e entram) */
+.oi .ndl{transform-box:fill-box;transform-origin:50% 50%;animation:oi-agulha 4.2s ease-in-out infinite}
+.oi .dr{animation:oi-cai 2.4s cubic-bezier(.5,0,.8,.6) infinite;opacity:0}
+.oi .dr.d2{animation-delay:.8s}.oi .dr.d3{animation-delay:1.6s}
+@keyframes oi-agulha{0%,100%{transform:rotate(-28deg)}30%{transform:rotate(40deg)}55%{transform:rotate(-12deg)}75%{transform:rotate(14deg)}}
+@keyframes oi-cai{0%{transform:translateY(0);opacity:0}15%{opacity:1}75%{transform:translateY(26px);opacity:1}100%{transform:translateY(32px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.oi .ndl,.oi .dr{animation:none}.oi .dr{opacity:1}}
+html.static .oi .ndl,html.static .oi .dr,html.print .oi .ndl{animation:none}
+
+/* galerias: o zoom é de uma camada própria (.pz) por fora da imagem, para não brigar com o parallax do GSAP nem deixar vãos */
+.pz{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .75s cubic-bezier(.23,1,.32,1);will-change:transform}
+@media(hover:hover) and (pointer:fine){
+  .mo:hover .pz,.it-fotos figure:hover .pz{transform:scale(1.07)}
+}
+
+/* cotas: faixas na largura toda. Topo com nome e frase à esquerda e o valor grande à direita; embaixo, cada grupo num painel,
+   todos da mesma largura, lado a lado (sem vãos nem colunas desiguais) */
+.cota{display:block;padding:clamp(26px,3vw,48px)}
+.cota header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nome valor" "frase valor";column-gap:clamp(20px,4vw,72px);align-items:end;padding-bottom:clamp(20px,2.4vw,34px);margin-bottom:clamp(20px,2.4vw,34px);border-bottom:2px solid color-mix(in srgb,currentColor 22%,transparent);position:static}
+.cota header h3{grid-area:nome;font-size:clamp(20px,2vw,30px);align-self:start}
+.cota header .valor{grid-area:valor;font-size:clamp(44px,6vw,98px);line-height:.9;margin:0;text-align:right;white-space:nowrap}
+.cota header .frase{grid-area:frase;max-width:34ch;margin:.5em 0 0}
+.cota.camp header .valor{font-size:clamp(28px,3.2vw,50px);white-space:normal;max-width:9em;line-height:1}
+.grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(12px,1.5vw,20px)}
+.cota .grp,.cota .grp+.grp{margin:0;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:clamp(14px,1.6vw,22px);padding:clamp(18px,1.9vw,28px)}
+.cota .grp h4{display:flex;align-items:center;gap:.6em;margin-bottom:clamp(12px,1.4vw,18px);opacity:1;font-size:clamp(12px,1vw,14px);letter-spacing:.07em}
+.cota .grp h4::before{content:"";width:.7em;height:.7em;border-radius:50%;background:currentColor;opacity:.9}
+.cota .grp li{margin-top:.75em}
+.cota .grp li:first-child{margin-top:0}
+.cota .cota-nota{margin-top:clamp(16px,1.8vw,26px);border-top:0;padding-top:0}
+@media(max-width:699px){
+  .cota header{grid-template-columns:1fr;grid-template-areas:"nome" "valor" "frase"}
+  .cota header .valor{text-align:left;margin:.2em 0 0}
+}
+
+/* cotas empilhadas, uma por faixa */
+.cotas-grid{grid-template-columns:1fr;gap:clamp(18px,2vw,30px);align-items:stretch}
+.cota{width:100%}
+.cota header h3{white-space:normal}
