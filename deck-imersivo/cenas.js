@@ -339,8 +339,8 @@ window.GE_CENAS = {
     "frente": false,
     "moldura": false,
     "larga": {
-      "w": 2560,
-      "h": 1711,
+      "w": 3200,
+      "h": 2138,
       "foco": [
         0.5,
         0.5
