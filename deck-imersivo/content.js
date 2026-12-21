@@ -389,5 +389,5 @@ window.GE_CONTEUDO = {
   rodape: "Galapagos Experience · Edição 5 anos · Material confidencial",
 
   /* Crédito obrigatório das fotos do Itatiaia (licença Creative Commons). Se trocar essas fotos, atualize aqui. */
-  creditos: "Fotos do Parque Nacional do Itatiaia via Wikimedia Commons: Marcio Metello, Henriquelb e Gilcimar Soares Liberato (CC BY-SA 4.0); KarlaFPaiva e Henrique Boney (CC BY-SA 3.0)."
+  creditos: "Fotos do Parque Nacional do Itatiaia via Wikimedia Commons: Marcio Metello, Henriquelb e Gilcimar Soares Liberato (CC BY-SA 4.0); KarlaFPaiva e Henrique Boney (CC BY-SA 3.0). Mapa 3D: imagens de satélite Esri, Maxar, Earthstar Geographics; relevo Mapzen / AWS Terrain Tiles; MapLibre GL JS."
 };

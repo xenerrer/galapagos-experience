@@ -79,32 +79,19 @@
      como um mapa. A forma é sorteada (cada transição é diferente) e um filtro de ruído (feTurbulence) rói as bordas. */
   var RISE_N = 0;
   function rnd(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function costa(r, base, amp, passo) {
-    var pts = [], x = -40, ph = r() * 6.28, ph2 = r() * 6.28;
-    while (x <= 1480) { var y = base + amp * Math.sin(x / 190 + ph) + amp * .55 * Math.sin(x / 83 + ph2) + (r() - .5) * amp * .5; pts.push([x, y]); x += passo * (.6 + r() * .8); }
-    var d = 'M-40,520 L' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
-    for (var k = 1; k < pts.length; k++) { var a = pts[k - 1], b = pts[k], mx = (a[0] + b[0]) / 2; d += ' Q' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ' ' + mx.toFixed(1) + ',' + ((a[1] + b[1]) / 2).toFixed(1); }
-    return d + ' L1480,' + pts[pts.length - 1][1].toFixed(1) + ' L1480,520 Z';
-  }
-  function ilha(r, cx, cy, rx, ry) {
-    var n = 9, p = [];
-    for (var k = 0; k < n; k++) { var a = k / n * 6.283, f = .65 + r() * .6; p.push([cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]); }
-    var d = 'M' + ((p[0][0] + p[n - 1][0]) / 2).toFixed(1) + ',' + ((p[0][1] + p[n - 1][1]) / 2).toFixed(1);
-    for (var q = 0; q < n; q++) { var c = p[q], nx = p[(q + 1) % n]; d += ' Q' + c[0].toFixed(1) + ',' + c[1].toFixed(1) + ' ' + ((c[0] + nx[0]) / 2).toFixed(1) + ',' + ((c[1] + nx[1]) / 2).toFixed(1); }
-    return d + ' Z';
+  /* linha de crista suave: soma de quatro ondas de escalas diferentes (sem ilhas soltas e sem filtro, que pesa no Safari) */
+  function costa(r, base, amp) {
+    var F = [1 / 300, 1 / 130, 1 / 60, 1 / 26], A = [1, .5, .26, .12], P = [r() * 6.28, r() * 6.28, r() * 6.28, r() * 6.28], pts = [], x, k;
+    for (x = -140; x <= 1580; x += 22) { var y = base; for (k = 0; k < 4; k++) y += amp * A[k] * Math.sin(x * F[k] + P[k]); pts.push([x, y]); }
+    var d = 'M-140,520 L-140,' + pts[0][1].toFixed(1);
+    for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i]; d += ' Q' + a[0] + ',' + a[1].toFixed(1) + ' ' + ((a[0] + b[0]) / 2) + ',' + ((a[1] + b[1]) / 2).toFixed(1); }
+    return d + ' L1580,' + pts[pts.length - 1][1].toFixed(1) + ' L1580,520 Z';
   }
   function subida() {
-    var r = rnd(7 + ++RISE_N * 101), ilhas = '';
-    var nI = 4 + Math.floor(r() * 3);
-    for (var k = 0; k < nI; k++) ilhas += '<path class="' + (r() > .45 ? 'rf' : 'rb') + '" d="' + ilha(r, 80 + r() * 1280, 40 + r() * 70, 14 + r() * 46, 8 + r() * 22) + '"/>';
+    var r = rnd(7 + ++RISE_N * 101);
     return '<svg class="rise" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><g>' +
-      '<path class="rb" d="' + costa(r, 105, 26, 70) + '"/>' +
-      '<path class="rf" d="' + costa(r, 140, 24, 60) + '"/>' + ilhas + '</g></svg>';
-  }
-  function filtroOrganico() {
-    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="organico" filterUnits="userSpaceOnUse" x="-120" y="-60" width="1680" height="640" color-interpolation-filters="sRGB">' +
-      '<feTurbulence type="fractalNoise" baseFrequency=".011 .03" numOctaves="3" seed="7" result="n"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';
+      '<path class="rb" d="' + costa(r, 96, 30) + '"/>' +
+      '<path class="rf" d="' + costa(r, 134, 26) + '"/></g></svg>';
   }
 
   /* cena com o título no céu: ele nasce de trás do terreno quando a cena chega e se põe quando a câmera avança */
@@ -402,7 +389,7 @@
   function mapaPicos() {
     var s = C.itatiaia, mp = s.mapa; if (!mp) return '';
     var picos = s.picos.slice().sort(function (a, b) { return b.alt - a.alt; });
-    return '<section class="sec dark-teal mapa sobe" id="mapa">' + subida() + '<div class="wrap">' +
+    return '<section class="sec dark-teal mapa" id="mapa"><div class="wrap">' +
       '<h2 class="display mp-tit" data-rv>' + mp.titulo + '</h2>' +
       '<div class="mp-grid"><ol class="mp-cards">' + picos.map(function (p, i) {
         return '<li class="mp-card" data-i="' + (i + 1) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '" data-brg="' + (p.brg || 0) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
@@ -804,20 +791,11 @@
   });
 
   /* transição orgânica: a "costa" sobe do fundo, a camada de trás primeiro, e as ilhas crescem e derivam; o ruído do filtro se move com a rolagem */
-  var risesEl = gsap.utils.toArray('.sobe>.rise');
-  risesEl.forEach(function (sv, i) {
-    var rb = sv.querySelector('.rb'), rf = sv.querySelector('path.rf'), ilhas = gsap.utils.toArray(sv.querySelectorAll('path')).slice(2);
-    var sec = sv.parentNode;
-    gsap.set(rb, { y: 150 }); gsap.set(rf, { y: 215 });
-    gsap.set(ilhas, { y: 170, scale: .2, opacity: 0, transformOrigin: '50% 50%', transformBox: 'fill-box' });
-    var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 38%', scrub: .7 } });
-    tl.to(rb, { y: 0, ease: 'power2.out', duration: 1 }, 0)
-      .to(rf, { y: 0, ease: 'power2.out', duration: 1 }, .12)
-      .to(ilhas, { y: 0, scale: 1, opacity: 1, ease: 'back.out(1.6)', duration: .8, stagger: .08 }, .3);
-    /* depois de formada, a borda continua respirando com a rolagem (as ilhas derivam um pouco) */
-    ilhas.forEach(function (il, k) {
-      gsap.to(il, { x: (k % 2 ? 1 : -1) * (14 + k * 7), y: (k % 2 ? -1 : 1) * 6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 40%', end: 'top -60%', scrub: .6 } });
-    });
+  /* a borda da seção que sobe já nasce orgânica (nada de aparecer de baixo); as duas cristas andam em sentidos opostos com a rolagem */
+  gsap.utils.toArray('.sobe>.rise').forEach(function (sv) {
+    var rb = sv.querySelector('path.rb'), rf = sv.querySelector('path.rf'), sec = sv.parentNode;
+    gsap.fromTo(rb, { x: -70, y: 20 }, { x: 50, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
+    gsap.fromTo(rf, { x: 50, y: 8 }, { x: -40, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
   });
   /* mapa 3D (MapLibre, sem chave): voa para o cume do card que está no centro da tela */
   var mpCards = gsap.utils.toArray('.mp-card'), mpEl = document.getElementById('mp-gl'), mpLeg = document.querySelector('.mp-leg');
@@ -847,7 +825,7 @@
       if (mpMap) return;
       try {
         mpMap = new maplibregl.Map({
-          container: mpEl, interactive: false, attributionControl: { compact: true }, maxPitch: 85, fadeDuration: 300,
+          container: mpEl, interactive: false, attributionControl: false, maxPitch: 85, fadeDuration: 300,
           center: [MP.geral.lng, MP.geral.lat], zoom: MP.geral.z, pitch: MP.geral.pitch, bearing: 0,
           style: { version: 8,
             sources: {
