@@ -417,3 +417,11 @@ html.static .pillc,html.print .pillc{white-space:normal}
   .stats.n5 .stat-n{font-size:clamp(40px,4.3vw,66px)}
   .stats.n5 .stat-l{font-size:clamp(14px,1.15vw,17px)}
 }
+
+/* bolinhas dos participantes: zoom ao passar o mouse */
+.bub{position:relative}
+.bub .av{transition:transform .35s cubic-bezier(.23,1,.32,1),box-shadow .35s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){
+  .bub:hover{z-index:5}
+  .bub:hover .av{transform:scale(1.22);box-shadow:0 0 0 3px var(--orange)}
+}
