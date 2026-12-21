@@ -300,38 +300,37 @@
     '</div></section>';
   }
 
+  /* Gráfico dos três cumes: maciço rochoso em facetas (como a Agulhas Negras da capa), com a rota percorrendo as cristas.
+     Os rótulos ficam numa fileira no alto, acima de tudo, ligados aos cumes por linhas pontilhadas. */
   function ridge(picos) {
-    var W = 1200, H = 440, base = 400, k = 0.36, min = 1800;
-    var xs = [360, 640, 930];           /* Couto, Agulhas Negras, Sino (ilustração) */
-    var ordem = [1, 0, 2];              /* posição de cada pico no desenho */
-    var pts = ordem.map(function (idx, i) { var p = picos[idx]; return { x: xs[i], y: base - (p.alt - min) * k, p: p }; });
-    var d = 'M0,' + (base - 90) + ' C90,' + (base - 120) + ' 150,' + (base - 170) + ' 230,' + (base - 190);
-    pts.forEach(function (pt, i) {
-      var prev = i ? pts[i - 1].x : 230;
-      d += ' C' + (prev + (pt.x - prev) * 0.35) + ',' + (pt.y + 70) + ' ' + (pt.x - 60) + ',' + (pt.y + 12) + ' ' + pt.x + ',' + pt.y;
-      d += ' C' + (pt.x + 60) + ',' + (pt.y + 14) + ' ' + (pt.x + 100) + ',' + (pt.y + 90) + ' ' + (pt.x + 150) + ',' + (pt.y + 120);
-    });
-    d += ' C1080,' + (base - 140) + ' 1140,' + (base - 100) + ' ' + W + ',' + (base - 70) + ' L' + W + ',' + base + ' L0,' + base + ' Z';
-    var route = 'M60,' + (base - 40) + ' C200,' + (base - 120) + ' 280,' + (base - 190) + ' ' + pts[0].x + ',' + (pts[0].y + 10) + ' S' + (pts[1].x - 40) + ',' + (pts[1].y + 60) + ' ' + pts[1].x + ',' + (pts[1].y + 8) + ' S' + (pts[2].x - 50) + ',' + (pts[2].y + 70) + ' ' + pts[2].x + ',' + (pts[2].y + 8);
-    var topo = 62, yy = function (alt) { return base - (alt - min) * k; };
+    var W = 1200, H = 540, base = 520, min = 1800, k = 0.333;
+    var xs = [290, 600, 930], ordem = [1, 0, 2];                 /* Couto, Agulhas Negras, Sino */
+    var pts = ordem.map(function (idx, i) { var p = picos[idx]; return { x: xs[i], y: Math.round(base - (p.alt - min) * k), p: p }; });
+    var P = pts.map(function (q) { return q.y; });                /* alturas dos três cumes */
+    var cr = [[0, 500], [70, 470], [130, 440], [180, 400], [215, 360], [250, 300], [272, 268], [290, P[0]], [312, P[0] + 38], [335, P[0] + 26], [360, 300], [395, 285], [430, 340], [470, 330], [500, 295], [530, 268], [565, 236], [585, P[1] + 15], [600, P[1]],
+              [622, P[1] + 32], [648, P[1] + 25], [670, 262], [705, 252], [735, 300], [770, 330], [800, 312], [840, 286], [880, 258], [910, P[2] + 8], [930, P[2]], [952, P[2] + 28], [975, P[2] + 22], [1010, 300], [1050, 332], [1090, 352], [1140, 410], [1200, 450]];
+    var d = 'M' + cr.map(function (q) { return q[0] + ',' + q[1]; }).join(' L') + ' L' + W + ',' + base + ' L0,' + base + ' Z';
+    var fundo = 'M0,470 L60,440 L120,412 L170,430 L230,390 L300,360 L380,395 L450,350 L520,372 L590,330 L660,352 L740,318 L810,345 L880,320 L960,350 L1040,330 L1110,372 L1200,400 L1200,' + base + ' L0,' + base + ' Z';
+    var route = 'M60,478 L180,400 L250,300 L290,' + P[0] + ' L430,340 L500,295 L600,' + P[1] + ' L735,300 L800,312 L930,' + P[2];
+    var yy = function (alt) { return Math.round(base - (alt - min) * k); };
     var grade = [2000, 2400].map(function (alt) {
-      return '<g class="gd"><line x1="64" x2="' + W + '" y1="' + yy(alt) + '" y2="' + yy(alt) + '"/><text x="0" y="' + (yy(alt) + 5) + '">' + fmt(alt) + ' m</text></g>';
+      return '<g class="gd"><line x1="86" x2="' + W + '" y1="' + yy(alt) + '" y2="' + yy(alt) + '"/><text x="0" y="' + (yy(alt) + 5) + '">' + fmt(alt) + ' m</text></g>';
     }).join('');
-    /* o rótulo de cada cume fica numa fileira no alto, ligado ao ponto por uma linha pontilhada: nada atravessa o texto */
-    var labels = pts.map(function (pt) {
-      return '<g class="pk" data-alt="' + pt.p.alt + '" data-nome="' + attr(pt.p.nome) + '"><line class="ld" x1="' + pt.x + '" x2="' + pt.x + '" y1="' + (topo + 42) + '" y2="' + (pt.y - 14) + '"/>' +
-        '<circle class="ring" cx="' + pt.x + '" cy="' + pt.y + '" r="15"/><circle cx="' + pt.x + '" cy="' + pt.y + '" r="8"/>' +
-        '<text x="' + pt.x + '" y="' + topo + '" class="alt" text-anchor="middle">' + fmt(pt.p.alt) + ' m</text>' +
-        '<text x="' + pt.x + '" y="' + (topo + 28) + '" class="nm" text-anchor="middle">' + pt.p.nome + '</text></g>';
+    var faces = pts.map(function (q) {
+      return '<path class="fl" d="M' + q.x + ',' + q.y + ' L' + (q.x - 20) + ',' + (q.y + 70) + ' L' + (q.x - 130) + ',' + base + ' L' + (q.x - 30) + ',' + base + ' Z"/>' +
+             '<path class="fd" d="M' + q.x + ',' + q.y + ' L' + (q.x + 190) + ',' + base + ' L' + (q.x - 30) + ',' + base + ' L' + (q.x - 6) + ',' + (q.y + 100) + ' Z"/>';
     }).join('');
-    /* lado sombreado de cada cume: dá volume sem degradê */
-    var faces = pts.map(function (pt) { return '<path class="fc" d="M' + pt.x + ',' + pt.y + ' L' + (pt.x + 150) + ',' + (pt.y + 120) + ' L' + (pt.x + 70) + ',' + base + ' L' + (pt.x - 6) + ',' + base + ' Z"/>'; }).join('');
-    return '<svg class="ridge" viewBox="0 0 ' + W + ' ' + (H + 40) + '" role="img" aria-label="Ilustração dos três cumes: ' + picos.map(function (p) { return p.nome + ' ' + fmt(p.alt) + ' m'; }).join(', ') + '">' +
-      '<defs><clipPath id="rg-clip"><path d="' + d + '"/></clipPath></defs>' +
-      '<g transform="translate(0 40)">' + grade +
-      '<path class="rg-back" d="M0,' + (base - 60) + ' C180,' + (base - 150) + ' 300,' + (base - 120) + ' 470,' + (base - 190) + ' S760,' + (base - 120) + ' 900,' + (base - 170) + ' S1120,' + (base - 90) + ' ' + W + ',' + (base - 120) + ' L' + W + ',' + base + ' L0,' + base + ' Z"/>' +
+    var labels = pts.map(function (q) {
+      return '<g class="pk" data-alt="' + q.p.alt + '" data-nome="' + attr(q.p.nome) + '"><line class="ld" x1="' + q.x + '" x2="' + q.x + '" y1="84" y2="' + (q.y - 18) + '"/>' +
+        '<circle class="ring" cx="' + q.x + '" cy="' + q.y + '" r="15"/><circle cx="' + q.x + '" cy="' + q.y + '" r="8"/>' +
+        '<text x="' + q.x + '" y="36" class="alt" text-anchor="middle">' + fmt(q.p.alt) + ' m</text>' +
+        '<text x="' + q.x + '" y="66" class="nm" text-anchor="middle">' + q.p.nome + '</text></g>';
+    }).join('');
+    return '<svg class="ridge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ilustração dos três cumes: ' + picos.map(function (p) { return p.nome + ' ' + fmt(p.alt) + ' m'; }).join(', ') + '">' +
+      '<defs><clipPath id="rg-clip"><path d="' + d + '"/></clipPath></defs>' + grade +
+      '<path class="rg-back" d="' + fundo + '"/>' +
       '<path class="rg" d="' + d + '"/><g clip-path="url(#rg-clip)">' + faces + '</g>' +
-      '<path class="route" d="' + route + '"/>' + labels + '</g></svg>';
+      '<path class="route" d="' + route + '"/>' + labels + '</svg>';
   }
 
   function itatiaia() {
