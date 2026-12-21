@@ -429,3 +429,11 @@ html.static .pillc,html.print .pillc{white-space:normal}
 /* Edição 2: título centralizado */
 [data-palco=ed2] .cx-tit{text-align:center}
 [data-palco=ed2] .cx-kick{margin-inline:auto}
+
+/* destaque da edição: três números em linha */
+.dest{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0}
+.dest li{display:flex;flex-direction:column;gap:.35em;padding:0 clamp(14px,3vw,48px);border-left:2px solid rgba(247,166,0,.45)}
+.dest li:first-child{padding-left:0;border-left:0}
+.dest-n{font-size:clamp(48px,7.4vw,120px);font-weight:700;line-height:.86;letter-spacing:-.05em;color:var(--orange)}
+.dest-l{font-size:clamp(14px,1.6vw,24px);line-height:1.2;font-weight:600;color:var(--cream);max-width:9em}
+@media(max-width:520px){.dest li{padding:0 12px}}

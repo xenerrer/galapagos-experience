@@ -205,6 +205,16 @@
     }).join('') + '</ul>';
   }
 
+  /* "4 dias · 10 influenciadores · 7 vídeos oficiais" vira três blocos: número grande + legenda */
+  function destaqueEd(t) {
+    var partes = String(t).split(/\s*·\s*/);
+    if (partes.length < 2 || !partes.every(function (p) { return /^\d/.test(p); })) return '<p class="lead-orange" data-rv>' + t + '</p>';
+    return '<ul class="dest" data-rv>' + partes.map(function (p) {
+      var m = p.match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+      return '<li><span class="dest-n">' + m[1] + '</span><span class="dest-l">' + m[2] + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
   function edicao(s, id, tone, cena) {
     var fotos = (s.fotos || []).map(function (f, i) {
       return '<figure class="mo m' + i + '" data-rv>' + parImg(f, 0.08 + (i % 3) * 0.04) + '</figure>';
@@ -218,7 +228,7 @@
       '<section class="sec ed ' + tone + ' sobe">' + subida() +
       '<div class="wrap">' +
         '<div class="ed-intro">' +
-          '<p class="lead-orange" data-rv>' + s.destaque + '</p>' +
+          destaqueEd(s.destaque) +
           '<p class="body" data-rv>' + s.texto + '</p>' +
         '</div>' +
         '<div class="mosaic">' + fotos + '</div>' +
