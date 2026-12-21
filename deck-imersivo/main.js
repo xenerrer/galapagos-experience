@@ -160,8 +160,10 @@
   function agora() {
     var s = C.porQueAgora;
     return cenaCeu('agora', 'agora', s.titulo) +
-      '<section class="sec brown agora-txt sobe">' + subida() + '<div class="wrap">' +
-        '<div class="body grande">' + s.paragrafos.map(function (p) { return '<p data-rv>' + p + '</p>'; }).join('') + '</div>' +
+      '<section class="sec brown agora-txt sobe">' + subida() +
+        (PRINT ? '' : '<div class="at-bg" aria-hidden="true"><img src="img/cenas/agora' + (ALTA ? '-m' : '') + '.webp" alt="" loading="lazy" decoding="async"></div>') +
+        '<div class="wrap at-in">' +
+        '<div class="body grande rev">' + s.paragrafos.map(function (p) { return '<p>' + (ANIM ? palavras(p) : p) + '</p>'; }).join('') + '</div>' +
       '</div></section>';
   }
 
@@ -694,6 +696,17 @@
   /* a serra da seção seguinte sobe em dois planos */
   gsap.utils.toArray('.rise .rb').forEach(function (p) {
     gsap.fromTo(p, { yPercent: 38 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: p.closest('.sec'), start: 'top bottom', end: 'top 35%', scrub: true } });
+  });
+
+  /* texto "O offline virou o novo luxo": a foto do pôr do sol continua ao fundo, escurecida, e as palavras acendem com a rolagem */
+  var atw = gsap.utils.toArray('.agora-txt .rev .w');
+  if (atw.length) {
+    gsap.set(atw, { opacity: .16 });
+    gsap.to(atw, { opacity: 1, ease: 'none', stagger: .12, scrollTrigger: { trigger: '.agora-txt .rev', start: 'top 78%', end: 'bottom 52%', scrub: .4 } });
+    finais.push(function () { gsap.set(atw, { opacity: 1 }); });
+  }
+  gsap.utils.toArray('.at-bg img').forEach(function (im) {
+    gsap.fromTo(im, { yPercent: -7, scale: 1.12 }, { yPercent: 7, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.agora-txt', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   /* galhos: um leve vaivém com a rolagem (o balanço fica no CSS, na imagem) */
