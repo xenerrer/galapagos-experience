@@ -408,3 +408,12 @@ html.static .pillc,html.print .pillc{white-space:normal}
   .pillc{white-space:normal}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* estatísticas: todas na mesma linha em telas largas (sem uma sobrando embaixo) */
+@media(min-width:1000px){
+  .stats.n3{grid-template-columns:repeat(3,1fr)}
+  .stats.n4{grid-template-columns:repeat(4,1fr)}
+  .stats.n5{grid-template-columns:repeat(5,1fr);gap:clamp(18px,2vw,32px)}
+  .stats.n5 .stat-n{font-size:clamp(40px,4.3vw,66px)}
+  .stats.n5 .stat-l{font-size:clamp(14px,1.15vw,17px)}
+}
