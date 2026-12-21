@@ -772,7 +772,12 @@
       pks.forEach(function (g, n) { var on = p >= marcos[n] - .004; g.style.opacity = on ? 1 : 0; g.style.visibility = on ? 'visible' : 'hidden'; if (on) onde = noms[n]; });
       altiN.textContent = fmt(Math.round(a)); if (altiNome) altiNome.textContent = onde;
     }
-    gsap.to(sub, { p: 1, ease: 'none', onUpdate: pintar, scrollTrigger: { trigger: '.subida', start: 'top 18%', end: 'bottom 82%', scrub: .25 } });
+    /* a rota termina de se desenhar antes de a seção sair da tela: o trecho vai do momento em que o gráfico fixa
+       (topo a 11% da altura) até o momento em que ele solta (a base da seção encosta no fim do gráfico) */
+    var subPin = document.querySelector('.subida-pin');
+    gsap.timeline({ scrollTrigger: { trigger: '.subida', start: 'top 11%', end: function () { return 'bottom ' + Math.round(window.innerHeight * .11 + subPin.offsetHeight) + 'px'; }, scrub: .25, invalidateOnRefresh: true } })
+      .to(sub, { p: 1, duration: .82, ease: 'none', onUpdate: pintar })
+      .to({}, { duration: .18 });
     pintar();
     finais.push(function () { sub.p = 1; pintar(); });
   }
