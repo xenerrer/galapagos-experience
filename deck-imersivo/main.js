@@ -129,14 +129,22 @@
 
   function oQueE() {
     var s = C.oQueE, resto = s.paragrafos.slice(1);
-    return '<section class="sec teal split sobe" id="o-que-e">' + subida() +
-      '<div class="wrap grid-2">' +
-        '<div class="col-txt">' +
-          '<h2 class="display" data-rv>' + s.titulo + '</h2>' +
-          '<div class="body" data-rv>' + paras(s.paragrafos.slice(0, 1)) + '</div>' +
-        '</div>' +
-        '<div class="col-img" data-rv>' + parImg(s.imagem, 0.1, 'tall') + '</div>' +
-      '</div></section>' +
+    /* com animação: "portal". A foto começa numa moldura à direita, com pílulas flutuando, e na rolagem cresce até a tela cheia */
+    var abertura = ANIM
+      ? '<section class="portal sobe" id="o-que-e" style="--viagem:1.7">' + subida() + '<div class="pt-pin">' +
+          '<div class="pt-frame"><img src="' + attr(s.imagem) + '" alt="" decoding="async"></div>' +
+          '<div class="pt-txt"><div class="pt-in"><h2 class="display">' + s.titulo + '</h2><div class="body">' + paras(s.paragrafos.slice(0, 1)) + '</div></div></div>' +
+          '<ul class="pt-pills" aria-hidden="true">' + (s.pilulas || []).map(function (t, i) { return '<li class="pt-pill p' + i + '">' + t + '</li>'; }).join('') + '</ul>' +
+        '</div></section>'
+      : '<section class="sec teal split sobe" id="o-que-e">' + subida() +
+        '<div class="wrap grid-2">' +
+          '<div class="col-txt">' +
+            '<h2 class="display" data-rv>' + s.titulo + '</h2>' +
+            '<div class="body" data-rv>' + paras(s.paragrafos.slice(0, 1)) + '</div>' +
+          '</div>' +
+          '<div class="col-img" data-rv>' + parImg(s.imagem, 0.1, 'tall') + '</div>' +
+        '</div></section>';
+    return abertura +
       /* entrar na mata: a câmera avança para a cachoeira e os parágrafos passam por ela */
       (resto.length && CENAS.mata ? '<div class="stage voo" data-palco="mata" data-coreo="voo" style="--viagem:' + (0.5 + resto.length * 1.3) + '"><div class="st-pin"><div class="st-view">' +
         palcoBase('mata', ' loading="lazy"') + '</div>' +
@@ -566,6 +574,7 @@
 
   if (STATIC || typeof gsap === 'undefined') { document.documentElement.classList.add('static'); cenas.forEach(function (c) { c.el.classList.add('sem-gl'); }); return; }
   gsap.registerPlugin(ScrollTrigger);
+  var finais = [];   /* funções que levam números e barras ao valor final (impressão direta) */
   ScrollTrigger.config({ ignoreMobileResize: true });   /* no celular a barra do navegador some e volta: não recalcular tudo a cada vez */
 
   var lenis = null;
@@ -711,6 +720,24 @@
     gsap.fromTo(im, { yPercent: -7, scale: 1.12 }, { yPercent: 7, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.agora-txt', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
+  /* portal da segunda dobra: a moldura da foto cresce até a tela cheia; texto e pílulas saem antes */
+  var pt = document.querySelector('.portal');
+  if (pt) {
+    var ptm = window.innerWidth < 820, ptf = pt.querySelector('.pt-frame'), pti = ptf.querySelector('img'), ptx = pt.querySelector('.pt-in'), ptp = gsap.utils.toArray('.pt-pill');
+    gsap.set(ptf, { clipPath: ptm ? 'inset(47% 6% 7% 6% round 26px)' : 'inset(11% 5% 11% 54% round 34px)' });
+    gsap.set(pti, { scale: 1.12, xPercent: ptm ? 0 : 24 });   /* no computador a moldura mostra só o lado direito da tela: desloca a foto para o homem ficar dentro dela */
+    gsap.set(ptp, { autoAlpha: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: pt, start: 'top top', end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true } })
+      .fromTo(ptp, { autoAlpha: 0, y: 26, scale: .92 }, { autoAlpha: 1, y: 0, scale: 1, duration: .22, stagger: .08, ease: 'power2.out' }, 0)
+      .to(ptp, { y: function (i) { return -34 - i * 16; }, duration: .6, ease: 'none' }, .1)
+      .to(pti, { scale: 1.08, duration: .6, ease: 'none' }, 0)
+      .to(ptx, { autoAlpha: 0, y: -64, duration: .3, ease: 'power1.in' }, .42)
+      .to(ptp, { autoAlpha: 0, duration: .22 }, .5)
+      .to(ptf, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: .8, ease: 'power2.inOut' }, .52)
+      .to(pti, { scale: 1, xPercent: 0, duration: .8, ease: 'power2.inOut' }, .52)
+      .to({}, { duration: .3 });
+  }
+
   /* galhos: um leve vaivém com a rolagem (o balanço fica no CSS, na imagem) */
   gsap.utils.toArray('.galho').forEach(function (g) {
     var sec = g.parentNode, dir = g.classList.contains('g-b') ? -1 : 1;
@@ -731,7 +758,6 @@
   });
 
   /* contadores */
-  var finais = [];
   gsap.utils.toArray('.num').forEach(function (el) {
     var to = parseFloat(el.dataset.to), d = parseInt(el.dataset.d, 10) || 0, v = el.querySelector('.v');
     var o = { v: 0 }, tw = null;

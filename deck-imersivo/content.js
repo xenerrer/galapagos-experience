@@ -49,6 +49,8 @@ window.GE_CONTEUDO = {
   /* 02 · O que é */
   oQueE: {
     imagem: "img/o-que-e.webp",
+    /* três ideias do texto, que flutuam em volta da foto na segunda dobra */
+    pilulas: ["Viver offline primeiro", "Registrar o que fizer sentido", "Compartilhar (pra inspirar) depois"],
     titulo: "A nova conexão é <em>estar desconectado.</em>",
     paragrafos: [
       "A Galapagos Experience é um projeto proprietário da Galapagos Outdoor e uma das formas mais genuínas de colocar nosso propósito em prática: <b>inspirar as pessoas a se (re)conectarem com a natureza.</b>",
