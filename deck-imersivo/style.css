@@ -533,3 +533,10 @@ html.static .galho img,html.print .galho{animation:none}
 .agora-txt .body.grande{font-size:clamp(24px,3.4vw,52px);line-height:1.22;max-width:21em;font-weight:500;letter-spacing:-.02em}
 .agora-txt .body.grande b{color:var(--orange-2)}
 html.static .agora-txt .w,html.print .agora-txt .w{opacity:1}
+
+/* galhos: o cabo (a ponta de madeira) sempre fica para fora da tela, nunca aparece.
+   O louro (b) tem o cabo à direita e as folhas à esquerda; o de folhas amareladas (a) tem o cabo à esquerda. */
+.galho.g-l img,.galho.g-r img{scale:1}
+.galho.g-l:has(.g-b) img{scale:-1 1}
+.galho.g-r:has(.g-a) img{scale:-1 1}
+.galho.g-r{right:-8vw}.galho.g-l{left:-8vw}
