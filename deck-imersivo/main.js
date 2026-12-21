@@ -791,6 +791,33 @@
     gsap.fromTo(el, { yPercent: 18 - i * 4, rotate: (i % 2 ? 8 : -10) }, { yPercent: -22, rotate: (i % 2 ? -6 : 8), ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: .8 } });
   });
 
+  /* transição orgânica: a "costa" sobe do fundo, a camada de trás primeiro, e as ilhas crescem e derivam; o ruído do filtro se move com a rolagem */
+  var risesEl = gsap.utils.toArray('.sobe>.rise');
+  risesEl.forEach(function (sv, i) {
+    var rb = sv.querySelector('.rb'), rf = sv.querySelector('path.rf'), ilhas = gsap.utils.toArray(sv.querySelectorAll('path')).slice(2);
+    var sec = sv.parentNode;
+    gsap.set(rb, { y: 150 }); gsap.set(rf, { y: 215 });
+    gsap.set(ilhas, { y: 170, scale: .2, opacity: 0, transformOrigin: '50% 50%', transformBox: 'fill-box' });
+    var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 38%', scrub: .7 } });
+    tl.to(rb, { y: 0, ease: 'power2.out', duration: 1 }, 0)
+      .to(rf, { y: 0, ease: 'power2.out', duration: 1 }, .12)
+      .to(ilhas, { y: 0, scale: 1, opacity: 1, ease: 'back.out(1.6)', duration: .8, stagger: .08 }, .3);
+    /* depois de formada, a borda continua respirando com a rolagem (as ilhas derivam um pouco) */
+    ilhas.forEach(function (il, k) {
+      gsap.to(il, { x: (k % 2 ? 1 : -1) * (14 + k * 7), y: (k % 2 ? -1 : 1) * 6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 40%', end: 'top -60%', scrub: .6 } });
+    });
+  });
+  var turb = document.querySelector('#organico feTurbulence');
+  if (turb && risesEl.length) {
+    var lastF = 0;
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (self) {
+      var vh = window.innerHeight, perto = risesEl.some(function (el) { var r = el.getBoundingClientRect(); return r.bottom > -40 && r.top < vh + 40; });
+      if (!perto) return;
+      var f = .011 + (self.scroll() % 1800) / 1800 * .004;   /* o desenho da costa se desloca devagar */
+      if (Math.abs(f - lastF) > .00008) { turb.setAttribute('baseFrequency', f.toFixed(5) + ' ' + (f * 2.7).toFixed(5)); lastF = f; }
+    } });
+  }
+
   /* galhos: um leve vaivém com a rolagem (o balanço fica no CSS, na imagem) */
   gsap.utils.toArray('.galho').forEach(function (g) {
     var sec = g.parentNode, dir = g.classList.contains('g-b') ? -1 : 1;
