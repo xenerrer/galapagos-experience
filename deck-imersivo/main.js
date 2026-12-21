@@ -168,7 +168,13 @@
   function agora() {
     var s = C.porQueAgora;
     return cenaCeu('agora', 'agora', s.titulo) +
-      '<section class="sec brown agora-txt sobe">' + subida() + '<div class="wrap">' +
+      '<section class="sec brown agora-txt sobe">' + subida() +
+        (PRINT ? '' : '<div class="at-topo" aria-hidden="true"><img class="at-curvas" src="' + GE_u('img/topo.svg') + '" alt="">' +
+          '<svg class="at-rota" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">' +
+            '<path class="at-linha" d="M110,780 C380,720 400,540 620,500 S880,400 1000,300 S1300,280 1480,150" />' +
+            '<g class="at-pts"><circle cx="620" cy="500" r="9"/><circle cx="1000" cy="300" r="9"/><circle cx="1480" cy="150" r="9"/></g>' +
+          '</svg></div>') +
+        '<div class="wrap at-in">' +
         '<div class="body grande">' + s.paragrafos.map(function (p) { return '<p data-rv>' + p + '</p>'; }).join('') + '</div>' +
       '</div></section>';
   }
@@ -631,7 +637,7 @@
   };
   COREO.capa.linha = function (c, tl, D) {
     var e = c.e;
-    tl.to(e, { z: .72, duration: D }, 0)
+    tl.to(e, { z: .86, duration: D }, 0)
       .to([c.pin.querySelector('.capa-ui'), c.pin.querySelector('.capa-kicker')], { autoAlpha: 0, duration: .32 }, .02)
       .to(e.B, { dy: .46, duration: 1.0, ease: 'power1.in' }, .05)
       .to(e.A, { dy: .52, duration: 1.05, ease: 'power1.in' }, .14);
@@ -715,6 +721,17 @@
     gsap.set(atw, { opacity: .16 });
     gsap.to(atw, { opacity: 1, ease: 'none', stagger: .12, scrollTrigger: { trigger: '.agora-txt .rev', start: 'top 78%', end: 'bottom 52%', scrub: .4 } });
     finais.push(function () { gsap.set(atw, { opacity: 1 }); });
+  }
+  /* mapa topográfico: as curvas deslizam devagar e a rota se desenha com a rolagem */
+  var atl = document.querySelector('.at-linha');
+  if (atl) {
+    var atlen = atl.getTotalLength();
+    gsap.set(atl, { strokeDasharray: '2 14', strokeDashoffset: 0 });
+    gsap.set('.at-pts circle', { opacity: 0, scale: .4, transformOrigin: '50% 50%', transformBox: 'fill-box' });
+    var attl = gsap.timeline({ scrollTrigger: { trigger: '.agora-txt', start: 'top 70%', end: 'bottom 60%', scrub: .6 } });
+    attl.fromTo('.at-rota', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', duration: 1 }, 0)
+        .to('.at-pts circle', { opacity: 1, scale: 1, stagger: .28, duration: .2 }, .15);
+    gsap.fromTo('.at-curvas', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.agora-txt', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
   gsap.utils.toArray('.at-bg img').forEach(function (im) {
     gsap.fromTo(im, { yPercent: -7, scale: 1.12 }, { yPercent: 7, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.agora-txt', start: 'top bottom', end: 'bottom top', scrub: true } });

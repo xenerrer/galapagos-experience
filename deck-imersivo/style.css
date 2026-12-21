@@ -601,3 +601,27 @@ html.static .oi .ndl,html.static .oi .dr,html.print .oi .ndl{animation:none}
 .cotas-grid{grid-template-columns:1fr;gap:clamp(18px,2vw,30px);align-items:stretch}
 .cota{width:100%}
 .cota header h3{white-space:normal}
+
+/* "O offline virou o novo luxo": mapa topográfico decorativo ao fundo */
+.agora-txt{position:relative;overflow:hidden}
+.at-topo{position:absolute;inset:0;z-index:0;pointer-events:none}
+.at-curvas,.at-rota{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover}
+.at-curvas{opacity:.16;will-change:transform}
+.at-linha{stroke:var(--orange);stroke-width:4;stroke-linecap:round;opacity:.85}
+.at-pts circle{fill:var(--orange);stroke:var(--brown);stroke-width:4}
+.at-in{position:relative;z-index:2}
+@media(max-width:700px){.at-curvas{opacity:.12}}
+html.static .at-rota,html.print .at-topo{clip-path:none}
+
+/* 3ª edição: cartões menores */
+.ter-nums{gap:clamp(12px,1.4vw,20px)}
+.ter-nums>div{min-height:clamp(150px,13.5vw,200px);padding:clamp(18px,1.9vw,28px);gap:clamp(12px,1.4vw,20px);border-radius:clamp(16px,1.8vw,26px)}
+.ter-nums .ter-n{font-size:clamp(50px,5.6vw,92px)}
+.ter-nums .ter-l{font-size:clamp(14px,1.2vw,18px)}
+.ter-nums .ter-ic{width:clamp(40px,3.8vw,56px);top:clamp(14px,1.6vw,22px);right:clamp(14px,1.6vw,22px);padding:clamp(8px,.8vw,12px)}
+
+/* transição orgânica: a cena da mata sobe sobre a segunda dobra com uma borda irregular (máscara), em vez de um corte reto */
+html.anim .stage.voo{margin-top:calc(var(--lvh)*-9);position:relative;z-index:3}
+html.anim .stage.voo .st-pin{-webkit-mask:url(img/borda.svg) top/100% 9vh no-repeat,linear-gradient(#000,#000) 0 calc(9vh - 1px)/100% calc(100% - 9vh + 1px) no-repeat;mask:url(img/borda.svg) top/100% 9vh no-repeat,linear-gradient(#000,#000) 0 calc(9vh - 1px)/100% calc(100% - 9vh + 1px) no-repeat}
+
+html.anim .stage.voo{background:transparent}

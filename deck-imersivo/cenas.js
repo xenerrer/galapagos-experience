@@ -7,8 +7,8 @@ window.GE_CENAS = {
   "capa": {
     "img": "img/cenas/capa",
     "k0": 0.3,
-    "k1": 1.7,
-    "ponteiro": 0.012,
+    "k1": 2.21,
+    "ponteiro": 0.0216,
     "frente": false,
     "moldura": false,
     "larga": {
@@ -273,118 +273,104 @@ window.GE_CENAS = {
   },
   "itatiaia": {
     "img": "img/cenas/itatiaia",
-    "k0": 0.3,
-    "k1": 1.5,
-    "ponteiro": 0.01,
+    "k0": 0.5,
+    "k1": 0,
+    "ponteiro": 0,
     "frente": false,
     "larga": {
-      "w": 2560,
-      "h": 1920,
+      "w": 3200,
+      "h": 2133,
       "foco": [
-        0.48,
+        0.5,
         0.55
       ],
       "fuga": [
-        0.48,
-        0.62
-      ],
-      "ancora": [
-        0.56,
-        0.6
+        0.5,
+        0.55
       ],
       "ceu": [
-        0.04,
-        0.0,
-        0.62,
-        0.45
+        0.03,
+        0,
+        0.7,
+        0.32
       ],
-      "brilho": 0.498
+      "brilho": 0.799
     },
     "alta": {
       "w": 1440,
-      "h": 1636,
+      "h": 1920,
       "foco": [
-        0.5152,
+        0.5,
         0.55
       ],
       "fuga": [
-        0.5152,
-        0.62
-      ],
-      "ancora": [
-        0.56,
-        0.56
+        0.5,
+        0.55
       ],
       "ceu": [
-        -0.1515,
-        0.0,
-        0.7273,
-        0.45
+        0.04,
+        0,
+        0.96,
+        0.3
       ],
-      "brilho": 0.507
+      "brilho": 0.799
     },
-    "semMascara": true
+    "semMascara": true,
+    "z": 0.3
   },
   "contato": {
     "img": "img/cenas/contato",
-    "k0": 0.6,
+    "k0": 0.5,
     "k1": 0,
     "ponteiro": 0,
     "frente": false,
     "moldura": false,
     "larga": {
       "w": 3200,
-      "h": 2138,
+      "h": 2000,
       "foco": [
         0.5,
-        0.5
+        0.55
       ],
       "fuga": [
         0.5,
-        0.45
-      ],
-      "ancora": [
-        0.31,
-        0.4
+        0.55
       ],
       "ceu": [
-        0.05,
-        0.0,
-        0.95,
-        0.27
+        0.04,
+        0,
+        0.96,
+        0.3
       ],
-      "brilho": 0.836
+      "brilho": 0.778
     },
     "alta": {
       "w": 1440,
-      "h": 1604,
+      "h": 1613,
       "foco": [
         0.5,
-        0.5
+        0.55
       ],
       "fuga": [
         0.5,
-        0.45
-      ],
-      "ancora": [
-        0.31,
-        0.36
+        0.55
       ],
       "ceu": [
-        -0.25,
-        0.0,
-        1.25,
-        0.27
+        0.04,
+        0,
+        0.96,
+        0.28
       ],
-      "brilho": 0.857
+      "brilho": 0.778
     },
-    "z": 0.3
+    "z": 0.3,
+    "semMascara": true
   },
   "mata": {
     "img": "img/cenas/mata",
     "k0": 0.5,
-    "k1": 0.3,
-    "ponteiro": 0.008,
+    "k1": 0,
+    "ponteiro": 0,
     "frente": false,
     "moldura": false,
     "z": 0.9,
