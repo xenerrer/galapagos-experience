@@ -499,3 +499,6 @@ html.static .oi .rp,html.static .oi .hb,html.static .oi .bar,html.static .oi .tr
 @media(hover:hover) and (pointer:fine){
   .bub:hover b,.bub:hover small{transform:translateY(calc(var(--w)*.14))}
 }
+
+/* Edição 2: selo da parceria centralizado */
+[data-palco=ed2] .cx-base{left:0;right:0;display:flex;justify-content:center}
