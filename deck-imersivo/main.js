@@ -278,13 +278,13 @@
 
   /* ícones de traço (SVG embutido, sem arquivos externos); a chave "icone" de cada número em content.js escolhe qual usar */
   var ICONES = {
-    pessoas: '<circle cx="24" cy="17" r="7"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13"/><circle cx="40" cy="20" r="5" opacity=".6"/><path d="M42 29c5 1 9 5 9 11" opacity=".6"/><circle cx="8" cy="20" r="5" opacity=".6"/><path d="M6 29c-5 1-9 5-9 11" opacity=".6" transform="translate(6 0)"/>',
-    dias: '<rect x="8" y="12" width="48" height="42" rx="6"/><path d="M8 26h48M22 7v10M42 7v10"/><path d="M32 33v10M27 38l5-5 5 5" />',
-    cume: '<path d="M4 50l17-28 9 14 7-10 23 24z"/><path d="M17 31l4-9 4 9" opacity=".6"/><path d="M37 26l3 5" opacity=".6"/>'
+    pessoas: '<circle cx="32" cy="21" r="7.5"/><path d="M18 47c0-8.5 6-14 14-14s14 5.5 14 14"/><circle cx="12.5" cy="27" r="5"/><path d="M4 45c0-6 3.5-9.5 8.5-9.5"/><circle cx="51.5" cy="27" r="5"/><path d="M60 45c0-6-3.5-9.5-8.5-9.5"/>',
+    dias: '<rect x="8" y="12" width="48" height="43" rx="7"/><path d="M8 26h48M22 7v10M42 7v10"/><g fill="currentColor" stroke="none"><circle cx="20" cy="36" r="2.4"/><circle cx="32" cy="36" r="2.4"/><circle cx="44" cy="36" r="2.4"/><circle cx="20" cy="46" r="2.4"/><circle cx="32" cy="46" r="2.4"/></g>',
+    cume: '<path d="M3 54L24 22l11 17 8-12 18 27z"/><path d="M24 22V8M24 8h11l-3.5 3.5L35 15H24"/><path d="M18.5 30.5l5.5 3 5-3.5" opacity=".7"/>'
   };
   function icone(n, i) {
     var k = n.icone || ['pessoas', 'dias', 'cume'][i];
-    return ICONES[k] ? '<svg class="ter-ic" viewBox="-4 0 72 58" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[k] + '</svg>' : '';
+    return ICONES[k] ? '<svg class="ter-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[k] + '</svg>' : '';
   }
 
   function terceira() {
