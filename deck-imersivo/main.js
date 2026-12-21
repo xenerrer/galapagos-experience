@@ -394,7 +394,7 @@
       '<section class="sec dark-teal it sobe">' + subida() + '<div class="wrap">' +
       '<div class="subida"><div class="subida-pin">' +
         '<p class="alti" aria-hidden="true"><span class="alti-n">' + fmt(Math.max.apply(null, s.picos.map(function (p) { return p.alt; }))) + '</span><span class="alti-u">m</span><small class="alti-nome">' + (s.altimetro || '') + '</small></p>' +
-        '<div class="ridge-w">' + ridge(s.picos) + '<p class="src">' + s.fontePicos + ' · ilustração fora de escala</p></div>' +
+        '<div class="ridge-w">' + ridge(s.picos) + '</div>' +
       '</div></div>' +
       fotos +
       '<ul class="it-list">' + s.itens.map(function (i) {
