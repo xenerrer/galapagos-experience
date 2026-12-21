@@ -61,9 +61,9 @@ window.GE_CENAS = {
   "trilha": {
     "img": "img/cenas/trilha",
     "k0": 0.5,
-    "k1": 1.7,
-    "ponteiro": 0.008,
-    "frente": true,
+    "k1": 0,
+    "ponteiro": 0,
+    "frente": false,
     "moldura": false,
     "larga": {
       "w": 2560,
@@ -110,7 +110,8 @@ window.GE_CENAS = {
         0.3
       ],
       "brilho": 0.899
-    }
+    },
+    "z": 0.6
   },
   "agora": {
     "img": "img/cenas/agora",
