@@ -146,7 +146,7 @@ window.GE_CONTEUDO = {
       { nome: "Sofia e Edu (Ponto Azul)", handle: "@pontoazulbr", seg: "264 mil", foto: "img/p/pontoazulbr.webp" },
       { nome: "Edu (Médico Abmar)", handle: "@dudu.teles", seg: "3,3 mil", foto: "img/p/dudu.teles.webp" }
     ],
-    fotos: ["img/pati-1.webp", "img/pati-6.webp", "img/pati-3.webp", "img/pati-4.webp", "img/pati-5.webp", "img/pati-2.webp"]
+    fotos: ["img/pati-1.webp", "img/pati-6.webp", "img/pati-3.webp", "img/pati-4b.webp", "img/pati-5.webp", "img/pati-2.webp"]
   },
 
   /* 08 · Edição 2 */
