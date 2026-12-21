@@ -318,10 +318,10 @@
       '<p class="body dark ter-txt" data-rv>' + s.texto + '</p>' +
       '<div class="ter-big">' + s.numeros.map(function (n, i) {
         var pal = String(n.rotulo).split(' '), w = pal.shift(), resto = pal.join(' ');
-        var deco = [['deco-planta', 'd-a'], ['galho-b', 'd-b'], ['galho-a', 'd-c']][i] || ['galho-a', 'd-c'];
+        var deco = [['deco-flor', 'd-a'], ['deco-beija', 'd-b'], ['deco-brom', 'd-c']][i] || ['deco-flor', 'd-c'];
         return '<div class="tb tb' + i + '" data-rv><span class="tb-n">' + num({ valor: n.valor, casas: 0 }) + '</span>' +
           '<span class="tb-w">' + w + '</span>' + (resto ? '<span class="tb-c">' + resto + '</span>' : '') +
-          (PRINT ? '' : '<img class="tb-d ' + deco[1] + '" src="img/' + deco[0] + '.webp" alt="" aria-hidden="true" loading="lazy">') + '</div>';
+          (PRINT ? '' : '<img class="tb-d ' + deco[1] + '" src="img/' + deco[0] + '.webp" alt="" aria-hidden="true" loading="lazy">' + (i === 0 ? '<img class="tb-d d-e" src="img/deco-bastao.webp" alt="" aria-hidden="true" loading="lazy">' : '')) + '</div>';
       }).join('') + '</div>' +
       '<p class="ter-nota" data-rv>' + s.nota + '</p>' +
     '</div></section>';

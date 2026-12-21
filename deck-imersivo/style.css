@@ -648,3 +648,9 @@ html.anim .stage.voo{background:transparent}
 .tb-d.d-b{left:-30%;top:-22%;width:clamp(130px,16vw,280px)}
 .tb-d.d-c{right:-22%;top:-30%;width:clamp(120px,13vw,230px)}
 .tb-d.d-a{right:-30%;top:-18%;width:clamp(100px,11vw,190px)}
+
+/* elementos reais recortados (flor, beija-flor, bromélia, bastão) */
+.tb-d.d-a{right:-24%;top:-20%;width:clamp(90px,10vw,170px)}
+.tb-d.d-e{left:34%;top:46%;width:clamp(70px,8vw,140px);z-index:4}
+.tb-d.d-b{left:-34%;top:-18%;width:clamp(130px,15vw,260px)}
+.tb-d.d-c{right:-26%;top:-34%;width:clamp(120px,13vw,230px)}
