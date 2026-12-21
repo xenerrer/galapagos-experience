@@ -75,10 +75,36 @@
     return '<img class="st-plate" src="' + attr(GE_u(c.img + (ALTA && c.alta ? '-m' : '') + '.webp')) + '" alt=""' + (extra || '') + '><canvas class="st-gl" aria-hidden="true"></canvas>';
   }
   /* borda em forma de serra: a seção seguinte sobe por cima da cena */
+  /* Transição orgânica entre seções: a seção de baixo sobe com uma borda de "costa" irregular, com baías, penínsulas e ilhas,
+     como um mapa. A forma é sorteada (cada transição é diferente) e um filtro de ruído (feTurbulence) rói as bordas. */
+  var RISE_N = 0;
+  function rnd(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function costa(r, base, amp, passo) {
+    var pts = [], x = -40, ph = r() * 6.28, ph2 = r() * 6.28;
+    while (x <= 1480) { var y = base + amp * Math.sin(x / 190 + ph) + amp * .55 * Math.sin(x / 83 + ph2) + (r() - .5) * amp * .5; pts.push([x, y]); x += passo * (.6 + r() * .8); }
+    var d = 'M-40,520 L' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (var k = 1; k < pts.length; k++) { var a = pts[k - 1], b = pts[k], mx = (a[0] + b[0]) / 2; d += ' Q' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ' ' + mx.toFixed(1) + ',' + ((a[1] + b[1]) / 2).toFixed(1); }
+    return d + ' L1480,' + pts[pts.length - 1][1].toFixed(1) + ' L1480,520 Z';
+  }
+  function ilha(r, cx, cy, rx, ry) {
+    var n = 9, p = [];
+    for (var k = 0; k < n; k++) { var a = k / n * 6.283, f = .65 + r() * .6; p.push([cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]); }
+    var d = 'M' + ((p[0][0] + p[n - 1][0]) / 2).toFixed(1) + ',' + ((p[0][1] + p[n - 1][1]) / 2).toFixed(1);
+    for (var q = 0; q < n; q++) { var c = p[q], nx = p[(q + 1) % n]; d += ' Q' + c[0].toFixed(1) + ',' + c[1].toFixed(1) + ' ' + ((c[0] + nx[0]) / 2).toFixed(1) + ',' + ((c[1] + nx[1]) / 2).toFixed(1); }
+    return d + ' Z';
+  }
   function subida() {
-    return '<svg class="rise" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path class="rb" d="M0,120 L0,52 C80,40 140,18 220,24 C300,30 340,60 420,50 C500,40 560,8 640,14 C720,20 760,48 840,44 C920,40 980,20 1060,26 C1140,32 1200,62 1280,56 C1340,52 1400,30 1440,28 L1440,120 Z"/>' +
-      '<path class="rf" d="M0,120 L0,80 C60,72 110,54 170,60 C230,66 270,90 330,82 C400,72 440,34 520,30 C580,27 610,52 670,58 C740,65 790,44 860,38 C930,32 960,14 1030,12 C1090,10 1130,44 1200,52 C1270,60 1330,40 1380,44 C1410,46 1430,54 1440,58 L1440,120 Z"/></svg>';
+    var r = rnd(7 + ++RISE_N * 101), ilhas = '';
+    var nI = 4 + Math.floor(r() * 3);
+    for (var k = 0; k < nI; k++) ilhas += '<path class="' + (r() > .45 ? 'rf' : 'rb') + '" d="' + ilha(r, 80 + r() * 1280, 40 + r() * 70, 14 + r() * 46, 8 + r() * 22) + '"/>';
+    return '<svg class="rise" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#organico)">' +
+      '<path class="rb" d="' + costa(r, 105, 26, 70) + '"/>' +
+      '<path class="rf" d="' + costa(r, 140, 24, 60) + '"/>' + ilhas + '</g></svg>';
+  }
+  function filtroOrganico() {
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="organico" filterUnits="userSpaceOnUse" x="-120" y="-60" width="1680" height="640" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency=".011 .03" numOctaves="3" seed="7" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';
   }
 
   /* cena com o título no céu: ele nasce de trás do terreno quando a cena chega e se põe quando a câmera avança */
@@ -461,7 +487,7 @@
   document.title = C.meta.titulo;
   var md = document.querySelector('meta[name=description]'); if (md) md.content = C.meta.descricao;
   document.getElementById('app').innerHTML =
-    nav() + hero() + oQueE() + conceito() + agora() + quemSomos() + oportunidade() +
+    filtroOrganico() + nav() + hero() + oQueE() + conceito() + agora() + quemSomos() + oportunidade() +
     edicao(C.edicao1, 'edicao-1', 'teal', 'ed1') + edicao(C.edicao2, 'edicao-2', 'brown', 'ed2') +
     vozes() + parceiros() + terceira() + itatiaia() + quemVai() + plano() + cotas() + contato();
 

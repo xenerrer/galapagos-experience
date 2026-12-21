@@ -689,3 +689,9 @@ html.anim .stage.voo{background:transparent}
 /* contato: o cartão desce para a base da tela, livre das cabeças dos caminhantes */
 [data-palco=contato] .cx-cta{top:auto;bottom:calc(var(--barra) + clamp(14px,3.5vh,36px));padding-block:.8em}
 @media(max-width:700px){[data-palco=contato] .cx-cta{top:auto;bottom:calc(var(--barra) + 4vh)}}
+
+/* borda orgânica maior */
+html.anim .sobe>.rise{height:clamp(90px,14vw,230px);bottom:calc(100% - 2px);overflow:hidden}
+/* o corte do mapa topográfico fica só na camada dele; assim a borda orgânica de cima não é recortada */
+.agora-txt{overflow:visible}
+.at-topo{overflow:hidden}
