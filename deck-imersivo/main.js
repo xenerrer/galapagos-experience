@@ -732,7 +732,7 @@
     var atlen = atl.getTotalLength();
     gsap.set(atl, { strokeDasharray: '2 14', strokeDashoffset: 0 });
     gsap.set('.at-pts circle', { opacity: 0, scale: .4, transformOrigin: '50% 50%', transformBox: 'fill-box' });
-    var attl = gsap.timeline({ scrollTrigger: { trigger: '.agora-txt', start: 'top 70%', end: 'bottom 60%', scrub: .6 } });
+    var attl = gsap.timeline({ scrollTrigger: { trigger: '.agora-txt', start: 'top 100%', end: 'top 20%', scrub: .6 } });   /* a rota começa a se desenhar já quando a seção entra na tela */
     attl.fromTo('.at-rota', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', duration: 1 }, 0)
         .to('.at-pts circle', { opacity: 1, scale: 1, stagger: .28, duration: .2 }, .15);
     gsap.fromTo('.at-curvas', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.agora-txt', start: 'top bottom', end: 'bottom top', scrub: true } });
