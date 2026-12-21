@@ -403,6 +403,24 @@
     '</div></section>';
   }
 
+  /* seção do mapa: os cards dos cumes à esquerda e, ao lado, o Google Maps que muda de lugar conforme a rolagem */
+  function gmUrl(lat, lng, z, tipo) { return 'https://maps.google.com/maps?q=' + lat + ',' + lng + '&t=' + (tipo || 'k') + '&z=' + z + '&ie=UTF8&iwloc=&output=embed'; }
+  function mapaPicos() {
+    var s = C.itatiaia, mp = s.mapa; if (!mp) return '';
+    var picos = s.picos.slice().sort(function (a, b) { return b.alt - a.alt; });
+    var frames = [{ lat: mp.geral.lat, lng: mp.geral.lng, z: mp.geral.z, nome: 'Parque Nacional do Itatiaia' }].concat(picos.map(function (p) { return { lat: p.lat, lng: p.lng, z: mp.zoom, nome: p.nome }; }));
+    return '<section class="sec dark-teal mapa sobe" id="mapa">' + subida() + '<div class="wrap">' +
+      '<h2 class="display mp-tit" data-rv>' + mp.titulo + '</h2>' +
+      '<div class="mp-grid"><ol class="mp-cards">' + picos.map(function (p, i) {
+        return '<li class="mp-card" data-i="' + (i + 1) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
+          '<a class="mp-link" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">' + mp.botao + '</a></li>';
+      }).join('') + '</ol>' +
+      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : frames.map(function (f, i) {
+        return '<iframe class="mp-if' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" title="' + attr(f.nome) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" src="' + gmUrl(f.lat, f.lng, f.z, mp.tipo) + '"></iframe>';
+      }).join('')) + '<span class="mp-leg">' + frames[0].nome + '</span></div></div></div>' +
+    '</div></section>';
+  }
+
   function quemVai() {
     var s = C.quemVai;
     return '<section class="sec cream qv" id="quem-vai"><div class="wrap qv-grid">' +
@@ -489,7 +507,7 @@
   document.getElementById('app').innerHTML =
     filtroOrganico() + nav() + hero() + oQueE() + conceito() + agora() + quemSomos() + oportunidade() +
     edicao(C.edicao1, 'edicao-1', 'teal', 'ed1') + edicao(C.edicao2, 'edicao-2', 'brown', 'ed2') +
-    vozes() + parceiros() + terceira() + itatiaia() + quemVai() + plano() + cotas() + contato();
+    vozes() + parceiros() + terceira() + itatiaia() + mapaPicos() + quemVai() + plano() + cotas() + contato();
 
   /* letreiro de comentários: a duração acompanha a largura da fila, então a velocidade
      (em px por segundo) fica a mesma quando comentários entram ou saem do content.js */
@@ -816,6 +834,21 @@
       var f = .011 + (self.scroll() % 1800) / 1800 * .004;   /* o desenho da costa se desloca devagar */
       if (Math.abs(f - lastF) > .00008) { turb.setAttribute('baseFrequency', f.toFixed(5) + ' ' + (f * 2.7).toFixed(5)); lastF = f; }
     } });
+  }
+
+  /* mapa: o iframe do Google Maps muda para o cume do card que está no centro da tela */
+  var mpCards = gsap.utils.toArray('.mp-card'), mpIf = gsap.utils.toArray('.mp-if'), mpLeg = document.querySelector('.mp-leg');
+  if (mpCards.length && mpIf.length) {
+    var nomes = ['Parque Nacional do Itatiaia'].concat(mpCards.map(function (c) { return c.querySelector('h3').textContent; }));
+    var ativar = function (i) {
+      mpIf.forEach(function (f, k) { f.classList.toggle('on', k === i); });
+      mpCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
+      if (mpLeg) mpLeg.textContent = nomes[i];
+    };
+    mpCards.forEach(function (card, i) {
+      ScrollTrigger.create({ trigger: card, start: 'top 58%', end: 'bottom 58%', onToggle: function (self) { if (self.isActive) ativar(i + 1); } });
+    });
+    ScrollTrigger.create({ trigger: mpCards[0], start: 'top 85%', onLeaveBack: function () { ativar(0); } });
   }
 
   /* galhos: um leve vaivém com a rolagem (o balanço fica no CSS, na imagem) */

@@ -4,7 +4,7 @@
    dentro da foto: o terreno e a camada da frente (braços, volante...) passam na frente das letras.
    Sem bibliotecas: WebGL puro. Sem WebGL, a foto aparece parada e a página continua completa. */
 /* versão das imagens das cenas: muda quando uma foto é trocada, para o navegador não usar a cópia antiga guardada */
-window.GE_V = '20261221-33';
+window.GE_V = '20261221-34';
 window.GE_u = function (s) { return s + (s.indexOf('?') < 0 ? '?v=' : '&v=') + window.GE_V; };
 (function () {
   var VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}';
