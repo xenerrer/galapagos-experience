@@ -171,8 +171,8 @@
       '<section class="sec brown agora-txt sobe">' + subida() +
         (PRINT ? '' : '<div class="at-topo" aria-hidden="true"><img class="at-curvas" src="' + GE_u('img/topo.svg') + '" alt="">' +
           '<svg class="at-rota" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">' +
-            '<path class="at-linha" d="M110,780 C380,720 400,540 620,500 S880,400 1000,300 S1300,280 1480,150" />' +
-            '<g class="at-pts"><circle cx="620" cy="500" r="9"/><circle cx="1000" cy="300" r="9"/><circle cx="1480" cy="150" r="9"/></g>' +
+            '<path class="at-linha" d="M1180,890 C1290,800 1360,720 1340,640 S1470,520 1430,420 S1540,260 1510,160 S1560,70 1580,20" />' +
+            '<g class="at-pts"><circle cx="1340" cy="640" r="9"/><circle cx="1430" cy="420" r="9"/><circle cx="1510" cy="160" r="9"/></g>' +
           '</svg></div>') +
         '<div class="wrap at-in">' +
         '<div class="body grande">' + s.paragrafos.map(function (p) { return '<p data-rv>' + p + '</p>'; }).join('') + '</div>' +
@@ -323,7 +323,7 @@
           '<span class="tb-w">' + w + '</span>' + (resto ? '<span class="tb-c">' + resto + '</span>' : '') +
           (PRINT ? '' : '<img class="tb-d ' + deco[1] + '" src="img/' + deco[0] + '.webp" alt="" aria-hidden="true" loading="lazy">' + (i === 0 ? '<img class="tb-d d-e" src="img/deco-bastao.webp" alt="" aria-hidden="true" loading="lazy">' : '')) + '</div>';
       }).join('') + '</div>' +
-      '<p class="ter-nota" data-rv>' + s.nota + '</p>' +
+      (s.nota ? '<p class="ter-nota" data-rv>' + s.nota + '</p>' : '') +
     '</div></section>';
   }
 
@@ -641,7 +641,7 @@
   };
   COREO.capa.linha = function (c, tl, D) {
     var e = c.e;
-    tl.to(e, { z: .86, duration: D }, 0)
+    tl.to(e, { z: .76, duration: D }, 0)
       .to([c.pin.querySelector('.capa-ui'), c.pin.querySelector('.capa-kicker')], { autoAlpha: 0, duration: .32 }, .02)
       .to(e.B, { dy: .46, duration: 1.0, ease: 'power1.in' }, .05)
       .to(e.A, { dy: .52, duration: 1.05, ease: 'power1.in' }, .14);

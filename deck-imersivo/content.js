@@ -254,7 +254,7 @@ window.GE_CONTEUDO = {
       { valor: 5, icone: "dias", rotulo: "dias de expedição" },
       { valor: 3, icone: "cume", rotulo: "cumes" }
     ],
-    nota: "Publicações a partir da primeira semana de junho."
+    nota: ""
   },
 
   /* 12 · Por que Itatiaia */

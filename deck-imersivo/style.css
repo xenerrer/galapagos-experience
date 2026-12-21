@@ -654,3 +654,17 @@ html.anim .stage.voo{background:transparent}
 .tb-d.d-e{left:34%;top:46%;width:clamp(70px,8vw,140px);z-index:4}
 .tb-d.d-b{left:-34%;top:-18%;width:clamp(130px,15vw,260px)}
 .tb-d.d-c{right:-26%;top:-34%;width:clamp(120px,13vw,230px)}
+
+/* a rota fica na margem direita, longe do texto; no celular o texto ocupa a largura toda, então a rota some */
+@media(max-width:900px){.at-rota{display:none}}
+
+/* contato: título e cartão centralizados, o cartão logo abaixo do título (no céu, sem cobrir as pessoas) */
+[data-palco=contato] .cx-tit{text-align:center}
+[data-palco=contato] .cx-cta{left:50%;right:auto;bottom:auto;top:max(25%,calc(var(--barra) + 140px));transform:translateX(-50%);text-align:center;width:min(34em,calc(100% - var(--gut)*2))}
+@media(max-width:700px){[data-palco=contato] .cx-cta{top:34%}}
+[data-palco=contato] .cx-tit{font-size:clamp(34px,7vw,118px);white-space:nowrap}
+@media(max-width:700px){[data-palco=contato] .cx-tit{font-size:11vw;white-space:normal}}
+.tb-d.d-e{left:44%;top:-16%;width:clamp(60px,7vw,120px)}
+[data-palco=contato] .cx-cta{top:max(43%,calc(var(--barra) + 260px))}
+@media(max-width:700px){[data-palco=contato] .cx-cta{top:34%}}
+[data-palco=contato] .cx-cta{top:max(41%,calc(var(--barra) + 240px));padding-block:.9em}

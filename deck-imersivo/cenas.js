@@ -7,8 +7,8 @@ window.GE_CENAS = {
   "capa": {
     "img": "img/cenas/capa",
     "k0": 0.3,
-    "k1": 2.21,
-    "ponteiro": 0.0216,
+    "k1": 1.7,
+    "ponteiro": 0.012,
     "frente": false,
     "moldura": false,
     "larga": {
@@ -121,44 +121,43 @@ window.GE_CENAS = {
     "frente": false,
     "z": 0.3,
     "larga": {
-      "w": 3200,
-      "h": 2138,
+      "w": 2720,
+      "h": 1530,
       "foco": [
-        0.5,
-        0.5
+        0.75,
+        0.55
       ],
       "fuga": [
-        0.5,
-        0.5
+        0.75,
+        0.55
       ],
       "ceu": [
-        0.04,
+        0.03,
         0,
-        0.55,
-        0.4
+        0.62,
+        0.36
       ],
-      "brilho": 0.756
+      "brilho": 0.742
     },
     "alta": {
-      "w": 1440,
-      "h": 1604,
+      "w": 1169,
+      "h": 1530,
       "foco": [
         0.5,
-        0.5
+        0.55
       ],
       "fuga": [
         0.5,
-        0.5
+        0.55
       ],
       "ceu": [
         0.05,
         0,
         0.95,
-        0.36
+        0.3
       ],
-      "brilho": 0.671
+      "brilho": 0.742
     },
-    "letra": "clara",
     "semMascara": true
   },
   "ed1": {
@@ -340,7 +339,7 @@ window.GE_CENAS = {
         0.04,
         0,
         0.96,
-        0.3
+        0.4
       ],
       "brilho": 0.778
     },
@@ -359,7 +358,7 @@ window.GE_CENAS = {
         0.04,
         0,
         0.96,
-        0.28
+        0.34
       ],
       "brilho": 0.778
     },
