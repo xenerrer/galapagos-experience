@@ -248,9 +248,9 @@ window.GE_CONTEUDO = {
     titulo: "5 anos de Galapagos. <em>5 dias de expedição.</em>",
     texto: "A 3ª edição acontece na <b>última semana de maio de 2027</b>, na Parte Alta do Parque Nacional do Itatiaia, onde estão algumas das montanhas mais altas do Brasil. É a edição mais desafiadora até aqui: mais técnica, mais tempo de exposição.",
     numeros: [
-      { valor: 15, rotulo: "participantes entre influenciadores, comunicadores e artistas" },
-      { valor: 5, rotulo: "dias de expedição" },
-      { valor: 3, rotulo: "cumes" }
+      { valor: 15, icone: "pessoas", rotulo: "participantes entre influenciadores, comunicadores e artistas" },
+      { valor: 5, icone: "dias", rotulo: "dias de expedição" },
+      { valor: 3, icone: "cume", rotulo: "cumes" }
     ],
     nota: "Publicações a partir da primeira semana de junho."
   },

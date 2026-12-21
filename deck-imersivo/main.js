@@ -265,14 +265,25 @@
       }).join('') + '</ul></div></section>';
   }
 
+  /* ícones de traço (SVG embutido, sem arquivos externos); a chave "icone" de cada número em content.js escolhe qual usar */
+  var ICONES = {
+    pessoas: '<circle cx="24" cy="17" r="7"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13"/><circle cx="40" cy="20" r="5" opacity=".6"/><path d="M42 29c5 1 9 5 9 11" opacity=".6"/><circle cx="8" cy="20" r="5" opacity=".6"/><path d="M6 29c-5 1-9 5-9 11" opacity=".6" transform="translate(6 0)"/>',
+    dias: '<rect x="8" y="12" width="48" height="42" rx="6"/><path d="M8 26h48M22 7v10M42 7v10"/><path d="M32 33v10M27 38l5-5 5 5" />',
+    cume: '<path d="M4 50l17-28 9 14 7-10 23 24z"/><path d="M17 31l4-9 4 9" opacity=".6"/><path d="M37 26l3 5" opacity=".6"/>'
+  };
+  function icone(n, i) {
+    var k = n.icone || ['pessoas', 'dias', 'cume'][i];
+    return ICONES[k] ? '<svg class="ter-ic" viewBox="-4 0 72 58" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[k] + '</svg>' : '';
+  }
+
   function terceira() {
     var s = C.terceiraEdicao;
     return '<section class="sec orange3 ter" id="terceira"><div class="wrap">' +
       '<p class="kick dark" data-rv>' + s.kicker + '</p>' +
       '<h2 class="display xl dark" data-rv>' + s.titulo + '</h2>' +
       '<p class="body dark ter-txt" data-rv>' + s.texto + '</p>' +
-      '<div class="ter-nums">' + s.numeros.map(function (n) {
-        return '<div data-rv><span class="ter-n">' + num({ valor: n.valor, casas: 0 }) + '</span><span class="ter-l">' + n.rotulo + '</span></div>';
+      '<div class="ter-nums">' + s.numeros.map(function (n, i) {
+        return '<div data-rv>' + icone(n, i) + '<span class="ter-n">' + num({ valor: n.valor, casas: 0 }) + '</span><span class="ter-l">' + n.rotulo + '</span></div>';
       }).join('') + '</div>' +
       '<p class="ter-nota" data-rv>' + s.nota + '</p>' +
     '</div></section>';
@@ -291,14 +302,25 @@
     });
     d += ' C1080,' + (base - 140) + ' 1140,' + (base - 100) + ' ' + W + ',' + (base - 70) + ' L' + W + ',' + base + ' L0,' + base + ' Z';
     var route = 'M60,' + (base - 40) + ' C200,' + (base - 120) + ' 280,' + (base - 190) + ' ' + pts[0].x + ',' + (pts[0].y + 10) + ' S' + (pts[1].x - 40) + ',' + (pts[1].y + 60) + ' ' + pts[1].x + ',' + (pts[1].y + 8) + ' S' + (pts[2].x - 50) + ',' + (pts[2].y + 70) + ' ' + pts[2].x + ',' + (pts[2].y + 8);
-    var labels = pts.map(function (pt) {
-      return '<g class="pk" data-alt="' + pt.p.alt + '" data-nome="' + attr(pt.p.nome) + '"><circle cx="' + pt.x + '" cy="' + pt.y + '" r="7"/><text x="' + pt.x + '" y="' + (pt.y - 44) + '" class="alt" text-anchor="middle">' + fmt(pt.p.alt) + ' m</text>' +
-        '<text x="' + pt.x + '" y="' + (pt.y - 18) + '" class="nm" text-anchor="middle">' + pt.p.nome + '</text></g>';
+    var topo = 62, yy = function (alt) { return base - (alt - min) * k; };
+    var grade = [2000, 2400].map(function (alt) {
+      return '<g class="gd"><line x1="64" x2="' + W + '" y1="' + yy(alt) + '" y2="' + yy(alt) + '"/><text x="0" y="' + (yy(alt) + 5) + '">' + fmt(alt) + ' m</text></g>';
     }).join('');
-    return '<svg class="ridge" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ilustração dos três cumes: ' + picos.map(function (p) { return p.nome + ' ' + fmt(p.alt) + ' m'; }).join(', ') + '">' +
+    /* o rótulo de cada cume fica numa fileira no alto, ligado ao ponto por uma linha pontilhada: nada atravessa o texto */
+    var labels = pts.map(function (pt) {
+      return '<g class="pk" data-alt="' + pt.p.alt + '" data-nome="' + attr(pt.p.nome) + '"><line class="ld" x1="' + pt.x + '" x2="' + pt.x + '" y1="' + (topo + 42) + '" y2="' + (pt.y - 14) + '"/>' +
+        '<circle class="ring" cx="' + pt.x + '" cy="' + pt.y + '" r="15"/><circle cx="' + pt.x + '" cy="' + pt.y + '" r="8"/>' +
+        '<text x="' + pt.x + '" y="' + topo + '" class="alt" text-anchor="middle">' + fmt(pt.p.alt) + ' m</text>' +
+        '<text x="' + pt.x + '" y="' + (topo + 28) + '" class="nm" text-anchor="middle">' + pt.p.nome + '</text></g>';
+    }).join('');
+    /* lado sombreado de cada cume: dá volume sem degradê */
+    var faces = pts.map(function (pt) { return '<path class="fc" d="M' + pt.x + ',' + pt.y + ' L' + (pt.x + 150) + ',' + (pt.y + 120) + ' L' + (pt.x + 70) + ',' + base + ' L' + (pt.x - 6) + ',' + base + ' Z"/>'; }).join('');
+    return '<svg class="ridge" viewBox="0 0 ' + W + ' ' + (H + 40) + '" role="img" aria-label="Ilustração dos três cumes: ' + picos.map(function (p) { return p.nome + ' ' + fmt(p.alt) + ' m'; }).join(', ') + '">' +
+      '<defs><clipPath id="rg-clip"><path d="' + d + '"/></clipPath></defs>' +
+      '<g transform="translate(0 40)">' + grade +
       '<path class="rg-back" d="M0,' + (base - 60) + ' C180,' + (base - 150) + ' 300,' + (base - 120) + ' 470,' + (base - 190) + ' S760,' + (base - 120) + ' 900,' + (base - 170) + ' S1120,' + (base - 90) + ' ' + W + ',' + (base - 120) + ' L' + W + ',' + base + ' L0,' + base + ' Z"/>' +
-      '<path class="rg" d="' + d + '"/>' +
-      '<path class="route" d="' + route + '"/>' + labels + '</svg>';
+      '<path class="rg" d="' + d + '"/><g clip-path="url(#rg-clip)">' + faces + '</g>' +
+      '<path class="route" d="' + route + '"/>' + labels + '</g></svg>';
   }
 
   function itatiaia() {

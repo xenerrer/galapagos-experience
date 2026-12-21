@@ -319,7 +319,12 @@ html.anim .subida-pin{position:sticky;top:calc(var(--lvh)*11)}
 .rg-back{fill:#06383A}.rg{fill:var(--teal-2)}
 .route{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round}
 .pk circle{fill:var(--orange);stroke:var(--teal-3);stroke-width:3}
-.alt{fill:var(--cream);font:700 34px "Instrument Sans",sans-serif}
+.pk .ring{fill:none;stroke:var(--orange);stroke-width:2;opacity:.45}
+.ld{stroke:var(--cream);stroke-width:1.5;stroke-dasharray:3 7;stroke-linecap:round;opacity:.5}
+.fc{fill:#0A3B3D}
+.gd line{stroke:var(--cream);stroke-width:1;stroke-dasharray:2 8;opacity:.22}
+.gd text{fill:var(--cream);opacity:.5;font:500 15px "Instrument Sans",sans-serif}
+.alt{fill:var(--cream);font:700 36px "Instrument Sans",sans-serif}
 .nm{fill:var(--orange-2);font:500 19px "Instrument Sans",sans-serif}
 .src{font-size:14px;opacity:.65;margin-top:10px}
 @media(max-width:700px){.alt{font-size:48px}.nm{font-size:27px}}
@@ -443,3 +448,6 @@ html.static .pillc,html.print .pillc{white-space:normal}
 @media(hover:hover) and (pointer:fine){
   .mo:hover .pw img,.it-fotos figure:hover .pw img{scale:1.07}
 }
+
+/* ícones da 3ª edição */
+.ter-ic{display:block;width:clamp(44px,5vw,72px);height:auto;color:var(--teal);margin-bottom:clamp(14px,1.6vw,24px)}
