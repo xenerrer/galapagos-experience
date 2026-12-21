@@ -393,9 +393,9 @@
       '<h2 class="display mp-tit" data-rv>' + mp.titulo + '</h2>' +
       '<div class="mp-grid"><ol class="mp-cards">' + picos.map(function (p, i) {
         return '<li class="mp-card" data-i="' + (i + 1) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '" data-brg="' + (p.brg || 0) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
-          '<a class="mp-link" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">' + mp.botao + '</a></li>';
+          (p.foto ? '<figure class="mp-cardfoto"><img src="' + attr(p.foto) + '" alt="' + attr(p.nome) + '" loading="lazy" decoding="async"></figure>' : '') + '</li>';
       }).join('') + '</ol>' +
-      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : '<div id="mp-gl"></div>') + picos.map(function (p) { return '<figure class="mp-foto">' + (p.foto ? '<img src="' + attr(p.foto) + '" alt="" loading="lazy" decoding="async">' : '') + '</figure>'; }).join('') + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
+      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : '<div id="mp-gl"></div>') + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
       '<ul class="it-list mp-lista">' + s.itens.map(function (i) {
         return '<li data-rv><h3>' + i.t + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '</li>';
       }).join('') + '</ul>' +
@@ -799,7 +799,7 @@
   });
   /* mapa 3D (MapLibre, sem chave): voa para o cume do card que está no centro da tela */
   var mpCards = gsap.utils.toArray('.mp-card'), mpEl = document.getElementById('mp-gl'), mpLeg = document.querySelector('.mp-leg');
-  if (mpCards.length && mpEl && window.maplibregl) {
+  if (mpCards.length && mpEl) {
     var MP = C.itatiaia.mapa, mpMap = null, mpPend = 0, mpPins = [], mpMobile = window.innerWidth < 820;
     var nomes = ['Parque Nacional do Itatiaia'].concat(mpCards.map(function (c) { return c.querySelector('h3').textContent; }));
     var voar = function (i) {
@@ -817,12 +817,51 @@
     var ativar = function (i) {
       mpAtivo = i;
       mpCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
-      document.querySelectorAll('.mp-foto').forEach(function (f, k) { f.classList.toggle('on', k === i - 1); });
       if (mpLeg) mpLeg.textContent = nomes[i];
       voar(i);
     };
+    /* a biblioteca do mapa (210 KB) só é baixada quando a pessoa chega perto: ela não pesa na abertura da página */
+    var libPronta = null;
+    var carregarLib = function (cb) {
+      if (window.maplibregl) { cb(); return; }
+      if (libPronta) { libPronta.push(cb); return; }
+      libPronta = [cb];
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/maplibre-gl.css?v=' + (window.GE_V || ''); document.head.appendChild(l);
+      var s = document.createElement('script'); s.src = 'vendor/maplibre-gl.js?v=' + (window.GE_V || ''); s.async = true;
+      s.onload = function () { var f = libPronta; libPronta = null; f.forEach(function (fn) { fn(); }); };
+      document.head.appendChild(s);
+    };
+    /* aquecimento: já na segunda dobra, baixa em segundo plano os blocos de imagem e de relevo dos três cumes (para o voo não esperar a rede) */
+    var aquecido = false;
+    var ocioso = function (fn, ms) { if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: ms + 1500 }); else setTimeout(fn, ms); };
+    var aquecerMapa = function () {
+      if (aquecido || window.GE_NOAQ) return; aquecido = true;
+      var cx = navigator.connection || {}; if (cx.saveData || /(^|-)[23]g$/.test(cx.effectiveType || '') || window.innerWidth < 820) return;   /* celular e conexão lenta: não aquece */
+      carregarLib(function () {});
+      var centros = [[MP.geral.lat, MP.geral.lng]].concat(mpCards.map(function (c) { return [+c.dataset.lat, +c.dataset.lng]; }));
+      var urls = {};
+      centros.forEach(function (c) {
+        [12, 13, 14, 15].forEach(function (z) {
+          var n = Math.pow(2, z), la = c[0] * Math.PI / 180, x0 = Math.floor((c[1] + 180) / 360 * n), y0 = Math.floor((1 - Math.log(Math.tan(la) + 1 / Math.cos(la)) / Math.PI) / 2 * n);
+          for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) {
+            var x = x0 + dx, y = y0 + dy;
+            urls['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + y + '/' + x] = 1;
+            urls['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/' + z + '/' + x + '/' + y + '.png'] = 1;
+          }
+        });
+      });
+      var fila = Object.keys(urls), ativos = 0;
+      var proximo = function () {
+        while (ativos < 3 && fila.length) {
+          ativos++;
+          fetch(fila.shift(), { priority: 'low', headers: { Accept: 'image/webp,*/*' } }).then(function (r) { return r.blob(); }).catch(function () {}).then(function () { ativos--; ocioso(proximo, 60); });
+        }
+      };
+      ocioso(proximo, 1500);
+    };
     var criarMapa = function () {
       if (mpMap) return;
+      if (!window.maplibregl) { carregarLib(criarMapa); return; }
       try {
         mpMap = new maplibregl.Map({
           container: mpEl, interactive: false, attributionControl: false, maxPitch: 85, fadeDuration: 300,
@@ -854,7 +893,8 @@
       });
     };
     /* o mapa nasce fora do callback da rolagem (criado dentro dele, o MapLibre não chega a desenhar) */
-    ScrollTrigger.create({ trigger: '#mapa', start: 'top 150%', once: true, onEnter: function () { setTimeout(criarMapa, 80); } });
+    ScrollTrigger.create({ trigger: '#mapa', start: 'top 450%', once: true, onEnter: function () { setTimeout(criarMapa, 80); } });
+    if (document.getElementById('o-que-e')) ScrollTrigger.create({ trigger: '#o-que-e', start: 'top 95%', once: true, onEnter: aquecerMapa });
     mpCards.forEach(function (card, i) {
       ScrollTrigger.create({ trigger: card, start: 'top 58%', end: 'bottom 58%', onToggle: function (self) { if (self.isActive) ativar(i + 1); } });
     });
