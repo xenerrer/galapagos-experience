@@ -114,6 +114,13 @@
     '</div></header>';
   }
 
+  /* galhos decorativos nos cantos das seções, por cima de tudo (z-index alto) e sangrando para fora da tela.
+     tipo: "a" (folhas amareladas) ou "b" (louro escuro); lado: "l" ou "r"; pos: "t" (topo) ou "b" (base) */
+  function galho(tipo, lado, pos) {
+    if (PRINT) return '';
+    return '<div class="galho g-' + lado + ' g-' + pos + '" aria-hidden="true"><img class="g-' + tipo + '" src="img/galho-' + tipo + '.webp" alt="" loading="lazy" decoding="async"></div>';
+  }
+
   function nav() {
     return '<nav class="nav" aria-label="Topo"><a class="nav-logo" href="#topo"><img src="' + attr(C.marca.logo) + '" alt="Galapagos Experience"></a>' +
       '<div class="nav-caps">' + (C.menu.capitulos || []).map(function (k) { return '<a href="' + attr(k.alvo) + '">' + k.rotulo + '</a>'; }).join('') + '</div>' +
@@ -160,7 +167,7 @@
 
   function quemSomos() {
     var s = C.quemSomos, a = s.audiencia, p = s.perfil;
-    return '<section class="sec cream quem" id="quem-somos"><div class="wrap">' +
+    return '<section class="sec cream quem" id="quem-somos">' + galho('b', 'r', 't') + '<div class="wrap">' +
       '<div class="quem-head">' +
         '<h2 class="display dark" data-rv>' + s.titulo + '</h2>' +
         '<p class="body dark" data-rv>' + s.texto + '</p>' +
@@ -197,7 +204,7 @@
 
   function oportunidade() {
     var s = C.oportunidade;
-    return '<section class="sec teal opp" id="oportunidade"><div class="wrap opp-grid">' +
+    return '<section class="sec teal opp" id="oportunidade">' + galho('a', 'l', 'b') + '<div class="wrap opp-grid">' +
       '<h2 class="display opp-title" data-rv>' + s.titulo + '</h2>' +
       '<ul class="opp-list">' + s.itens.map(function (i, k) {
         return '<li class="opp-card c' + (k % 3) + '" data-rv>' + oicone(i, k) + '<h3>' + i.t + '</h3><p>' + i.d + '</p></li>';
@@ -269,7 +276,7 @@
 
   function parceiros() {
     var s = C.parceiros;
-    return '<section class="sec teal parc" id="parceiros"><div class="wrap">' +
+    return '<section class="sec teal parc" id="parceiros">' + galho('a', 'r', 't') + '<div class="wrap">' +
       '<h2 class="display" data-rv>' + s.titulo + '</h2>' +
       '<ul class="parc-list">' + s.itens.map(function (p) {
         return '<li data-rv>' + (p.logo ? '<img src="' + attr(p.logo) + '" alt="' + attr(p.nome) + '">' : '<span class="parc-name">' + p.nome + '</span>') + '<p>' + p.papel + '</p></li>';
@@ -289,7 +296,7 @@
 
   function terceira() {
     var s = C.terceiraEdicao;
-    return '<section class="sec orange3 ter" id="terceira"><div class="wrap">' +
+    return '<section class="sec orange3 ter" id="terceira">' + galho('b', 'r', 'b') + '<div class="wrap">' +
       '<p class="kick dark" data-rv>' + s.kicker + '</p>' +
       '<h2 class="display xl dark" data-rv>' + s.titulo + '</h2>' +
       '<p class="body dark ter-txt" data-rv>' + s.texto + '</p>' +
@@ -362,7 +369,7 @@
 
   function plano() {
     var s = C.plano;
-    return '<section class="sec teal plano" id="plano"><div class="wrap">' +
+    return '<section class="sec teal plano" id="plano">' + galho('b', 'l', 'b') + '<div class="wrap">' +
       '<h2 class="display" data-rv>' + s.titulo + '</h2>' +
       '<ul class="plano-list">' + s.itens.map(function (i) {
         return '<li data-rv><span class="pn">' + i.n + '</span><span class="pt">' + i.t + '</span></li>';
@@ -687,6 +694,12 @@
   /* a serra da seção seguinte sobe em dois planos */
   gsap.utils.toArray('.rise .rb').forEach(function (p) {
     gsap.fromTo(p, { yPercent: 38 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: p.closest('.sec'), start: 'top bottom', end: 'top 35%', scrub: true } });
+  });
+
+  /* galhos: um leve vaivém com a rolagem (o balanço fica no CSS, na imagem) */
+  gsap.utils.toArray('.galho').forEach(function (g) {
+    var sec = g.parentNode, dir = g.classList.contains('g-b') ? -1 : 1;
+    gsap.fromTo(g, { yPercent: -8 * dir, xPercent: g.classList.contains('g-l') ? -4 : 4 }, { yPercent: 8 * dir, xPercent: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
 
   /* parallax de imagens */
