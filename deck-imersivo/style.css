@@ -524,15 +524,7 @@ html.static .oi .rp,html.static .oi .hb,html.static .oi .bar,html.static .oi .tr
 html.static .galho img,html.print .galho{animation:none}
 @media print{.galho{display:none}}
 
-/* "O offline virou o novo luxo": texto sobre a foto do pôr do sol, escurecida */
-.agora-txt{min-height:calc(var(--svh)*100);display:flex;align-items:center;overflow:hidden;padding:clamp(100px,14vw,200px) 0}
-.at-bg{position:absolute;inset:0;z-index:0}
-.at-bg img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:brightness(.32) saturate(.85);will-change:transform}
-.at-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--brown) 0%,rgba(31,14,11,.2) 30%,rgba(31,14,11,.55) 100%)}
-.at-in{position:relative;z-index:2}
-.agora-txt .body.grande{font-size:clamp(24px,3.4vw,52px);line-height:1.22;max-width:21em;font-weight:500;letter-spacing:-.02em}
-.agora-txt .body.grande b{color:var(--orange-2)}
-html.static .agora-txt .w,html.print .agora-txt .w{opacity:1}
+
 
 /* galhos: o cabo (a ponta de madeira) sempre fica para fora da tela, nunca aparece.
    O louro (b) tem o cabo à direita e as folhas à esquerda; o de folhas amareladas (a) tem o cabo à esquerda. */
@@ -574,4 +566,12 @@ html.anim .portal{height:calc(var(--lvh)*100*(1 + var(--viagem,1.7)))}
   .pt-in .body{font-size:clamp(15px,4.2vw,19px)}
   .pt-pill.p0{left:9%;top:55%}.pt-pill.p1{right:8%;top:68%}.pt-pill.p2{left:12%;bottom:15%}
   .pt-frame img{object-position:34% 50%}
+}
+
+/* tags (interesses, canais): preenchem ao passar o mouse */
+.chip{background-image:linear-gradient(var(--teal),var(--teal));background-repeat:no-repeat;background-position:left center;background-size:0% 100%;transition:background-size .4s cubic-bezier(.23,1,.32,1),color .3s ease}
+.chips.mini .chip{background-image:linear-gradient(var(--cream),var(--cream))}
+@media(hover:hover) and (pointer:fine){
+  .chip:hover{background-size:100% 100%;color:var(--cream)}
+  .chips.mini .chip:hover{color:var(--teal)}
 }

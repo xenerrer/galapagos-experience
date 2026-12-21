@@ -3,6 +3,9 @@
    para dentro da imagem (cada ponto anda conforme a distância). O título da cena é desenhado
    dentro da foto: o terreno e a camada da frente (braços, volante...) passam na frente das letras.
    Sem bibliotecas: WebGL puro. Sem WebGL, a foto aparece parada e a página continua completa. */
+/* versão das imagens das cenas: muda quando uma foto é trocada, para o navegador não usar a cópia antiga guardada */
+window.GE_V = '20261221-2';
+window.GE_u = function (s) { return s + (s.indexOf('?') < 0 ? '?v=' : '&v=') + window.GE_V; };
 (function () {
   var VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}';
   var FS = [
@@ -66,7 +69,7 @@
   }
 
   function img(src) {
-    return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = src; });
+    return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = window.GE_u(src); });
   }
   function camada() { return { dx: 0, dy: 0, s: 1, a: 1, ix: 0, iy: 0, ia: 1, cx: .5, cy: .5, mult: 0, lim: 9, rec: 1 }; }
 

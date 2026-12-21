@@ -72,7 +72,7 @@
   }
   function palcoBase(id, extra) {
     var c = CENAS[id] || {};
-    return '<img class="st-plate" src="' + attr(c.img) + (ALTA && c.alta ? '-m' : '') + '.webp" alt=""' + (extra || '') + '><canvas class="st-gl" aria-hidden="true"></canvas>';
+    return '<img class="st-plate" src="' + attr(GE_u(c.img + (ALTA && c.alta ? '-m' : '') + '.webp')) + '" alt=""' + (extra || '') + '><canvas class="st-gl" aria-hidden="true"></canvas>';
   }
   /* borda em forma de serra: a seção seguinte sobe por cima da cena */
   function subida() {
@@ -132,7 +132,7 @@
     /* com animação: "portal". A foto começa numa moldura à direita, com pílulas flutuando, e na rolagem cresce até a tela cheia */
     var abertura = ANIM
       ? '<section class="portal sobe" id="o-que-e" style="--viagem:1.7">' + subida() + '<div class="pt-pin">' +
-          '<div class="pt-frame"><img src="' + attr(s.imagem) + '" alt="" decoding="async"></div>' +
+          '<div class="pt-frame"><img src="' + attr(GE_u(s.imagem)) + '" alt="" decoding="async"></div>' +
           '<div class="pt-txt"><div class="pt-in"><h2 class="display">' + s.titulo + '</h2><div class="body">' + paras(s.paragrafos.slice(0, 1)) + '</div></div></div>' +
           '<ul class="pt-pills" aria-hidden="true">' + (s.pilulas || []).map(function (t, i) { return '<li class="pt-pill p' + i + '">' + t + '</li>'; }).join('') + '</ul>' +
         '</div></section>'
@@ -168,10 +168,8 @@
   function agora() {
     var s = C.porQueAgora;
     return cenaCeu('agora', 'agora', s.titulo) +
-      '<section class="sec brown agora-txt sobe">' + subida() +
-        (PRINT ? '' : '<div class="at-bg" aria-hidden="true"><img src="img/cenas/agora' + (ALTA ? '-m' : '') + '.webp" alt="" loading="lazy" decoding="async"></div>') +
-        '<div class="wrap at-in">' +
-        '<div class="body grande rev">' + s.paragrafos.map(function (p) { return '<p>' + (ANIM ? palavras(p) : p) + '</p>'; }).join('') + '</div>' +
+      '<section class="sec brown agora-txt sobe">' + subida() + '<div class="wrap">' +
+        '<div class="body grande">' + s.paragrafos.map(function (p) { return '<p data-rv>' + p + '</p>'; }).join('') + '</div>' +
       '</div></section>';
   }
 
@@ -501,7 +499,7 @@
     if (!forcar && chave === this.chave) return;
     this.chave = chave;
     var st = this.view.style; st.setProperty('--rx', r.x + 'px'); st.setProperty('--ry', r.y + 'px'); st.setProperty('--rw', r.w + 'px'); st.setProperty('--rh', r.h + 'px');
-    var src = this.cfg.img + (P.nome === 'alta' ? '-m' : '') + '.webp';
+    var src = GE_u(this.cfg.img + (P.nome === 'alta' ? '-m' : '') + '.webp');
     if (!PRINT && this.plate.getAttribute('src') !== src) this.plate.setAttribute('src', src);
     if (this.co.layout) this.co.layout(this);
     this.riscar();
