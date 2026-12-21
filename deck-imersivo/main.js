@@ -184,12 +184,23 @@
       '</div></div></section>';
   }
 
+  /* ícones animados em loop (SVG + CSS, sem biblioteca): a chave "icone" de cada item em content.js escolhe qual usar */
+  var OI = {
+    publicos: '<circle class="rp" cx="32" cy="34" r="11"/><circle class="rp r2" cx="32" cy="34" r="11"/><circle cx="32" cy="27" r="6"/><path d="M20 47c0-7 5-11 12-11s12 4 12 11"/>',
+    produto: '<path d="M14 23h36l-3 30H17z"/><path d="M24 23v-4a8 8 0 0116 0v4"/><path class="hb" fill="currentColor" stroke="none" d="M32 47s-8-5-8-10.5a4.6 4.6 0 018-2.6 4.6 4.6 0 018 2.6C40 42 32 47 32 47z"/>',
+    conteudo: '<rect class="bar" x="12" y="38" width="9" height="15" rx="2"/><rect class="bar b2" x="27.5" y="28" width="9" height="25" rx="2"/><rect class="bar b3" x="43" y="15" width="9" height="38" rx="2"/><path class="tr" d="M12 26l14-9 11 6 15-13"/>'
+  };
+  function oicone(i, k) {
+    var c = i.icone || ['publicos', 'produto', 'conteudo'][k];
+    return OI[c] ? '<svg class="oi" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="fundo" cx="32" cy="32" r="31" stroke="none"/>' + OI[c] + '</svg>' : '';
+  }
+
   function oportunidade() {
     var s = C.oportunidade;
     return '<section class="sec teal opp" id="oportunidade"><div class="wrap opp-grid">' +
       '<h2 class="display opp-title" data-rv>' + s.titulo + '</h2>' +
       '<ul class="opp-list">' + s.itens.map(function (i, k) {
-        return '<li class="opp-card c' + (k % 3) + '" data-rv><h3>' + i.t + '</h3><p>' + i.d + '</p></li>';
+        return '<li class="opp-card c' + (k % 3) + '" data-rv>' + oicone(i, k) + '<h3>' + i.t + '</h3><p>' + i.d + '</p></li>';
       }).join('') + '</ul>' +
     '</div></section>';
   }

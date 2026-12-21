@@ -467,3 +467,23 @@ html.static .pillc,html.print .pillc{white-space:normal}
   html.anim .tr-card.k0::after{right:auto;left:22%;clip-path:polygon(0 100%,100% 100%,0 0)}
   html.anim .tr-card.k1::after{left:auto;right:22%;clip-path:polygon(0 100%,100% 100%,100% 0)}
 }
+
+/* ícones animados da oportunidade */
+.opp-card{position:relative}
+.oi{position:absolute;top:clamp(18px,2.4vw,32px);right:clamp(18px,2.6vw,36px);width:clamp(54px,5.6vw,80px);height:auto;color:var(--teal);overflow:visible}
+.oi .fundo{fill:rgba(0,45,48,.12)}
+@media(min-width:560px){.opp-card{padding-right:clamp(96px,10.5vw,140px)}}
+@media(max-width:559px){.opp-card{padding-top:clamp(84px,22vw,100px)}}
+.oi .rp,.oi .hb,.oi .bar{transform-box:fill-box;transform-origin:center}
+.oi .rp{animation:oi-ring 2.8s ease-out infinite}
+.oi .rp.r2{animation-delay:1.4s}
+.oi .hb{animation:oi-beat 1.8s ease-in-out infinite}
+.oi .bar{fill:currentColor;stroke:none;transform-origin:50% 100%;animation:oi-bar 3s cubic-bezier(.45,0,.2,1) infinite}
+.oi .b2{animation-delay:.25s}.oi .b3{animation-delay:.5s}
+.oi .tr{stroke-dasharray:60;animation:oi-draw 3s ease-in-out infinite}
+@keyframes oi-ring{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.3);opacity:0}}
+@keyframes oi-beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+@keyframes oi-bar{0%{transform:scaleY(.3)}45%,80%{transform:scaleY(1)}100%{transform:scaleY(.3)}}
+@keyframes oi-draw{0%{stroke-dashoffset:60}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+@media(prefers-reduced-motion:reduce){.oi .rp,.oi .hb,.oi .bar,.oi .tr{animation:none}.oi .rp{opacity:.4}}
+html.static .oi .rp,html.static .oi .hb,html.static .oi .bar,html.static .oi .tr,html.print .oi *{animation:none}
