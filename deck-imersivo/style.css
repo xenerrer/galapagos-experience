@@ -425,3 +425,7 @@ html.static .pillc,html.print .pillc{white-space:normal}
   .bub:hover{z-index:5}
   .bub:hover .av{transform:scale(1.22);box-shadow:0 0 0 3px var(--orange)}
 }
+
+/* Edição 2: título centralizado */
+[data-palco=ed2] .cx-tit{text-align:center}
+[data-palco=ed2] .cx-kick{margin-inline:auto}
