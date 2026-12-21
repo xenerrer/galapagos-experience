@@ -316,8 +316,12 @@
       '<p class="kick dark" data-rv>' + s.kicker + '</p>' +
       '<h2 class="display xl dark" data-rv>' + s.titulo + '</h2>' +
       '<p class="body dark ter-txt" data-rv>' + s.texto + '</p>' +
-      '<div class="ter-nums">' + s.numeros.map(function (n, i) {
-        return '<div data-rv>' + icone(n, i) + '<span class="ter-n">' + num({ valor: n.valor, casas: 0 }) + '</span><span class="ter-l">' + n.rotulo + '</span></div>';
+      '<div class="ter-big">' + s.numeros.map(function (n, i) {
+        var pal = String(n.rotulo).split(' '), w = pal.shift(), resto = pal.join(' ');
+        var deco = [['deco-planta', 'd-a'], ['galho-b', 'd-b'], ['galho-a', 'd-c']][i] || ['galho-a', 'd-c'];
+        return '<div class="tb tb' + i + '" data-rv><span class="tb-n">' + num({ valor: n.valor, casas: 0 }) + '</span>' +
+          '<span class="tb-w">' + w + '</span>' + (resto ? '<span class="tb-c">' + resto + '</span>' : '') +
+          (PRINT ? '' : '<img class="tb-d ' + deco[1] + '" src="img/' + deco[0] + '.webp" alt="" aria-hidden="true" loading="lazy">') + '</div>';
       }).join('') + '</div>' +
       '<p class="ter-nota" data-rv>' + s.nota + '</p>' +
     '</div></section>';
@@ -754,6 +758,11 @@
       .to(pti, { scale: 1, xPercent: 0, duration: .8, ease: 'power2.inOut' }, .52)
       .to({}, { duration: .3 });
   }
+
+  /* números gigantes da 3ª edição: as folhas flutuam em velocidades diferentes e balançam */
+  gsap.utils.toArray('.tb-d').forEach(function (el, i) {
+    gsap.fromTo(el, { yPercent: 18 - i * 4, rotate: (i % 2 ? 8 : -10) }, { yPercent: -22, rotate: (i % 2 ? -6 : 8), ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: .8 } });
+  });
 
   /* galhos: um leve vaivém com a rolagem (o balanço fica no CSS, na imagem) */
   gsap.utils.toArray('.galho').forEach(function (g) {
