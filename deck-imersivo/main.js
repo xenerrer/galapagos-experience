@@ -389,17 +389,12 @@
 
   function itatiaia() {
     var s = C.itatiaia;
-    var fotos = (s.fotos || []).length ? '<div class="it-fotos">' + s.fotos.map(function (f) { return '<figure data-rv>' + parImg(f, 0.08) + '</figure>'; }).join('') + '</div>' : '';
     return cenaCeu('itatiaia', 'itatiaia', s.titulo) +
       '<section class="sec dark-teal it sobe">' + subida() + '<div class="wrap">' +
       '<div class="subida"><div class="subida-pin">' +
         '<p class="alti" aria-hidden="true"><span class="alti-n">' + fmt(Math.max.apply(null, s.picos.map(function (p) { return p.alt; }))) + '</span><span class="alti-u">m</span><small class="alti-nome">' + (s.altimetro || '') + '</small></p>' +
         '<div class="ridge-w">' + ridge(s.picos) + '</div>' +
       '</div></div>' +
-      fotos +
-      '<ul class="it-list">' + s.itens.map(function (i) {
-        return '<li data-rv><h3>' + i.t + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '</li>';
-      }).join('') + '</ul>' +
     '</div></section>';
   }
 
@@ -413,7 +408,10 @@
         return '<li class="mp-card" data-i="' + (i + 1) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '" data-brg="' + (p.brg || 0) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
           '<a class="mp-link" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">' + mp.botao + '</a></li>';
       }).join('') + '</ol>' +
-      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : '<div id="mp-gl"></div>') + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
+      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : '<div id="mp-gl"></div>') + picos.map(function (p) { return '<figure class="mp-foto">' + (p.foto ? '<img src="' + attr(p.foto) + '" alt="" loading="lazy" decoding="async">' : '') + '</figure>'; }).join('') + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
+      '<ul class="it-list mp-lista">' + s.itens.map(function (i) {
+        return '<li data-rv><h3>' + i.t + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '</li>';
+      }).join('') + '</ul>' +
     '</div></section>';
   }
 
@@ -841,6 +839,7 @@
     var ativar = function (i) {
       mpAtivo = i;
       mpCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
+      document.querySelectorAll('.mp-foto').forEach(function (f, k) { f.classList.toggle('on', k === i - 1); });
       if (mpLeg) mpLeg.textContent = nomes[i];
       voar(i);
     };

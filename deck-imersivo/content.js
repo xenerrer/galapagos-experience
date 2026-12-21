@@ -262,11 +262,10 @@ window.GE_CONTEUDO = {
     titulo: "Onde o Brasil chega <em>mais perto do céu.</em>",
     /* Picos desenhados no gráfico (altitudes, fonte: IBGE). */
     picos: [
-      { nome: "Pico das Agulhas Negras", alt: 2791, lat: -22.3802381, lng: -44.6615454, brg: 25 },
-      { nome: "Morro do Couto", alt: 2687, lat: -22.3852722, lng: -44.6930914, brg: 300 },
-      { nome: "Pedra do Sino de Itatiaia", alt: 2670, lat: -22.3712984, lng: -44.6625065, brg: 200 }
+      { nome: "Pico das Agulhas Negras", alt: 2791, lat: -22.3802381, lng: -44.6615454, brg: 25, foto: "img/itatiaia-a.webp" },
+      { nome: "Morro do Couto", alt: 2687, lat: -22.3852722, lng: -44.6930914, brg: 300, foto: "img/itatiaia-b.webp" },
+      { nome: "Pedra do Sino de Itatiaia", alt: 2670, lat: -22.3712984, lng: -44.6625065, brg: 200, foto: "img/itatiaia-c.webp" }
     ],
-    fontePicos: "Altitudes segundo o IBGE",
     /* mapa (Google Maps): visão geral do parque e o zoom de cada cume. Coordenadas do OpenStreetMap. */
     mapa: { titulo: "Os três <em>cumes.</em>", geral: { lat: -22.3790, lng: -44.6700, z: 11.6, pitch: 55 }, zoom: 14.3, pitch: 72, exagero: 1.5, botao: "Abrir no Google Maps" },
     itens: [
