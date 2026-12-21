@@ -493,3 +493,9 @@ html.static .oi .rp,html.static .oi .hb,html.static .oi .bar,html.static .oi .tr
 @media(hover:hover) and (pointer:fine){
   .mo:hover .pw img,.it-fotos figure:hover .pw img{width:108%;height:127%;left:-4%;top:-13.5%;scale:none}
 }
+
+/* zoom da bolinha: o @ e os seguidores descem junto, para não ficarem por baixo da foto */
+.bub b,.bub small{transition:transform .35s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){
+  .bub:hover b,.bub:hover small{transform:translateY(calc(var(--w)*.14))}
+}
