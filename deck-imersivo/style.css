@@ -487,3 +487,9 @@ html.static .pillc,html.print .pillc{white-space:normal}
 @keyframes oi-draw{0%{stroke-dashoffset:60}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
 @media(prefers-reduced-motion:reduce){.oi .rp,.oi .hb,.oi .bar,.oi .tr{animation:none}.oi .rp{opacity:.4}}
 html.static .oi .rp,html.static .oi .hb,html.static .oi .bar,html.static .oi .tr,html.print .oi *{animation:none}
+
+/* zoom das fotos das galerias: o GSAP (parallax) é dono do "transform" e do "scale" da imagem, então o zoom vem do tamanho dela dentro da moldura */
+.mo .pw img,.it-fotos .pw img{transition:width .7s cubic-bezier(.23,1,.32,1),height .7s cubic-bezier(.23,1,.32,1),left .7s cubic-bezier(.23,1,.32,1),top .7s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){
+  .mo:hover .pw img,.it-fotos figure:hover .pw img{width:108%;height:127%;left:-4%;top:-13.5%;scale:none}
+}
