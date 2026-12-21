@@ -695,3 +695,5 @@ html.anim .sobe>.rise{height:clamp(90px,14vw,230px);bottom:calc(100% - 2px);over
 /* o corte do mapa topográfico fica só na camada dele; assim a borda orgânica de cima não é recortada */
 .agora-txt{overflow:visible}
 .at-topo{overflow:hidden}
+/* os cartões da trilha não são mais balões de fala: sem a ponta */
+.tr-card::after{display:none!important;content:none!important}
