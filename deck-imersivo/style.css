@@ -437,3 +437,9 @@ html.static .pillc,html.print .pillc{white-space:normal}
 .dest-n{font-size:clamp(48px,7.4vw,120px);font-weight:700;line-height:.86;letter-spacing:-.05em;color:var(--orange)}
 .dest-l{font-size:clamp(14px,1.6vw,24px);line-height:1.2;font-weight:600;color:var(--cream);max-width:9em}
 @media(max-width:520px){.dest li{padding:0 12px}}
+
+/* fotos das galerias: zoom leve ao passar o mouse (a propriedade "scale" soma com o parallax) */
+.mo .pw img,.it-fotos .pw img{transition:scale .7s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){
+  .mo:hover .pw img,.it-fotos figure:hover .pw img{scale:1.07}
+}
