@@ -553,7 +553,7 @@
       };
     }
     var passo = window.innerWidth < 820 ? 1.32 : .78, fimCards = 1.55 + (cards.length - 1) * passo + 1.45;   /* no celular, um texto de cada vez */
-    tl.to(e, { z: .78, duration: D }, 0)
+    tl.to(e, { z: .5, duration: D }, 0)
       .to(e.A, { dy: .4, duration: .8, ease: 'power1.in' }, 1.0);
     Array.prototype.forEach.call(cards, function (card, i) {
       var t0 = 1.55 + i * passo;
