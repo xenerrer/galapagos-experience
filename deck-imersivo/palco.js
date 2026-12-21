@@ -4,7 +4,7 @@
    dentro da foto: o terreno e a camada da frente (braços, volante...) passam na frente das letras.
    Sem bibliotecas: WebGL puro. Sem WebGL, a foto aparece parada e a página continua completa. */
 /* versão das imagens das cenas: muda quando uma foto é trocada, para o navegador não usar a cópia antiga guardada */
-window.GE_V = '20261221-34';
+window.GE_V = '20261221-36';
 window.GE_u = function (s) { return s + (s.indexOf('?') < 0 ? '?v=' : '&v=') + window.GE_V; };
 (function () {
   var VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2((p.x+1.)*.5,(1.-p.y)*.5);gl_Position=vec4(p,0.,1.);}';
@@ -84,7 +84,9 @@ window.GE_u = function (s) { return s + (s.indexOf('?') < 0 ? '?v=' : '&v=') + w
     var c = this.c, vw = c.clientWidth, vh = c.clientHeight;
     if (!vw || !vh) return null;
     var nome = (vh / vw > 1.05 && this.cfg.alta) ? 'alta' : 'larga';
-    var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8.5e6 / (vw * vh))));
+    /* resolução de desenho: o sombreador anda um raio por pixel, então o custo cresce com a área. Teto de ~3,4 MP (2,4 MP no Safari) e 1,5x */
+    var safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    var dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, safari ? 1.25 : 1.5, Math.sqrt((safari ? 2.4e6 : 3.4e6) / (vw * vh))));
     var W = Math.round(vw * dpr), H = Math.round(vh * dpr);
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
     this.vw = vw; this.vh = vh; this.dpr = dpr; this.V = this.cfg[nome];

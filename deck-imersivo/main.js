@@ -97,7 +97,7 @@
     var r = rnd(7 + ++RISE_N * 101), ilhas = '';
     var nI = 4 + Math.floor(r() * 3);
     for (var k = 0; k < nI; k++) ilhas += '<path class="' + (r() > .45 ? 'rf' : 'rb') + '" d="' + ilha(r, 80 + r() * 1280, 40 + r() * 70, 14 + r() * 46, 8 + r() * 22) + '"/>';
-    return '<svg class="rise" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#organico)">' +
+    return '<svg class="rise" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><g>' +
       '<path class="rb" d="' + costa(r, 105, 26, 70) + '"/>' +
       '<path class="rf" d="' + costa(r, 140, 24, 60) + '"/>' + ilhas + '</g></svg>';
   }
@@ -403,21 +403,17 @@
     '</div></section>';
   }
 
-  /* seção do mapa: os cards dos cumes à esquerda e, ao lado, o Google Maps que muda de lugar conforme a rolagem */
-  function gmUrl(lat, lng, z, tipo) { return 'https://maps.google.com/maps?q=' + lat + ',' + lng + '&t=' + (tipo || 'k') + '&z=' + z + '&ie=UTF8&iwloc=&output=embed'; }
+  /* seção do mapa: cards dos cumes à esquerda e, ao lado, um mapa 3D (satélite + relevo) que voa até o cume do card ativo */
   function mapaPicos() {
     var s = C.itatiaia, mp = s.mapa; if (!mp) return '';
     var picos = s.picos.slice().sort(function (a, b) { return b.alt - a.alt; });
-    var frames = [{ lat: mp.geral.lat, lng: mp.geral.lng, z: mp.geral.z, nome: 'Parque Nacional do Itatiaia' }].concat(picos.map(function (p) { return { lat: p.lat, lng: p.lng, z: mp.zoom, nome: p.nome }; }));
     return '<section class="sec dark-teal mapa sobe" id="mapa">' + subida() + '<div class="wrap">' +
       '<h2 class="display mp-tit" data-rv>' + mp.titulo + '</h2>' +
       '<div class="mp-grid"><ol class="mp-cards">' + picos.map(function (p, i) {
-        return '<li class="mp-card" data-i="' + (i + 1) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
+        return '<li class="mp-card" data-i="' + (i + 1) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '" data-brg="' + (p.brg || 0) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
           '<a class="mp-link" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">' + mp.botao + '</a></li>';
       }).join('') + '</ol>' +
-      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : frames.map(function (f, i) {
-        return '<iframe class="mp-if' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" title="' + attr(f.nome) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" src="' + gmUrl(f.lat, f.lng, f.z, mp.tipo) + '"></iframe>';
-      }).join('')) + '<span class="mp-leg">' + frames[0].nome + '</span></div></div></div>' +
+      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : '<div id="mp-gl"></div>') + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
     '</div></section>';
   }
 
@@ -505,7 +501,7 @@
   document.title = C.meta.titulo;
   var md = document.querySelector('meta[name=description]'); if (md) md.content = C.meta.descricao;
   document.getElementById('app').innerHTML =
-    filtroOrganico() + nav() + hero() + oQueE() + conceito() + agora() + quemSomos() + oportunidade() +
+    nav() + hero() + oQueE() + conceito() + agora() + quemSomos() + oportunidade() +
     edicao(C.edicao1, 'edicao-1', 'teal', 'ed1') + edicao(C.edicao2, 'edicao-2', 'brown', 'ed2') +
     vozes() + parceiros() + terceira() + itatiaia() + mapaPicos() + quemVai() + plano() + cotas() + contato();
 
@@ -825,26 +821,63 @@
       gsap.to(il, { x: (k % 2 ? 1 : -1) * (14 + k * 7), y: (k % 2 ? -1 : 1) * 6, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 40%', end: 'top -60%', scrub: .6 } });
     });
   });
-  var turb = document.querySelector('#organico feTurbulence');
-  if (turb && risesEl.length) {
-    var lastF = 0;
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (self) {
-      var vh = window.innerHeight, perto = risesEl.some(function (el) { var r = el.getBoundingClientRect(); return r.bottom > -40 && r.top < vh + 40; });
-      if (!perto) return;
-      var f = .011 + (self.scroll() % 1800) / 1800 * .004;   /* o desenho da costa se desloca devagar */
-      if (Math.abs(f - lastF) > .00008) { turb.setAttribute('baseFrequency', f.toFixed(5) + ' ' + (f * 2.7).toFixed(5)); lastF = f; }
-    } });
-  }
-
-  /* mapa: o iframe do Google Maps muda para o cume do card que está no centro da tela */
-  var mpCards = gsap.utils.toArray('.mp-card'), mpIf = gsap.utils.toArray('.mp-if'), mpLeg = document.querySelector('.mp-leg');
-  if (mpCards.length && mpIf.length) {
+  /* mapa 3D (MapLibre, sem chave): voa para o cume do card que está no centro da tela */
+  var mpCards = gsap.utils.toArray('.mp-card'), mpEl = document.getElementById('mp-gl'), mpLeg = document.querySelector('.mp-leg');
+  if (mpCards.length && mpEl && window.maplibregl) {
+    var MP = C.itatiaia.mapa, mpMap = null, mpPend = 0, mpPins = [], mpMobile = window.innerWidth < 820;
     var nomes = ['Parque Nacional do Itatiaia'].concat(mpCards.map(function (c) { return c.querySelector('h3').textContent; }));
+    var voar = function (i) {
+      if (!mpMap || !mpMap.loaded && !mpMap.isStyleLoaded()) { mpPend = i; return; }
+      mpPins.forEach(function (p, k) { p.classList.toggle('on', k === i - 1); });
+      if (i === 0) {
+        mpMap.flyTo({ center: [MP.geral.lng, MP.geral.lat], zoom: MP.geral.z - (mpMobile ? .4 : 0), pitch: MP.geral.pitch, bearing: 0, duration: 2600, essential: true });
+      } else {
+        var c = mpCards[i - 1], brg = +c.dataset.brg;
+        mpMap.flyTo({ center: [+c.dataset.lng, +c.dataset.lat], zoom: MP.zoom - (mpMobile ? .5 : 0), pitch: MP.pitch - (mpMobile ? 8 : 0), bearing: brg, duration: 3200, curve: 1.7, essential: true });
+        mpMap.once('moveend', function () { if (mpAtivo === i) mpMap.rotateTo(brg + 28, { duration: 16000, easing: function (t) { return t; } }); });
+      }
+    };
+    var mpAtivo = 0;
     var ativar = function (i) {
-      mpIf.forEach(function (f, k) { f.classList.toggle('on', k === i); });
+      mpAtivo = i;
       mpCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
       if (mpLeg) mpLeg.textContent = nomes[i];
+      voar(i);
     };
+    var criarMapa = function () {
+      if (mpMap) return;
+      try {
+        mpMap = new maplibregl.Map({
+          container: mpEl, interactive: false, attributionControl: { compact: true }, maxPitch: 85, fadeDuration: 300,
+          center: [MP.geral.lng, MP.geral.lat], zoom: MP.geral.z, pitch: MP.geral.pitch, bearing: 0,
+          style: { version: 8,
+            sources: {
+              sat: { type: 'raster', tileSize: 256, maxzoom: 18, tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attribution: 'Imagens: Esri, Maxar, Earthstar Geographics' },
+              dem: { type: 'raster-dem', tileSize: 256, maxzoom: 15, encoding: 'terrarium', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], attribution: 'Relevo: Mapzen / AWS Terrain Tiles' },
+              dem2: { type: 'raster-dem', tileSize: 256, maxzoom: 15, encoding: 'terrarium', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'] }
+            },
+            layers: [
+              { id: 'sat', type: 'raster', source: 'sat' },
+              { id: 'hill', type: 'hillshade', source: 'dem2', paint: { 'hillshade-exaggeration': 0.4, 'hillshade-shadow-color': '#001418', 'hillshade-highlight-color': '#fff4d6', 'hillshade-accent-color': '#001418' } }
+            ],
+            terrain: { source: 'dem', exaggeration: MP.exagero || 1.5 }
+          }
+        });
+      } catch (e) { mpEl.parentNode.classList.add('sem-gl'); return; }
+      window.GE_MAPA = mpMap;
+      mpMap.on('error', function (e) { if (window.console) console.warn('mapa:', e && e.error && e.error.message); });
+      mpMap.on('load', function () {
+        mpCards.forEach(function (c) {
+          var pin = document.createElement('div'); pin.className = 'mp-pin';
+          pin.innerHTML = '<i></i><b>' + c.querySelector('h3').textContent + '</b>';
+          new maplibregl.Marker({ element: pin, anchor: 'bottom' }).setLngLat([+c.dataset.lng, +c.dataset.lat]).addTo(mpMap);
+          mpPins.push(pin);
+        });
+        voar(mpPend || mpAtivo);
+      });
+    };
+    /* o mapa nasce fora do callback da rolagem (criado dentro dele, o MapLibre não chega a desenhar) */
+    ScrollTrigger.create({ trigger: '#mapa', start: 'top 150%', once: true, onEnter: function () { setTimeout(criarMapa, 80); } });
     mpCards.forEach(function (card, i) {
       ScrollTrigger.create({ trigger: card, start: 'top 58%', end: 'bottom 58%', onToggle: function (self) { if (self.isActive) ativar(i + 1); } });
     });
