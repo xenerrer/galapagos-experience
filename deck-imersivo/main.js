@@ -241,7 +241,8 @@
 
   /* "4 dias · 10 influenciadores · 7 vídeos oficiais" vira três blocos: número grande + legenda */
   function destaqueEd(t) {
-    var partes = String(t).split(/\s*·\s*/);
+    var txt = String(t).replace(/\.\s*$/, '');
+    var partes = txt.indexOf('·') > -1 ? txt.split(/\s*·\s*/) : txt.split(/,\s*|\s+e\s+(?=\d)/);   /* "40 km, 3 dias de travessia e 0 sinal." também vira três blocos */
     if (partes.length < 2 || !partes.every(function (p) { return /^\d/.test(p); })) return '<p class="lead-orange" data-rv>' + t + '</p>';
     return '<ul class="dest" data-rv>' + partes.map(function (p) {
       var m = p.match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
