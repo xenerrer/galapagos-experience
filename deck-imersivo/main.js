@@ -103,7 +103,7 @@
     o = o || {};
     var c = CENAS[id] || {}, noite = c.letra === 'clara';
     return '<div class="stage ceu' + (noite ? ' noite' : '') + (o.cls ? ' ' + o.cls : '') + '" id="' + ancora + '" data-palco="' + id + '" data-coreo="ceu"' + (o.fica ? ' data-fica="1"' : '') +
-      ' style="--viagem:' + (LEVE ? (o.fica ? .3 : 1.35) : (o.viagem || 1.6)) + '"><div class="st-pin"><div class="st-view">' +
+      ' style="--viagem:' + (LEVE ? (o.fica ? .3 : 1.35) : (o.fica ? .6 : (o.viagem || 1.6))) + '"><div class="st-pin"><div class="st-view">' +
       palcoBase(id, ' loading="lazy"') +
       '<div class="cx-tit" data-tit>' + (o.kicker ? '<p class="cx-kick">' + o.kicker + '</p>' : '') +
         '<h2 class="st-type" data-camada="0">' + palavras(titulo) + '</h2>' + (o.apos || '') + '</div>' +
@@ -569,8 +569,10 @@
       P.texto(i, cv);
     });
   };
+  /* só a capa (profundidade) e a Edição 2 (título atrás do grupo) precisam de WebGL; nas outras a câmera é um zoom igual na foto toda, feito em CSS, bem mais leve */
+  Cena.prototype.leveCss = function () { return this.dom || this.id === 'mata'; };
   Cena.prototype.ligar = function () {
-    var me = this; if (!temGL) { this.el.classList.add('sem-gl'); return Promise.resolve(false); }
+    var me = this; if (!temGL || this.leveCss()) { this.el.classList.add('sem-gl'); return Promise.resolve(false); }
     return this.palco.ligar().then(function (ok) { me.el.classList.toggle('gl-on', !!ok); me.el.classList.toggle('sem-gl', !ok); return ok; });
   };
   Cena.prototype.desligar = function () { this.palco.desligar(); this.el.classList.remove('gl-on'); };
@@ -714,6 +716,11 @@
       if (c.co === COREO.capa) c.co.linha(c, tl, D);
       else if (tit.length && !c.el.hasAttribute('data-fica')) tl.to(tit, { autoAlpha: 0, duration: D * .28 }, D * (c.el.classList.contains('flui') ? .22 : .45));
       return;
+    }
+    if (c.leveCss()) {
+      var fg = c.palco.V.fuga || [.5, .55], zz = (c.id === 'mata' ? .4 : (c.cfg.z || .25)) * (c.cfg.k0 || .5);
+      c.plate.style.transformOrigin = fg[0] * 100 + '% ' + fg[1] * 100 + '%'; c.plate.style.willChange = 'transform';
+      tl.fromTo(c.plate, { scale: 1 }, { scale: 1 / (1 - zz), duration: D }, 0);
     }
     if (c.co.linha) c.co.linha(c, tl, D);
     if (c.co.chegada && !c.dom) c.co.chegada(c);
