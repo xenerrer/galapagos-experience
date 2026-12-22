@@ -738,3 +738,28 @@ html.print .mp-card{opacity:1;min-height:0}
 .mp-lista{margin-top:clamp(36px,5vw,80px)}
 @media(max-width:820px){.mp-cardfoto{width:min(100%,300px);border-radius:12px}}
 .mp-gm{position:absolute;inset:-12% -6%;width:112%;height:124%;border:0;pointer-events:none}
+
+/* ---- pente fino 22/12 ---- */
+/* folhas, bordas das transições e faixas não alargam a página (no celular ela ficava com 461 px num visor de 390 e o menu saía da tela) */
+html{overflow-x:clip}
+.sec,.stage{overflow-x:clip}
+@media(min-width:1000px){[data-palco=ed2] .cx-kick{max-width:none;white-space:nowrap}}
+#mapa{padding-top:clamp(28px,4vw,64px)}
+.it.sobe{padding-bottom:0}
+.it.sobe .ridge-w{margin-bottom:0}
+@media(max-width:700px){
+  .capa-kicker{color:var(--teal);margin-bottom:.3em}
+  #oportunidade>.galho,#plano>.galho{z-index:0}
+  #oportunidade>.wrap,#plano>.wrap{z-index:1}
+  #oportunidade>.galho{width:38vw;bottom:-10vw}
+  #plano>.galho{width:38vw;bottom:-9vw}
+}
+@media(max-width:820px){
+  .mp-map{background:var(--teal-3)}
+  .mp-map::before{content:"";position:absolute;left:-4px;right:-4px;bottom:100%;height:100px;background:var(--teal-3)}
+  .mp-frame{box-shadow:none}
+  .mp-cardfoto{width:100%;aspect-ratio:16/10}
+}
+.cx-cta p{text-wrap:balance}
+@media(max-width:700px){.tb-d.d-c{top:auto;bottom:-6%;right:2%}.tb-d.d-b{left:16%;top:4%}}
+html.static .mp-card{opacity:1;min-height:0;padding-block:clamp(20px,3vw,40px)}

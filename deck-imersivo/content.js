@@ -267,7 +267,7 @@ window.GE_CONTEUDO = {
       { nome: "Pedra do Sino de Itatiaia", alt: 2670, lat: -22.3712984, lng: -44.6625065, brg: 200, foto: "img/itatiaia-c.webp" }
     ],
     /* mapa (Google Maps): visão geral do parque e o zoom de cada cume. Coordenadas do OpenStreetMap. */
-    mapa: { titulo: "Os três <em>cumes.</em>", geral: { lat: -22.3790, lng: -44.6700, z: 11.6, pitch: 55 }, zoom: 14.3, pitch: 72, exagero: 1.5, botao: "Abrir no Google Maps" },
+    mapa: { titulo: "Os três <em>cumes.</em>", geral: { lat: -22.3790, lng: -44.6700, z: 11.6, pitch: 55 }, zoom: 14.3, pitch: 72, exagero: 1.5 },
     itens: [
       { t: "O primeiro parque nacional do país.", d: "Criado em 1937, tornou-se o mais antigo parque nacional do Brasil. Celebrar 5 anos aqui é voltar à origem da conservação brasileira." },
       { t: "Três cumes do top 10 nacional.", d: "Pelos dados do IBGE: Pico das Agulhas Negras com 2.791 m, Morro do Couto com 2.687 m e Pedra do Sino de Itatiaia com 2.670 m." },

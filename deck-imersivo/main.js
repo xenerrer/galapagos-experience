@@ -71,8 +71,9 @@
     return t.innerHTML;
   }
   function palcoBase(id, extra) {
-    var c = CENAS[id] || {};
-    return '<img class="st-plate" src="' + attr(GE_u(c.img + (ALTA && c.alta ? '-m' : '') + '.webp')) + '" alt=""' + (extra || '') + '><canvas class="st-gl" aria-hidden="true"></canvas>';
+    var c = CENAS[id] || {}, q = (ALTA && c.alta ? c.alta : c.larga) || {};
+    var mini = q.mini ? ' style="background:url(' + q.mini + ') center/cover no-repeat"' : '';   /* miniatura desfocada da foto: aparece na hora, enquanto a foto baixa */
+    return '<img class="st-plate" src="' + attr(GE_u(c.img + (ALTA && c.alta ? '-m' : '') + '.webp')) + '" alt=""' + (extra || '') + mini + '><canvas class="st-gl" aria-hidden="true"></canvas>';
   }
   /* borda em forma de serra: a seção seguinte sobe por cima da cena */
   /* Transição orgânica entre seções: a seção de baixo sobe com uma borda de "costa" irregular, com baías, penínsulas e ilhas,
@@ -415,7 +416,7 @@
 
   function plano() {
     var s = C.plano;
-    return '<section class="sec teal plano" id="plano">' + galho('b', 'l', 'b') + '<div class="wrap">' +
+    return '<section class="sec teal plano" id="plano">' + galho('b', 'r', 'b') + '<div class="wrap">' +
       '<h2 class="display" data-rv>' + s.titulo + '</h2>' +
       '<ul class="plano-list">' + s.itens.map(function (i) {
         return '<li data-rv><span class="pn">' + i.n + '</span><span class="pt">' + i.t + '</span></li>';
@@ -608,7 +609,10 @@
   window.addEventListener('load', function () { medirCenas(true); });
   var tmr; window.addEventListener('resize', function () { clearTimeout(tmr); tmr = setTimeout(function () { medirCenas(false); }, 120); });
 
-  if (STATIC || typeof gsap === 'undefined') { document.documentElement.classList.add('static'); cenas.forEach(function (c) { c.el.classList.add('sem-gl'); }); return; }
+  if (STATIC || typeof gsap === 'undefined') { document.documentElement.classList.add('static'); cenas.forEach(function (c) { c.el.classList.add('sem-gl'); });
+    var mq = document.getElementById('mp-gl'), mg = C.itatiaia.mapa && C.itatiaia.mapa.geral;   /* sem animação: mapa parado, com a visão geral do parque */
+    if (mq && mg && !PRINT) { var fr = document.createElement('iframe'); fr.className = 'mp-gm'; fr.title = 'Mapa do Parque Nacional do Itatiaia'; fr.loading = 'lazy'; fr.src = 'https://maps.google.com/maps?q=' + mg.lat + ',' + mg.lng + '&t=k&z=12&ie=UTF8&iwloc=&output=embed'; mq.style.display = 'none'; mq.parentNode.insertBefore(fr, mq); }
+    return; }
   gsap.registerPlugin(ScrollTrigger);
   var finais = [];   /* funções que levam números e barras ao valor final (impressão direta) */
   ScrollTrigger.config({ ignoreMobileResize: true });   /* no celular a barra do navegador some e volta: não recalcular tudo a cada vez */
@@ -670,7 +674,8 @@
     tl.to(e, { z: .76, duration: D }, 0)
       .to([c.pin.querySelector('.capa-ui'), c.pin.querySelector('.capa-kicker')], { autoAlpha: 0, duration: .32 }, .02)
       .to(e.B, { dy: .46, duration: 1.0, ease: 'power1.in' }, .05)
-      .to(e.A, { dy: .52, duration: 1.05, ease: 'power1.in' }, .14);
+      .to(e.A, { dy: .52, duration: 1.05, ease: 'power1.in' }, .14)
+      .to([e.A, e.B], { a: 0, duration: .28 }, .6);   /* some por completo: nenhuma letra sobra ao lado do pico */
   };
 
   /* trilha: os braços se abrem e mostram o título; ele se põe atrás da chapada; os textos passam pela câmera */
@@ -915,8 +920,9 @@
     /* o mapa nasce fora do callback da rolagem (criado dentro dele, o MapLibre não chega a desenhar) */
     ScrollTrigger.create({ trigger: '#mapa', start: 'top 450%', once: true, onEnter: function () { setTimeout(criarMapa, 80); } });
     if (document.getElementById('o-que-e')) ScrollTrigger.create({ trigger: '#o-que-e', start: 'top 95%', once: true, onEnter: aquecerMapa });
+    var mpLinha = mpMobile ? '74%' : '58%';   /* no celular o mapa ocupa o alto da tela: vale o card que está embaixo dele */
     mpCards.forEach(function (card, i) {
-      ScrollTrigger.create({ trigger: card, start: 'top 58%', end: 'bottom 58%', onToggle: function (self) { if (self.isActive) ativar(i + 1); } });
+      ScrollTrigger.create({ trigger: card, start: 'top ' + mpLinha, end: 'bottom ' + mpLinha, onToggle: function (self) { if (self.isActive) ativar(i + 1); } });
     });
     ScrollTrigger.create({ trigger: mpCards[0], start: 'top 85%', onLeaveBack: function () { ativar(0); } });
   }
