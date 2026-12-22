@@ -253,7 +253,8 @@ window.GE_CONTEUDO = {
     ]
   },
 
-  /* 11 · 3ª edição. "abertura" é a tela de separação que vem antes dela */
+  /* 11 · 3ª edição. "abertura" é a virada que vem antes dela: o ano da frase aparece gigante,
+     com a foto do parque dentro dos números (img/cenas/virada.webp e virada-m.webp), e vira a partir do ano anterior */
   terceiraEdicao: {
     abertura: "A edição 2027 <em>da qual sua marca vai participar.</em>",
     kicker: "3ª edição · Especial de 5 anos",

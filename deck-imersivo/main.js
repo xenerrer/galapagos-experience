@@ -326,10 +326,24 @@
     return ICONES[k] ? '<svg class="ter-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[k] + '</svg>' : '';
   }
 
+  /* virada para a edição nova: o ano gigante é uma janela para a foto; o último número gira (2026 → 2027) e a câmera entra por ele */
+  function virada(frase) {
+    var p = /^([\s\S]*?)(\d{4})\s*([\s\S]*)$/.exec(frase);
+    if (!ANIM || !p) return '<section class="sec sep dark-teal" id="edicao-2027"><div class="wrap"><h2 class="display xl" data-rv>' + frase + '</h2></div></section>';
+    var limpa = function (t) { return t.replace(/<[^>]+>/g, '').trim(); };
+    return '<section class="stage vira" id="edicao-2027" style="--viagem:' + (LEVE ? 2.2 : 2.5) + '"><div class="vi-pin">' +
+      '<img class="vi-foto" src="' + attr(GE_u(BASE + 'img/cenas/virada' + (ALTA ? '-m' : '') + '.webp')) + '" alt="" loading="lazy" decoding="async">' +
+      '<div class="vi-sol" aria-hidden="true"></div><canvas class="vi-cv" aria-hidden="true"></canvas>' +
+      '<h2 class="vi-h" aria-label="' + attr(limpa(frase)) + '"><span class="vi-a" aria-hidden="true">' + limpa(p[1]) + '</span>' +
+        '<span class="vi-ano" aria-hidden="true">' + p[2].split('').map(function (d) { return '<i>' + d + '</i>'; }).join('') + '</span>' +
+        '<span class="vi-b" aria-hidden="true">' + limpa(p[3]) + '</span></h2>' +
+    '</div></section>';
+  }
+
   function terceira() {
     var s = C.terceiraEdicao;
-    return (s.abertura ? '<section class="sec sep dark-teal" id="edicao-2027"><div class="wrap"><h2 class="display xl" data-rv>' + s.abertura + '</h2></div></section>' : '') +
-      '<section class="sec orange3 ter" id="terceira"><div class="wrap">' +
+    return (s.abertura ? virada(s.abertura) : '') +
+      '<section class="sec orange3 ter sobe" id="terceira">' + subida() + '<div class="wrap">' +
       '<p class="kick dark" data-rv>' + s.kicker + '</p>' +
       '<h2 class="display xl dark" data-rv>' + s.titulo + '</h2>' +
       '<p class="body dark ter-txt" data-rv>' + s.texto + '</p>' +
@@ -746,6 +760,62 @@
       tl.fromTo(e, { y: function () { return window.innerHeight - topo - e.offsetTop + 60; } }, { y: 0, duration: .4 }, .04 + i * .46);
     });
   });
+  /* virada do ano: um canvas escuro com os números recortados, por cima da foto. O zoom é desenhado em vetor (sempre nítido) */
+  (function () {
+    var el = document.querySelector('.vira'); if (!el) return;
+    var cv = el.querySelector('.vi-cv'), g = cv.getContext('2d'), foto = el.querySelector('.vi-foto'), h = el.querySelector('.vi-h'), ano = el.querySelector('.vi-ano'), a = el.querySelector('.vi-a'), b = el.querySelector('.vi-b');
+    var ds = [].slice.call(ano.children), novo = ds.map(function (d) { return d.textContent; }), velho = String(parseInt(novo.join(''), 10) - 1).split('');
+    var e = { gira: 0, luz: .3, z: 0 }, W = 1, H = 1, R = 1, fs = 100, cx = [], alvo = [0, 0, 10], FUNDO = '#002D30';
+    var fonte = function (px) { return '700 ' + px + 'px "Instrument Sans", sans-serif'; };
+    /* ponto mais "cheio" do último número: é por ele que a câmera passa */
+    function miolo(ch) {
+      var n = 160, t = document.createElement('canvas'); t.width = t.height = n; var q = t.getContext('2d', { willReadFrequently: true });
+      q.font = fonte(n * .9); q.textAlign = 'center'; q.fillText(ch, n / 2, n * .85);
+      var px = q.getImageData(0, 0, n, n).data, d = new Float32Array(n * n), i, x, y, m = 0, k = 0;
+      for (i = 0; i < n * n; i++) d[i] = px[i * 4 + 3] > 128 ? 1e4 : 0;
+      for (y = 1; y < n - 1; y++) for (x = 1; x < n - 1; x++) { i = y * n + x; d[i] = Math.min(d[i], d[i - 1] + 1, d[i - n] + 1, d[i - n - 1] + 1.41, d[i - n + 1] + 1.41); }
+      for (y = n - 2; y > 0; y--) for (x = n - 2; x > 0; x--) { i = y * n + x; d[i] = Math.min(d[i], d[i + 1] + 1, d[i + n] + 1, d[i + n + 1] + 1.41, d[i + n - 1] + 1.41); if (d[i] > m) { m = d[i]; k = i; } }
+      return [(k % n - n / 2) / (n * .9), (Math.floor(k / n) - n * .85) / (n * .9), m / (n * .9)];   /* em relação à base do número, em "em" */
+    }
+    function medir() {
+      var pin = cv.parentNode; W = pin.clientWidth; H = pin.clientHeight;
+      R = Math.min(window.devicePixelRatio || 1, LEVE ? 1.75 : 2, Math.sqrt(5.5e6 / (W * H))); cv.width = Math.round(W * R); cv.height = Math.round(H * R);
+      b.style.fontSize = a.style.fontSize = ''; h.style.transform = '';
+      if (!ALTA) { var s0 = parseFloat(getComputedStyle(b).fontSize); b.style.fontSize = a.style.fontSize = Math.min(H * .135, s0 * (ano.offsetWidth - parseFloat(getComputedStyle(ano).fontSize) * .035) / b.offsetWidth) + 'px'; }   /* a frase fica com a largura exata do ano */
+      fs = parseFloat(getComputedStyle(ano).fontSize); g.font = fonte(fs);
+      var cap = g.measureText('0').actualBoundingBoxAscent, ox = h.offsetLeft + ano.offsetLeft, oy = h.offsetTop + ano.offsetTop;
+      cx = ds.map(function (d) { return [ox + d.offsetLeft + d.offsetWidth / 2, oy + d.offsetTop + (d.offsetHeight + cap) / 2, d.offsetWidth, d.offsetHeight]; });
+      var u = cx[cx.length - 1], q = miolo(novo[novo.length - 1]); alvo = [u[0] + q[0] * fs, u[1] + q[1] * fs, q[2] * fs];
+      pintar();
+    }
+    function pintar() {
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      if (e.z >= 1) { g.clearRect(0, 0, cv.width, cv.height); return; }
+      g.fillStyle = FUNDO; g.clearRect(0, 0, cv.width, cv.height); g.fillRect(0, 0, cv.width, cv.height);
+      var S = Math.pow(Math.hypot(W, H) / 2 / alvo[2] * 1.15, e.z), t = 1 - Math.pow(1 - e.z, 2), X = alvo[0] + (W / 2 - alvo[0]) * t, Y = alvo[1] + (H / 2 - alvo[1]) * t;
+      g.globalCompositeOperation = 'destination-out'; g.globalAlpha = e.luz; g.font = fonte(fs); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.setTransform(R * S, 0, 0, R * S, R * (X - alvo[0] * S), R * (Y - alvo[1] * S));
+      cx.forEach(function (p, i) {
+        var x0 = X + (p[0] - p[2] - alvo[0]) * S, x1 = X + (p[0] + p[2] - alvo[0]) * S; if (x1 < 0 || x0 > W) return;
+        if (velho[i] === novo[i] || e.gira >= 1) { g.fillText(novo[i], p[0], p[1]); return; }
+        var v = p[3] * 1.12, y = p[1];   /* o número velho sobe e o novo entra por baixo, dentro da janela dele */
+        g.save(); g.beginPath(); g.rect(p[0] - p[2] * .6, y - p[3] * 1.02, p[2] * 1.2, p[3] * 1.06); g.clip();
+        g.fillText(velho[i], p[0], y - v * e.gira); g.fillText(novo[i], p[0], y + v * (1 - e.gira)); g.restore();
+      });
+    }
+    medir(); if (document.fonts && document.fonts.load) document.fonts.load('700 100px "Instrument Sans"').then(medir);
+    ScrollTrigger.addEventListener('refreshInit', medir);
+    gsap.set(b, { autoAlpha: 0, y: 26 });
+    gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 32%', once: true }, onUpdate: pintar })
+      .to(e, { gira: 1, duration: 1.15, ease: 'expo.inOut' }, .1).to(e, { luz: 1, duration: .8, ease: 'power2.out' }, .75).to(b, { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out' }, .95);
+    var D = parseFloat(getComputedStyle(el).getPropertyValue('--viagem')) || 2.4, F = D - 1;   /* a última tela é a seção laranja subindo */
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: LEVE ? true : .2, invalidateOnRefresh: true } })
+      .to({}, { duration: D }, 0)
+      .fromTo(foto, { scale: ALTA ? 1.16 : 1.26, yPercent: ALTA ? -2 : -10 }, { scale: 1, yPercent: 0, duration: F + .1, ease: 'power1.inOut' }, 0)
+      .to(h, { autoAlpha: 0, scale: 1.25, duration: .22 }, .28)
+      .to(el.querySelector('.vi-sol'), { autoAlpha: 0, duration: F - .6 }, .42)
+      .to(e, { z: 1, duration: F - .42, ease: 'power1.in', onUpdate: pintar }, .28);
+  })();
   /* o título desce e se esconde atrás do recorte da serra */
   function descer(c, tl, D) {
     var t = c.view.querySelector('[data-tit]'), fim = D - 1 + .42;
