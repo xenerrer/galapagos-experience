@@ -27,6 +27,19 @@
   /* modo leve (celular e tablet): fotos sem WebGL, rolagem nativa, menos animação presa à rolagem e cenas mais curtas */
   var LEVE = ANIM && (window.innerWidth < 820 || window.matchMedia('(hover: none)').matches);
   if (LEVE) document.documentElement.classList.add('leve');
+  /* celular: a altura da tela fica congelada. Em alguns navegadores (Chrome no iPhone, abas dentro de aplicativos) a unidade "vh"
+     muda quando a barra de endereço some e volta, e a página inteira pulava durante a rolagem. Só recalcula se a largura mudar (celular girado). */
+  if (LEVE) (function () {
+    var L = 0, raiz = document.documentElement, sonda = document.createElement('div'); sonda.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none';
+    var medida = function (h) { sonda.style.height = h; return sonda.offsetHeight; };
+    var congelar = function () {
+      var w = window.innerWidth; if (w === L) return; L = w;
+      raiz.appendChild(sonda); var ih = window.innerHeight, s = medida('100svh') || ih, l = medida('100lvh') || ih; raiz.removeChild(sonda);
+      s = Math.min(s, ih); if (l - s < 24 && ih > w) l = Math.max(l, Math.min(window.screen.height || l, Math.round(s * 1.17)));   /* navegador que não separa as duas alturas: reserva a sobra da barra */
+      raiz.style.setProperty('--svh', s / 100 + 'px'); raiz.style.setProperty('--lvh', l / 100 + 'px'); raiz.style.setProperty('--barra', l - s + 'px');
+    };
+    congelar(); window.addEventListener('resize', congelar);
+  })();
 
   /* ---------- helpers ---------- */
   function fmt(v, d) { return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
@@ -411,7 +424,7 @@
         return '<li class="mp-card" data-i="' + (i + 1) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '" data-brg="' + (p.brg || 0) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
           (p.foto ? '<figure class="mp-cardfoto"><img src="' + attr(p.foto) + '" alt="' + attr(p.nome) + '" loading="lazy" decoding="async"></figure>' : '') + '</li>';
       }).join('') + '</ol>' +
-      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : (LEVE && s.mapa.quadros ? s.mapa.quadros.map(function (q, i) { return '<img class="mp-still' + (i ? '' : ' on') + '" src="' + attr(q) + '" alt="" loading="lazy" decoding="async">'; }).join('') : '<div id="mp-gl"></div>')) + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
+      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : (LEVE && s.mapa.quadros ? s.mapa.quadros.map(function (q, i) { return '<img class="mp-still' + (i ? '' : ' on') + '" src="' + attr(q) + '" alt="" loading="lazy" decoding="async">'; }).join('') + s.mapa.quadros.map(function (q, i) { return '<video class="mp-voo" muted playsinline preload="none" disableremoteplayback src="' + attr(BASE + 'img/mapa/voo-' + i + '.mp4') + '"></video>'; }).join('') : '<div id="mp-gl"></div>')) + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
       '<ul class="it-list mp-lista">' + s.itens.map(function (i) {
         return '<li data-rv><h3>' + i.t + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '</li>';
       }).join('') + '</ul>' +
@@ -519,7 +532,7 @@
     colunas(document.querySelector('.quotes'), w < 700 ? 1 : w < 1050 ? 2 : 3);
     colunas(document.querySelector('.mural'), w < 700 ? 2 : w < 1050 ? 3 : 4);
   }
-  distribuir(); window.addEventListener('resize', distribuir);
+  distribuir(); var larg = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth !== larg) { larg = window.innerWidth; distribuir(); } });
 
   /* celular: o mural começa recolhido; o botão abre todos os comentários */
   var mub = document.querySelector('.mural-b');
@@ -657,7 +670,12 @@
   ScrollTrigger.config({ ignoreMobileResize: true });   /* no celular a barra do navegador some e volta: não recalcular tudo a cada vez */
 
   var lenis = null;
-  if (typeof Lenis !== 'undefined') {
+  if (LEVE) {   /* celular: rolagem do próprio aparelho, sem biblioteca no meio */
+    gsap.config({ force3D: true });   /* a camada não é criada e desfeita a cada cena (piscava no iPhone) */
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { var t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); } });
+    });
+  } else if (typeof Lenis !== 'undefined') {
     lenis = new Lenis({ lerp: 0.065, smoothWheel: true, wheelMultiplier: 0.9 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -894,22 +912,36 @@
 
   /* transição orgânica: a "costa" sobe do fundo, a camada de trás primeiro, e as ilhas crescem e derivam; o ruído do filtro se move com a rolagem */
   /* a borda da seção que sobe já nasce orgânica (nada de aparecer de baixo); as duas cristas andam em sentidos opostos com a rolagem */
-  gsap.utils.toArray('.sobe>.rise').forEach(function (sv) {
+  if (!LEVE) gsap.utils.toArray('.sobe>.rise').forEach(function (sv) {
     var rb = sv.querySelector('path.rb'), rf = sv.querySelector('path.rf'), sec = sv.parentNode;
     gsap.fromTo(rb, { x: -70, y: 20 }, { x: 50, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
     gsap.fromTo(rf, { x: 50, y: 8 }, { x: -40, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
   });
-  /* celular: no lugar do mapa 3D (que travava a rolagem), quatro imagens prontas do mesmo mapa, trocadas conforme o card */
-  var stills = gsap.utils.toArray('.mp-still');
+  /* celular: o mesmo voo 3D do computador, gravado em vídeo (o mapa ao vivo travava a rolagem). Cada card toca o trecho que voa até o seu cume e gira
+     em volta dele. Se o aparelho não deixar tocar sozinho (modo de pouca energia), fica a imagem parada do mesmo cume. */
+  var stills = gsap.utils.toArray('.mp-still'), voos = gsap.utils.toArray('.mp-voo');
   if (stills.length) {
-    var stCards = gsap.utils.toArray('.mp-card'), stLeg = document.querySelector('.mp-leg'), stGeral = stLeg.textContent;
+    var stCards = gsap.utils.toArray('.mp-card'), stLeg = document.querySelector('.mp-leg'), stGeral = stLeg.textContent, stAtual = -1, stVisto = false;
+    voos.forEach(function (v) { v.muted = true; v.defaultMuted = true; });
+    var stTocar = function (i, voltando) {
+      var v = voos[i]; if (!v || !stVisto) return;
+      try { v.currentTime = voltando && i ? 3 : 0; } catch (e) {}
+      var mostrar = function () { if (stAtual === i) voos.forEach(function (o, k) { o.classList.toggle('on', k === i); }); };
+      var p = v.play(); if (p && p.then) p.then(mostrar).catch(function () {}); else mostrar();
+      voos.forEach(function (o, k) { if (k !== i) setTimeout(function () { if (stAtual !== k) o.pause(); }, 500); });
+    };
     var stAtivar = function (i) {
+      if (i === stAtual) return; var voltando = i < stAtual; stAtual = i;
       stills.forEach(function (im, k) { im.classList.toggle('on', k === i); });
       stCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
       stLeg.textContent = i ? stCards[i - 1].querySelector('h3').textContent : stGeral;
+      stTocar(i, voltando);
     };
+    ScrollTrigger.create({ trigger: '#mapa', start: 'top 300%', once: true, onEnter: function () { stills.forEach(function (im) { im.loading = 'eager'; }); voos.forEach(function (v) { v.preload = 'auto'; v.load(); }); } });
+    ScrollTrigger.create({ trigger: '.mp-map', start: 'top 92%', endTrigger: '.mp-grid', end: 'bottom top', onToggle: function (s) { stVisto = s.isActive; if (s.isActive) stTocar(Math.max(0, stAtual), false); else voos.forEach(function (v) { v.pause(); }); } });
     stCards.forEach(function (card, i) { ScrollTrigger.create({ trigger: card, start: 'top 74%', end: 'bottom 74%', onToggle: function (self) { if (self.isActive) stAtivar(i + 1); } }); });
     ScrollTrigger.create({ trigger: stCards[0], start: 'top 85%', onLeaveBack: function () { stAtivar(0); } });
+    stAtivar(0);
   }
   /* mapa 3D (MapLibre, sem chave): voa para o cume do card que está no centro da tela */
   var mpCards = gsap.utils.toArray('.mp-card'), mpEl = document.getElementById('mp-gl'), mpLeg = document.querySelector('.mp-leg');
@@ -1053,7 +1085,7 @@
   /* entradas */
   var DO_FUNDO = '.opp-card, .stat, .plano-list li, .parc-list li, .cota, .quote, .ter-nums > div';   /* estes chegam "de longe", crescendo */
   gsap.utils.toArray('[data-rv]').forEach(function (el) {
-    if (LEVE) { gsap.from(el, { y: 12, opacity: 0, duration: .32, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 98%', once: true } }); return; }   /* celular: entrada curta, sem escada de atrasos */
+    if (LEVE) return;   /* celular: o conteúdo já está no lugar; aparecer bloco a bloco parecia piscar */
     var z = el.matches(DO_FUNDO), i = z ? Array.prototype.indexOf.call(el.parentNode.children, el) % 4 : 0;
     gsap.from(el, { y: z ? 54 : 36, scale: z ? .82 : 1, opacity: 0, duration: z ? 1.05 : .9, delay: i * .07, ease: 'power3.out', transformOrigin: '50% 70%', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
