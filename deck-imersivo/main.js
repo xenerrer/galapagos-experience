@@ -350,6 +350,7 @@
       '<h2 class="vi-h" aria-label="' + attr(limpa(frase)) + '"><span class="vi-a" aria-hidden="true">' + limpa(p[1]) + '</span>' +
         '<span class="vi-ano" aria-hidden="true">' + p[2].split('').map(function (d) { return '<i>' + d + '</i>'; }).join('') + '</span>' +
         '<span class="vi-b" aria-hidden="true">' + limpa(p[3]) + '</span></h2>' +
+      (LEVE ? '<p class="vi-fim" aria-hidden="true"><b>' + limpa(p[1]) + ' ' + p[2] + '</b> ' + limpa(p[3]) + '</p>' : '') +
     '</div></section>';
   }
 
@@ -420,11 +421,17 @@
     var picos = s.picos.slice().sort(function (a, b) { return b.alt - a.alt; });
     return '<section class="sec dark-teal mapa" id="mapa"><div class="wrap">' +
       '<h2 class="display mp-tit" data-rv>' + mp.titulo + '</h2>' +
+      (LEVE ? '<ol class="cumes">' + picos.map(function (p, i) {   /* celular: cada cume é um bloco próprio, com o voo 3D dele em vídeo */
+        var b = BASE + 'img/mapa/cume-' + (i + 1);
+        return '<li class="cume"><div class="cm-voo"><img src="' + attr(GE_u(b + '-ini.webp')) + '" data-fim="' + attr(GE_u(b + '.webp')) + '" alt="Mapa em relevo: ' + attr(p.nome) + '" loading="lazy" decoding="async">' +
+          '<video muted playsinline preload="none" disableremoteplayback src="' + attr(GE_u(b + '.mp4')) + '" aria-hidden="true"></video><div class="cm-txt"><h3>' + p.nome + '</h3><p>' + fmt(p.alt) + '<small> m</small></p></div></div>' +
+          (p.foto ? '<img class="cm-foto" src="' + attr(p.foto) + '" alt="' + attr(p.nome) + '" loading="lazy" decoding="async">' : '') + '</li>';
+      }).join('') + '</ol>' :
       '<div class="mp-grid"><ol class="mp-cards">' + picos.map(function (p, i) {
         return '<li class="mp-card" data-i="' + (i + 1) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '" data-brg="' + (p.brg || 0) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
           (p.foto ? '<figure class="mp-cardfoto"><img src="' + attr(p.foto) + '" alt="' + attr(p.nome) + '" loading="lazy" decoding="async"></figure>' : '') + '</li>';
       }).join('') + '</ol>' +
-      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : (LEVE && s.mapa.quadros ? s.mapa.quadros.map(function (q, i) { return '<img class="mp-still' + (i ? '' : ' on') + '" src="' + attr(q) + '" alt="" loading="lazy" decoding="async">'; }).join('') + s.mapa.quadros.map(function (q, i) { return '<video class="mp-voo" muted playsinline preload="none" disableremoteplayback src="' + attr(BASE + 'img/mapa/voo-' + i + '.mp4') + '"></video>'; }).join('') : '<div id="mp-gl"></div>')) + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
+      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : '<div id="mp-gl"></div>') + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>') +
       '<ul class="it-list mp-lista">' + s.itens.map(function (i) {
         return '<li data-rv><h3>' + i.t + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '</li>';
       }).join('') + '</ul>' +
@@ -691,7 +698,7 @@
   window.GE = { lenis: lenis, cenas: cenas };   /* para testes e depuração */
 
   /* barra de progresso */
-  gsap.to('.prog i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.2 } });
+  if (!LEVE) gsap.to('.prog i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.2 } });
 
   /* menu aparece depois da capa */
   ScrollTrigger.create({ trigger: '#o-que-e', start: 'top 60%', endTrigger: '#contato', end: 'bottom top', toggleClass: { targets: '.nav', className: 'on' } });
@@ -717,6 +724,7 @@
   /* capa: os logos entram; na rolagem a câmera avança e eles sobem e somem */
   COREO.capa.intro = function (c) {
     if (window.pageYOffset > window.innerHeight * .4) return;
+    if (LEVE) { nascer(c.pin.querySelector('.capa-marcas'), c, .58, .15); gsap.from(c.pin.querySelectorAll('.capa-base > *'), { autoAlpha: 0, duration: .8, stagger: .1, delay: .9 }); return; }
     gsap.timeline({ delay: .1 })
       .from(c.pin.querySelectorAll('.capa-kicker, .capa-logos > *'), { autoAlpha: 0, y: 22, duration: .9, ease: 'power3.out', stagger: .09 }, .05)
       .from(c.pin.querySelectorAll('.capa-base > *'), { autoAlpha: 0, y: 18, duration: .8, ease: 'power3.out', stagger: .09 }, .5);
@@ -758,10 +766,33 @@
     if (extras.length) tl.to(extras, { autoAlpha: 0, duration: .3 }, t0);
   };
 
+  /* ---- celular ----
+     Regra: nada fica preso na tela (position: sticky) nem é movido pelo código durante a rolagem. No iPhone a rolagem corre separada do JavaScript;
+     quando os dois mexem na mesma coisa, ela treme. As animações tocam sozinhas, por tempo, quando a parte aparece. */
+  function aoVer(el, quanto, fn) {
+    if (!el) return; if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.disconnect(); fn(); } }); }, { threshold: quanto }); io.observe(el);
+  }
+  /* o título nasce de trás da serra e sobe para o céu */
+  function nascer(t, c, ate, espera) {
+    var topo = t.offsetTop, filho = t.firstElementChild, y = c.palco.naTela(0, ate)[1] - topo - (c.co === COREO.capa && filho ? filho.offsetTop : 0);
+    gsap.fromTo(t, { y: Math.max(60, y) }, { y: 0, duration: 1.7, delay: espera || 0, ease: 'power3.out', clearProps: 'transform' });
+  }
+  if (LEVE) {
+    cenas.forEach(function (c) {
+      if (c.id !== 'itatiaia') return;
+      var t = c.view.querySelector('[data-tit]'); t.style.visibility = 'hidden';
+      aoVer(c.view, .5, function () { t.style.visibility = ''; nascer(t, c, .6, 0); });
+    });
+    gsap.utils.toArray('.pilha .fl-card').forEach(function (e, i) {
+      var giro = [-1, .9, -.6][i % 3]; gsap.set(e, { opacity: 0, y: 70, rotation: giro * 5 });
+      aoVer(e, .25, function () { gsap.to(e, { opacity: 1, y: 0, rotation: giro, duration: .75, ease: 'power3.out' }); });
+    });
+  }
   /* que parte da rolagem da cena corresponde a uma tela (a cena da trilha é mais longa, por causa do destaque dos cards) */
   function umaTela(c) { return Math.min(1, window.innerHeight / Math.max(1, c.el.offsetHeight - window.innerHeight)); }
   /* trilha: a pilha fica parada na tela e os cards sobem um a um, empilhando na vertical; no fim, os três estão à vista */
-  gsap.utils.toArray('.fl-grid.pilha').forEach(function (g) {
+  if (!LEVE) gsap.utils.toArray('.fl-grid.pilha').forEach(function (g) {
     var cs = gsap.utils.toArray(g.children), ov = g.parentNode;
     if (g.offsetHeight > window.innerHeight * .86) return;   /* tela baixa demais para os três caberem: rolam normalmente */
     ov.classList.add('segura');
@@ -824,6 +855,17 @@
     medir(); if (document.fonts && document.fonts.load) document.fonts.load('700 100px "Instrument Sans"').then(medir);
     ScrollTrigger.addEventListener('refreshInit', medir);
     gsap.set(b, { autoAlpha: 0, y: 26 });
+    if (LEVE) {   /* celular: toca sozinha, por tempo: o ano vira, a frase entra, a câmera atravessa o número e a frase volta sobre a foto */
+      gsap.set('.vi-fim', { autoAlpha: 0, y: 24 }); gsap.set(foto, { scale: 1.16 });
+      aoVer(cv, .6, function () {
+        gsap.timeline()
+          .to(e, { gira: 1, duration: 1.15, ease: 'expo.inOut', onUpdate: pintar }, .1).to(e, { luz: 1, duration: .8, ease: 'power2.out', onUpdate: pintar }, .75).to(b, { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out' }, .95)
+          .to(h, { autoAlpha: 0, duration: .35 }, 3.3).to(e, { z: 1, duration: 1.8, ease: 'power2.in', onUpdate: pintar }, 3.3)
+          .to(el.querySelector('.vi-sol'), { autoAlpha: 0, duration: 1.4 }, 3.5).to(foto, { scale: 1, duration: 2.4, ease: 'power2.inOut' }, 3.3)
+          .to('.vi-fim', { autoAlpha: 1, y: 0, duration: .9, ease: 'power3.out' }, 4.9).add(function () { cv.style.display = 'none'; }, 5.3);
+      });
+      return;
+    }
     gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 32%', once: true }, onUpdate: pintar })
       .to(e, { gira: 1, duration: 1.15, ease: 'expo.inOut' }, .1).to(e, { luz: 1, duration: .8, ease: 'power2.out' }, .75).to(b, { autoAlpha: 1, y: 0, duration: .8, ease: 'power3.out' }, .95);
     var D = parseFloat(getComputedStyle(el).getPropertyValue('--viagem')) || 2.4, F = D - 1;   /* a última tela é a seção laranja subindo */
@@ -840,18 +882,10 @@
     tl.fromTo(t, { y: 0 }, { y: function () { return c.palco.naTela(0, .6)[1] - t.offsetTop; }, duration: fim - .12, ease: 'power1.in' }, .12)
       .to(t, { autoAlpha: 0, duration: .04 }, fim);
   }
-  cenas.forEach(function (c) {
+  if (!LEVE) cenas.forEach(function (c) {
     var D = parseFloat(getComputedStyle(c.el).getPropertyValue('--viagem')) || 2;
     var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: c.el, start: 'top top', end: 'bottom bottom', scrub: LEVE ? true : (TOQUE ? .5 : .15), invalidateOnRefresh: true } });
     tl.to({}, { duration: D }, 0);
-    if (LEVE) {   /* celular: só um zoom leve da foto e o título que some, feitos pelo próprio navegador (sem WebGL) */
-      var tit = c.view.querySelectorAll('[data-tit], .cx-base');
-      if (c.co !== COREO.capa) tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1.1, duration: D }, 0);
-      if (c.frente && c.co !== COREO.capa) { descer(c, tl, D); return; }
-      if (c.co === COREO.capa) c.co.linha(c, tl, D);
-      else if (tit.length && !c.el.hasAttribute('data-fica')) { var ut = c.el.classList.contains('flui') ? umaTela(c) : 0; tl.to(tit, { autoAlpha: 0, duration: D * .28 * (ut || 1) }, D * (ut ? .22 * ut : .45)); }
-      return;
-    }
     if (c.leveCss()) {
       var fg = c.palco.V.fuga || [.5, .55], zz = (c.id === 'mata' ? .4 : (c.cfg.z || .25)) * (c.cfg.k0 || .5);
       c.plate.style.transformOrigin = fg[0] * 100 + '% ' + fg[1] * 100 + '%'; c.plate.style.willChange = 'transform';
@@ -866,20 +900,20 @@
     Promise.race([c0.ligar(), new Promise(function (ok) { setTimeout(ok, 1800); })]).then(function () { c0.co.intro(c0); });
   }
   /* a serra da seção seguinte sobe em dois planos */
-  gsap.utils.toArray('.rise .rb').forEach(function (p) {
+  if (!LEVE) gsap.utils.toArray('.rise .rb').forEach(function (p) {
     gsap.fromTo(p, { yPercent: 38 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: p.closest('.sec'), start: 'top bottom', end: 'top 35%', scrub: true } });
   });
 
   /* texto "O offline virou o novo luxo": a foto do pôr do sol continua ao fundo, escurecida, e as palavras acendem com a rolagem */
   var atw = gsap.utils.toArray('.agora-txt .rev .w');
-  if (atw.length) {
+  if (atw.length && !LEVE) {
     gsap.set(atw, { opacity: .16 });
     gsap.to(atw, { opacity: 1, ease: 'none', stagger: .12, scrollTrigger: { trigger: '.agora-txt .rev', start: 'top 78%', end: 'bottom 52%', scrub: .4 } });
     finais.push(function () { gsap.set(atw, { opacity: 1 }); });
   }
   /* mapa topográfico: as curvas deslizam devagar e a rota se desenha com a rolagem */
   var atl = document.querySelector('.at-linha');
-  if (atl) {
+  if (atl && !LEVE) {
     var atlen = atl.getTotalLength();
     gsap.set(atl, { strokeDasharray: '2 14', strokeDashoffset: 0 });
     gsap.set('.at-pts circle', { opacity: 0, scale: .4, transformOrigin: '50% 50%', transformBox: 'fill-box' });
@@ -888,7 +922,7 @@
         .to('.at-pts circle', { opacity: 1, scale: 1, stagger: .28, duration: .2 }, .15);
     gsap.fromTo('.at-curvas', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.agora-txt', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
-  gsap.utils.toArray('.at-bg img').forEach(function (im) {
+  if (!LEVE) gsap.utils.toArray('.at-bg img').forEach(function (im) {
     gsap.fromTo(im, { yPercent: -7, scale: 1.12 }, { yPercent: 7, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.agora-txt', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
@@ -917,32 +951,18 @@
     gsap.fromTo(rb, { x: -70, y: 20 }, { x: 50, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
     gsap.fromTo(rf, { x: 50, y: 8 }, { x: -40, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
   });
-  /* celular: o mesmo voo 3D do computador, gravado em vídeo (o mapa ao vivo travava a rolagem). Cada card toca o trecho que voa até o seu cume e gira
-     em volta dele. Se o aparelho não deixar tocar sozinho (modo de pouca energia), fica a imagem parada do mesmo cume. */
-  var stills = gsap.utils.toArray('.mp-still'), voos = gsap.utils.toArray('.mp-voo');
-  if (stills.length) {
-    var stCards = gsap.utils.toArray('.mp-card'), stLeg = document.querySelector('.mp-leg'), stGeral = stLeg.textContent, stAtual = -1, stVisto = false;
-    voos.forEach(function (v) { v.muted = true; v.defaultMuted = true; });
-    var stTocar = function (i, voltando) {
-      var v = voos[i]; if (!v || !stVisto) return;
-      try { v.currentTime = voltando && i ? 3 : 0; } catch (e) {}
-      var mostrar = function () { if (stAtual === i) voos.forEach(function (o, k) { o.classList.toggle('on', k === i); }); };
-      var p = v.play(); if (p && p.then) p.then(mostrar).catch(function () {}); else mostrar();
-      voos.forEach(function (o, k) { if (k !== i) setTimeout(function () { if (stAtual !== k) o.pause(); }, 500); });
-    };
-    var stAtivar = function (i) {
-      if (i === stAtual) return; var voltando = i < stAtual; stAtual = i;
-      stills.forEach(function (im, k) { im.classList.toggle('on', k === i); });
-      stCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
-      stLeg.textContent = i ? stCards[i - 1].querySelector('h3').textContent : stGeral;
-      stTocar(i, voltando);
-    };
-    ScrollTrigger.create({ trigger: '#mapa', start: 'top 300%', once: true, onEnter: function () { stills.forEach(function (im) { im.loading = 'eager'; }); voos.forEach(function (v) { v.preload = 'auto'; v.load(); }); } });
-    ScrollTrigger.create({ trigger: '.mp-map', start: 'top 92%', endTrigger: '.mp-grid', end: 'bottom top', onToggle: function (s) { stVisto = s.isActive; if (s.isActive) stTocar(Math.max(0, stAtual), false); else voos.forEach(function (v) { v.pause(); }); } });
-    stCards.forEach(function (card, i) { ScrollTrigger.create({ trigger: card, start: 'top 74%', end: 'bottom 74%', onToggle: function (self) { if (self.isActive) stAtivar(i + 1); } }); });
-    ScrollTrigger.create({ trigger: stCards[0], start: 'top 85%', onLeaveBack: function () { stAtivar(0); } });
-    stAtivar(0);
-  }
+  /* celular: o voo de cada cume toca quando o bloco aparece e para quando sai. O vídeo começa igual à imagem que está embaixo dele, então a troca não aparece.
+     Se o aparelho não deixar tocar sozinho (modo de pouca energia), fica a imagem do cume já de perto. */
+  gsap.utils.toArray('.cm-voo').forEach(function (q) {
+    var v = q.querySelector('video'), im = q.querySelector('img'); v.muted = true; v.defaultMuted = true;
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es, io) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); im.loading = 'eager'; v.preload = 'auto'; v.load(); } }, { rootMargin: '160% 0px' }).observe(q);
+    new IntersectionObserver(function (es) {
+      var en = es[es.length - 1];
+      if (en.isIntersecting && en.intersectionRatio >= .4) { if (!v.paused || v.ended) return; var p = v.play(); if (p && p.then) p.then(function () { v.classList.add('on'); }).catch(function () { if (!v.classList.contains('on')) im.src = im.getAttribute('data-fim'); }); else v.classList.add('on'); }
+      else if (!en.isIntersecting && !v.ended) v.pause();
+    }, { threshold: [0, .4] }).observe(q);
+  });
   /* mapa 3D (MapLibre, sem chave): voa para o cume do card que está no centro da tela */
   var mpCards = gsap.utils.toArray('.mp-card'), mpEl = document.getElementById('mp-gl'), mpLeg = document.querySelector('.mp-leg');
   if (mpCards.length && mpEl) {
@@ -1136,7 +1156,8 @@
     /* a rota termina de se desenhar antes de a seção sair da tela: o trecho vai do momento em que o gráfico fixa
        (topo a 11% da altura) até o momento em que ele solta (a base da seção encosta no fim do gráfico) */
     var subPin = document.querySelector('.subida-pin');
-    gsap.timeline({ scrollTrigger: { trigger: '.subida', start: LEVE ? 'top 24%' : 'top 11%', end: function () { return 'bottom ' + Math.round(window.innerHeight * (LEVE ? .24 : .11) + subPin.offsetHeight) + 'px'; }, scrub: .25, invalidateOnRefresh: true } })
+    if (LEVE) aoVer(document.querySelector('.ridge-w'), .55, function () { gsap.to(sub, { p: 1, duration: 4.2, ease: 'power1.inOut', onUpdate: pintar }); });   /* celular: a rota se desenha sozinha */
+    else gsap.timeline({ scrollTrigger: { trigger: '.subida', start: 'top 11%', end: function () { return 'bottom ' + Math.round(window.innerHeight * .11 + subPin.offsetHeight) + 'px'; }, scrub: .25, invalidateOnRefresh: true } })
       .to(sub, { p: 1, duration: .82, ease: 'none', onUpdate: pintar })
       .to({}, { duration: .18 });
     pintar();

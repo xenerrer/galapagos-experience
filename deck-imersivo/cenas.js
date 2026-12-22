@@ -298,27 +298,27 @@ window.GE_CENAS = {
       ]
     },
     "alta": {
-      "w": 1440,
-      "h": 1920,
+      "w": 1400,
+      "h": 1945,
       "foco": [
         0.5,
-        0.55
+        0.56
       ],
       "fuga": [
         0.5,
         0.55
       ],
       "ceu": [
-        0.04,
         0,
-        0.96,
-        0.3
+        0,
+        1,
+        0.36
       ],
       "brilho": 0.799,
-      "mini": "data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAAAwBgCdASoYACAAPrVMn0mnJKKhMAgA4BaJZgCdMoSA7f/ngAaV7vQ6XY55q1Qe7qJv+CKLwhSFgKwUAP79mRXrevDb2a/sGtuz2+DXGy+xk9Ov6zBVyONxHa5aq1XsbGMsId0gJdhYwBTu+02j+b2H66eK0t9UY3wJtZvd+/YLbAqNiJO8/J1dLkIfDkySZr433Od8VJuNztyNKTrS9W7zjVTA1FIecMrANI31j/fn8YJgYnWgyOtbs8Kgdc6ehY5k48JmFciXV+AUwIGNAXMtdRf0pFR1PFXq4GH412MZ9HBrkk+I5zjIzBRt29iq+4kPbfoAHGHzsUKCitS7pMKNuRBisGcHXzXHzTm7QAA=",
+      "mini": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAACwBgCdASoYACEAPslapUunpaOhsBqqqPAZCWQAv2sQYSQMI7+cVlnV/IPkpI7bpxldwt3etEbcuoFbOZzRYAD+9/FuaEvp+2NL9ImFyHmeN9tEY966fNGfETX4J/FBGy0jDwfgpLMAyy/8/luaLIlwHtyOpJNPuJKupjdjVEkib1EHfccIt5INlsC6M3IInY+m6eAPGR7ZARwSCiYnUPk1wTeIgiD4+9gp9znHMKKi0Q4kguGCBaVF8KmCIr6eFS5bMdxMnUiMyVzBZ7tU0rnwGa5oYPEs68Ndj3yH3RBTgTEd55gc0gOaxhs5NFRtYWopzvqZtK/pnBG17IJO3ECZD7dgTIfccg5sZcBtkUeZEJ4RGQAAAA==",
       "recorte": [
-        0.380729,
-        0.739583
+        0.38256,
+        0.739803
       ]
     },
     "semMascara": true,

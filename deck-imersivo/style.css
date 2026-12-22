@@ -821,8 +821,6 @@ html.anim .stage.tit-dom .st-type{opacity:1}
 html.leve .subida-pin{top:calc(var(--lvh)*24)}
 
 /* ==== pente fino no celular (22/12) ==== */
-.mp-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .6s var(--ease),transform 5s ease-out}
-.mp-still.on{opacity:1;transform:none}
 .cx-kick{text-wrap:balance}
 @media(max-width:700px){
   /* blocos curtos em duas colunas: menos rolagem e mais informação por tela */
@@ -909,18 +907,12 @@ html.anim .lx-over{display:block;min-height:0;padding-block:calc(var(--lvh)*42) 
 html.leve .pw img,html.leve .pz,html.leve .galho,html.leve .at-curvas,html.leve .bub,html.leve .st-plate,html.leve .st-frente{will-change:auto}
 html.leve .galho img,html.leve .bub{animation:none}
 html.leve .pw img{top:0;height:100%}
-html.leve .st-pin,html.leve .vi-pin{transform:translateZ(0)}
 /* da foto das mulheres para a cachoeira: sem faixa verde no meio; a foto termina numa borda irregular, por cima da cachoeira */
 html.leve .stage.voo{margin-top:0;z-index:0}
 html.leve .stage.voo .st-pin{-webkit-mask:none;mask:none}
 html.leve #o-que-e{position:relative;z-index:2;padding-bottom:0}
 html.leve #o-que-e .col-img{margin-bottom:calc(var(--lvh)*-8);-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--lvh)*8 + 1px) no-repeat,url(img/borda-b.svg) bottom/100% calc(var(--lvh)*8) no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - var(--lvh)*8 + 1px) no-repeat,url(img/borda-b.svg) bottom/100% calc(var(--lvh)*8) no-repeat}
 @media(max-width:820px){html.leve #o-que-e .foto32{aspect-ratio:5/4}}
-/* mapa */
-.mp-still{transform:none;transition:opacity .45s linear}
-.mp-voo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s linear;pointer-events:none}
-.mp-voo.on{opacity:1}
-.mp-voo::-webkit-media-controls{display:none!important}
 /* 15 / 5 / 3 no celular: uma linha por número, tudo no mesmo alinhamento */
 @media(max-width:699px){
   .ter-big{gap:0;margin-top:34px;padding-bottom:0;border-bottom:2px solid rgba(0,45,48,.22)}
@@ -930,3 +922,43 @@ html.leve #o-que-e .col-img{margin-bottom:calc(var(--lvh)*-8);-webkit-mask:linea
   .tb-c{align-self:start;font-size:clamp(14px,3.9vw,19px);margin-top:7px;max-width:none;font-weight:500}
   .tb-w:last-child{grid-row:1/3;align-self:center}
 }
+
+/* ==== celular sem fotos presas (22/12) ====
+   Cada cena ocupa o seu lugar na página e rola junto com ela. Nada de sticky aqui: era o que tremia no iPhone. */
+html.leve .prog{display:none}
+html.leve .stage{height:auto;--lvh:var(--svh);--barra:0px}
+html.leve .st-pin,html.leve .vi-pin,html.leve .subida-pin{position:relative;top:auto}
+html.leve .st-pin,html.leve .vi-pin{height:calc(var(--svh)*100)}
+html.leve .stage+.sobe{margin-top:0}
+html.leve .subida{height:auto}
+html.leve .ceu .cx-base{bottom:clamp(104px,calc(var(--svh)*17),150px)}
+/* textos sobre a foto (cachoeira e trilha): a foto cobre a seção inteira e rola junto */
+html.leve .stage.flui .st-pin{position:absolute;inset:0;height:100%}
+html.leve .stage.flui .fl-over{position:relative;margin-top:0;min-height:0}
+html.leve .stage.flui .lx-over{padding-block:calc(var(--svh)*46) calc(var(--svh)*12);background:linear-gradient(180deg,rgba(0,28,30,0) 0,rgba(0,28,30,.7) calc(var(--svh)*50),rgba(0,28,30,.76) 100%)}
+html.leve .lx + .lx{margin-top:64px}
+html.leve #conceito .fl-over{display:block;padding-block:calc(var(--svh)*88) 44px}
+/* Chapada: a cena sobe um pouco para a etiqueta caber embaixo do grupo, sem cobrir ninguém */
+html.leve [data-palco=ed2]{background:var(--brown)}
+html.leve [data-palco=ed2] .st-view{top:-46px;bottom:46px}
+html.leve [data-palco=ed2] .cx-base{bottom:50px}
+/* virada */
+.vi-fim{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(120px,calc(var(--svh)*19),170px);margin:0;color:#fff;font-size:clamp(34px,10.4vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:400;text-wrap:balance}
+.vi-fim b{display:block;font-weight:700}
+html.leve .vi-pin::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,rgba(0,28,30,0),rgba(0,28,30,.72));pointer-events:none}
+html.leve .vi-fim{z-index:2}html.leve .vi-cv,html.leve .vi-h{z-index:1}
+/* os três cumes */
+.cumes{list-style:none;margin:0;padding:0;display:grid;gap:clamp(44px,12vw,72px)}
+.cume{display:grid;gap:10px;margin-inline:calc(var(--gut)*-1 + 10px)}
+.cm-voo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#12302f}
+.cm-voo>img,.cm-voo>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cm-voo>video{opacity:0;pointer-events:none}.cm-voo>video.on{opacity:1}
+.cm-voo>video::-webkit-media-controls{display:none!important}
+.cm-txt{position:absolute;inset:auto 0 0;padding:96px 20px 20px;background:linear-gradient(180deg,rgba(0,28,30,0),rgba(0,28,30,.9) 82%)}
+.cm-txt h3{font-size:clamp(25px,7vw,40px);line-height:1.02;letter-spacing:-.03em;font-weight:700;color:var(--cream);text-wrap:balance}
+.cm-txt p{font-size:clamp(58px,18vw,110px);line-height:.84;letter-spacing:-.06em;font-weight:700;color:var(--orange);margin:10px 0 0}
+.cm-txt small{font-size:.42em;letter-spacing:-.02em}
+.cm-foto{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;display:block}
+@media(min-width:700px){.cume{grid-template-columns:1fr 1fr}.cm-foto{height:100%;aspect-ratio:auto}}
+@media(max-height:640px){html.leve [data-palco=ed2] .st-view{top:-22px;bottom:22px}html.leve [data-palco=ed2] .cx-base{bottom:62px}}
+@media(max-height:480px) and (orientation:landscape){html.leve .ceu .st-pin{height:calc(var(--svh)*155)}}
