@@ -104,10 +104,11 @@
     o = o || {};
     var c = CENAS[id] || {}, noite = c.letra === 'clara';
     return '<div class="stage ceu' + (noite ? ' noite' : '') + (o.cls ? ' ' + o.cls : '') + '" id="' + ancora + '" data-palco="' + id + '" data-coreo="ceu"' + (o.fica ? ' data-fica="1"' : '') +
-      ' style="--viagem:' + (LEVE ? (o.fica ? .3 : 1.35) : (o.fica ? .6 : (o.viagem || 1.6))) + '"><div class="st-pin"><div class="st-view">' +
+      ' style="--viagem:' + (LEVE ? (o.fica ? .3 : (o.viagemLeve || 1.35)) : (o.fica ? .6 : (o.viagem || 1.6))) + '"><div class="st-pin"><div class="st-view">' +
       palcoBase(id, ' loading="lazy"') +
       '<div class="cx-tit" data-tit>' + (o.kicker ? '<p class="cx-kick">' + o.kicker + '</p>' : '') +
         '<h2 class="st-type" data-camada="0">' + palavras(titulo) + '</h2>' + (o.apos || '') + '</div>' +
+      ((c.larga || {}).recorte ? '<img class="st-frente" src="' + attr(GE_u(c.img + (ALTA && c.alta ? '-m' : '') + '-f.webp')) + '" alt="" loading="lazy" decoding="async" aria-hidden="true">' : '') +   /* recorte do terreno, por cima do título: ele desce atrás da serra */
       (o.extra || '') +
     '</div></div></div>';
   }
@@ -374,7 +375,7 @@
 
   function itatiaia() {
     var s = C.itatiaia;
-    return cenaCeu('itatiaia', 'itatiaia', s.titulo) +
+    return cenaCeu('itatiaia', 'itatiaia', s.titulo, { viagem: 1.85, viagemLeve: 1.55 }) +
       '<section class="sec dark-teal it sobe">' + subida() + '<div class="wrap">' +
       '<div class="subida"><div class="subida-pin">' +
         '<p class="alti" aria-hidden="true"><span class="alti-n">' + fmt(Math.max.apply(null, s.picos.map(function (p) { return p.alt; }))) + '</span><span class="alti-u">m</span><small class="alti-nome">' + (s.altimetro || '') + '</small></p>' +
@@ -539,7 +540,7 @@
 
   function Cena(el) {
     this.el = el; this.id = el.getAttribute('data-palco'); this.cfg = CENAS[this.id]; this.pin = el.querySelector('.st-pin');
-    this.view = el.querySelector('.st-view') || this.pin; this.plate = el.querySelector('.st-plate');
+    this.view = el.querySelector('.st-view') || this.pin; this.plate = el.querySelector('.st-plate'); this.frente = el.querySelector('.st-frente');
     this.dom = !!this.cfg.semMascara; if (this.dom) el.classList.add('tit-dom');   /* sem máscara de terreno, o título é texto normal por cima da foto */
     this.palco = new GE_Palco(el.querySelector('.st-gl'), this.cfg); this.e = this.palco.e; this.cv = []; this.co = COREO[el.getAttribute('data-coreo') || this.id] || {}; this.chave = '';
   }
@@ -551,6 +552,13 @@
     var st = this.view.style; st.setProperty('--rx', r.x + 'px'); st.setProperty('--ry', r.y + 'px'); st.setProperty('--rw', r.w + 'px'); st.setProperty('--rh', r.h + 'px');
     var src = GE_u(this.cfg.img + (P.nome === 'alta' ? '-m' : '') + '.webp');
     if (!PRINT && this.plate.getAttribute('src') !== src) this.plate.setAttribute('src', src);
+    if (this.frente && P.V.recorte) {
+      var rc = P.V.recorte, fs = src.replace('.webp', '-f.webp'), fg = P.V.fuga || [.5, .55];
+      if (this.frente.getAttribute('src') !== fs) this.frente.setAttribute('src', fs);
+      this.frente.style.top = r.y + rc[0] * r.h + 'px'; this.frente.style.height = (rc[1] - rc[0]) * r.h + 'px';
+      this.plate.style.transformOrigin = fg[0] * 100 + '% ' + fg[1] * 100 + '%';
+      this.frente.style.transformOrigin = fg[0] * 100 + '% ' + (fg[1] - rc[0]) / (rc[1] - rc[0]) * 100 + '%';   /* mesmo ponto de fuga da foto: os dois crescem juntos, sem emenda */
+    }
     if (this.co.layout) this.co.layout(this);
     this.riscar();
   };
@@ -707,13 +715,20 @@
     if (extras.length) tl.to(extras, { autoAlpha: 0, duration: .3 }, t0);
   };
 
+  /* o título desce e se esconde atrás do recorte da serra */
+  function descer(c, tl, D) {
+    var t = c.view.querySelector('[data-tit]'), fim = D - 1 + .42;
+    tl.fromTo(t, { y: 0 }, { y: function () { return c.palco.naTela(0, .6)[1] - t.offsetTop; }, duration: fim - .12, ease: 'power1.in' }, .12)
+      .to(t, { autoAlpha: 0, duration: .04 }, fim);
+  }
   cenas.forEach(function (c) {
     var D = parseFloat(getComputedStyle(c.el).getPropertyValue('--viagem')) || 2;
     var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: c.el, start: 'top top', end: 'bottom bottom', scrub: LEVE ? true : (TOQUE ? .5 : .15), invalidateOnRefresh: true } });
     tl.to({}, { duration: D }, 0);
     if (LEVE) {   /* celular: só um zoom leve da foto e o título que some, feitos pelo próprio navegador (sem WebGL) */
       var tit = c.view.querySelectorAll('[data-tit], .cx-base');
-      tl.fromTo(c.plate, { scale: 1 }, { scale: 1.1, duration: D }, 0);
+      tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1.1, duration: D }, 0);
+      if (c.frente) { descer(c, tl, D); return; }
       if (c.co === COREO.capa) c.co.linha(c, tl, D);
       else if (tit.length && !c.el.hasAttribute('data-fica')) tl.to(tit, { autoAlpha: 0, duration: D * .28 }, D * (c.el.classList.contains('flui') ? .22 : .45));
       return;
@@ -721,7 +736,8 @@
     if (c.leveCss()) {
       var fg = c.palco.V.fuga || [.5, .55], zz = (c.id === 'mata' ? .4 : (c.cfg.z || .25)) * (c.cfg.k0 || .5);
       c.plate.style.transformOrigin = fg[0] * 100 + '% ' + fg[1] * 100 + '%'; c.plate.style.willChange = 'transform';
-      tl.fromTo(c.plate, { scale: 1 }, { scale: 1 / (1 - zz), duration: D }, 0);
+      tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1 / (1 - zz), duration: D }, 0);
+      if (c.frente) { descer(c, tl, D); return; }
     }
     if (c.co.linha) c.co.linha(c, tl, D);
     if (c.co.chegada && !c.dom) c.co.chegada(c);

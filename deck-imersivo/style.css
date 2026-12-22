@@ -863,3 +863,6 @@ html.leve .subida{height:calc(var(--lvh)*118)}
 /* capa só com o logo da Galapagos Experience: ele cresce para ocupar o lugar dos dois */
 .capa-logos.so .logo-ge{height:clamp(110px,min(15vw,25vh),240px)}
 @media(max-width:700px){.capa-logos.so .logo-ge{height:auto;width:min(80vw,370px)}}
+/* Itatiaia: título no meio do céu; o recorte da serra fica por cima dele */
+.st-frente{position:absolute;left:var(--rx,0);width:var(--rw,100%);max-width:none;z-index:4;pointer-events:none;will-change:transform}
+[data-palco=itatiaia] .cx-tit{text-align:center;will-change:transform}

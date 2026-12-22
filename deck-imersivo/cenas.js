@@ -279,11 +279,15 @@ window.GE_CENAS = {
       "ceu": [
         0.03,
         0,
-        0.7,
-        0.32
+        0.97,
+        0.33
       ],
       "brilho": 0.799,
-      "mini": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAACQBgCdASogABUAPrVOokwnJCMiKAqo4BaJZACdMyS6HZAR6IcCMA7Qiwq5hdxlf52hMrr4fW+ze2UvkOWgAP73Q1gy6Bos7o6+gZLjgMYrdqU2xmOix1vSFyYD9P71r+rD32KQV0zP85u2loa77uoIRiuelp3dVtsZBU68TYRZW9iszPC9ohSxne95k9gEFTHoCbkBVAxGtDQ/P0QHQMH+MxNt8zvhHd2pjjDYT9QRnnDXecmNUbWOfaMdij5b/zemCH70ajcWUqeDXsXIdS2GcZ8ySLiKsosI3MQ4iboSiHhSgbMCZb6g7UjbMKkoBE21V8kparjiPERk8DjhP0JSzETEzArVyAA="
+      "mini": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAACQBgCdASogABUAPrVOokwnJCMiKAqo4BaJZACdMyS6HZAR6IcCMA7Qiwq5hdxlf52hMrr4fW+ze2UvkOWgAP73Q1gy6Bos7o6+gZLjgMYrdqU2xmOix1vSFyYD9P71r+rD32KQV0zP85u2loa77uoIRiuelp3dVtsZBU68TYRZW9iszPC9ohSxne95k9gEFTHoCbkBVAxGtDQ/P0QHQMH+MxNt8zvhHd2pjjDYT9QRnnDXecmNUbWOfaMdij5b/zemCH70ajcWUqeDXsXIdS2GcZ8ySLiKsosI3MQ4iboSiHhSgbMCZb6g7UjbMKkoBE21V8kparjiPERk8DjhP0JSzETEzArVyAA=",
+      "recorte": [
+        0.38256,
+        0.739803
+      ]
     },
     "alta": {
       "w": 1440,
@@ -303,7 +307,11 @@ window.GE_CENAS = {
         0.3
       ],
       "brilho": 0.799,
-      "mini": "data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAAAwBgCdASoYACAAPrVMn0mnJKKhMAgA4BaJZgCdMoSA7f/ngAaV7vQ6XY55q1Qe7qJv+CKLwhSFgKwUAP79mRXrevDb2a/sGtuz2+DXGy+xk9Ov6zBVyONxHa5aq1XsbGMsId0gJdhYwBTu+02j+b2H66eK0t9UY3wJtZvd+/YLbAqNiJO8/J1dLkIfDkySZr433Od8VJuNztyNKTrS9W7zjVTA1FIecMrANI31j/fn8YJgYnWgyOtbs8Kgdc6ehY5k48JmFciXV+AUwIGNAXMtdRf0pFR1PFXq4GH412MZ9HBrkk+I5zjIzBRt29iq+4kPbfoAHGHzsUKCitS7pMKNuRBisGcHXzXHzTm7QAA="
+      "mini": "data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAAAwBgCdASoYACAAPrVMn0mnJKKhMAgA4BaJZgCdMoSA7f/ngAaV7vQ6XY55q1Qe7qJv+CKLwhSFgKwUAP79mRXrevDb2a/sGtuz2+DXGy+xk9Ov6zBVyONxHa5aq1XsbGMsId0gJdhYwBTu+02j+b2H66eK0t9UY3wJtZvd+/YLbAqNiJO8/J1dLkIfDkySZr433Od8VJuNztyNKTrS9W7zjVTA1FIecMrANI31j/fn8YJgYnWgyOtbs8Kgdc6ehY5k48JmFciXV+AUwIGNAXMtdRf0pFR1PFXq4GH412MZ9HBrkk+I5zjIzBRt29iq+4kPbfoAHGHzsUKCitS7pMKNuRBisGcHXzXHzTm7QAA=",
+      "recorte": [
+        0.380729,
+        0.739583
+      ]
     },
     "semMascara": true,
     "z": 0.3
