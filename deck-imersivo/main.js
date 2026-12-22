@@ -577,9 +577,11 @@
   /* trilha: o título mora no céu entre os dois braços desfocados; some atrás da chapada */
   COREO.trilha = {
     layout: function (c) {
-      var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetHeight : 0;
-      var x0 = Math.max(g, P.naTela(Math.max(0, b[0]), 0)[0] + P.vw * .012), x1 = Math.min(P.vw - g, P.naTela(Math.min(1, b[2] + .035), 0)[0]);
-      encaixar(c.view.querySelector('.tr-tit'), x0, x1, nh + Math.max(10, P.vh * .02), P.naTela(0, b[3])[1] - Math.max(12, P.vh * .02));
+      var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetTop + nav.offsetHeight : 0;
+      /* título menor, no meio da tela e no meio do céu (entre o menu e a crista) */
+      var t = c.view.querySelector('.tr-tit'), y0 = nh + Math.max(12, P.vh * .025), yb = P.naTela(0, b[3])[1] - Math.max(12, P.vh * .02);
+      encaixar(t, g, P.vw - g, y0, yb);
+      t.style.top = (y0 + Math.max(0, parseFloat(t.style.top) - y0) * .5) + 'px';
       c.e.A.mult = .5;
     }
   };
@@ -587,7 +589,7 @@
   /* título no céu (cenas genéricas): cabe na caixa de céu da foto, logo acima do terreno */
   COREO.ceu = {
     layout: function (c) {
-      var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetHeight : 0;
+      var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetTop + nav.offsetHeight : 0;
       var x0 = Math.max(g, P.naTela(Math.max(0, b[0]), 0)[0]), x1 = Math.min(P.vw - g, P.naTela(Math.min(1, b[2]), 0)[0]);
       encaixar(c.view.querySelector('[data-tit]'), x0, x1, nh + Math.max(10, P.vh * .025), P.naTela(0, b[3])[1] - Math.max(12, P.vh * .028));
       c.e.A.mult = c.el.classList.contains('noite') ? 0 : .5;
@@ -597,7 +599,7 @@
 
   COREO.voo = {};
   COREO.s10 = { layout: function (c) {       /* o selo da edição fica no céu, ao lado do motorista */
-    var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetHeight : 0;
+    var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetTop + nav.offsetHeight : 0;
     encaixar(c.view.querySelector('[data-tit]'), Math.max(g, P.naTela(Math.max(0, b[0]), 0)[0]), Math.min(P.vw - g, P.naTela(Math.min(1, b[2]), 0)[0]), nh + Math.max(10, P.vh * .03), P.naTela(0, b[3])[1] - Math.max(12, P.vh * .04));
     c.e.A.mult = .5;
   } };
