@@ -759,28 +759,26 @@ html.static .mp-card{opacity:1;min-height:0;padding-block:clamp(20px,3vw,40px)}
 /* ==== alterações V1 da Galapagos (22/12) ==== */
 /* capa: os logos são o destaque; o nome do parque fica embaixo, logo acima da data */
 .capa{color:#fff}
-.capa-luz{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,34,48,.56) 0,rgba(0,34,48,.36) 32%,rgba(0,34,48,0) 54%),linear-gradient(0deg,rgba(0,28,30,.72) 0,rgba(0,28,30,.35) 22%,rgba(0,28,30,0) 40%)}
-.capa-marcas{position:absolute;z-index:3;left:var(--gut);right:var(--gut);top:0;height:calc(var(--svh)*50);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.2vh,38px);padding-top:3vh}
-.capa-kicker{font-size:clamp(20px,2.1vw,34px);font-weight:600;letter-spacing:-.01em;line-height:1;color:#fff}
-.capa-logos{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3.4vw,60px)}
-.capa-logos .logo-ge{height:clamp(84px,min(11vw,19vh),176px);width:auto}
-.capa-logos .logo-par{height:clamp(40px,min(5.4vw,9.4vh),86px);width:auto}
-.capa-logos .plus{font-size:clamp(28px,3.4vw,56px);font-weight:300;opacity:.9;line-height:1}
-.capa-base{gap:clamp(12px,1.9vh,20px);text-align:center;padding-inline:var(--gut)}
+.capa-luz{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,34,48,.56) 0,rgba(0,34,48,.36) 32%,rgba(0,34,48,0) 54%)}
+.capa-luz2{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(0deg,rgba(0,28,30,.72) 0,rgba(0,28,30,.35) 22%,rgba(0,28,30,0) 40%)}
+/* logos: tudo no mesmo eixo central (selo, Galapagos Experience, marca parceira), com tamanhos proporcionais ao céu da foto */
+.capa-ceu{position:absolute;left:0;right:0;top:0;height:74%;z-index:2;overflow:hidden;--ceu:calc(var(--svh)*47)}
+.capa-marcas{position:absolute;left:var(--gut);right:var(--gut);top:0;height:var(--ceu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--ceu)*.075);padding-block:calc(var(--ceu)*.07) calc(var(--ceu)*.03);box-sizing:border-box;will-change:transform}
+.capa-kicker{font-size:clamp(17px,calc(var(--ceu)*.066),30px);font-weight:600;letter-spacing:-.01em;line-height:1;color:#fff}
+.capa-logos{display:flex;flex-direction:column;align-items:center;gap:calc(var(--ceu)*.055)}
+.capa-logos .logo-ge{height:auto;width:min(calc(var(--ceu)*1.18),76vw)}
+.capa-logos .logo-par{height:auto;width:min(calc(var(--ceu)*.4),40vw)}
+.capa-logos.so .logo-ge{width:min(calc(var(--ceu)*1.5),82vw)}
+.capa-logos .plus{display:flex;align-items:center;gap:14px;font-size:clamp(18px,calc(var(--ceu)*.06),28px);font-weight:400;line-height:1}
+.capa-logos .plus::before,.capa-logos .plus::after{content:"";width:clamp(34px,calc(var(--ceu)*.16),76px);height:1px;background:rgba(255,255,255,.6)}
+.capa-base{z-index:5;gap:clamp(12px,1.9vh,20px);text-align:center;padding-inline:var(--gut)}
 .capa-base h1{font-size:clamp(25px,3.1vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.05;color:#fff;text-wrap:balance}
-@media(max-width:700px){
-  .capa-logos{flex-direction:column;gap:16px}
-  .capa-logos .logo-ge{height:auto;width:min(74vw,330px)}
-  .capa-logos .logo-par{height:auto;width:min(46vw,200px)}
-  .capa-logos .plus{font-size:30px}
-}
 /* cenas "flui": foto parada e o grupo de textos passando por cima, todos de uma vez */
 html.anim .stage.flui{height:auto}
 html.anim .fl-over{min-height:calc(var(--lvh)*100);display:flex;align-items:center}
 html.anim .sem-tit .fl-over{margin-top:calc(var(--lvh)*-45)}
 .fl-over{position:relative;z-index:3;padding:clamp(24px,5vw,64px) var(--gut)}
 .fl-grid{width:min(1280px,100%);margin-inline:auto;display:grid;gap:clamp(12px,1.4vw,22px)}
-@media(min-width:900px){.fl-grid.tres{grid-template-columns:repeat(3,1fr)}.fl-grid.duas{grid-template-columns:.85fr 1.15fr;align-items:end}}
 .fl-card{border-radius:clamp(18px,2.2vw,30px);padding:clamp(20px,2.4vw,36px);font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:var(--ink);text-wrap:pretty}
 .fl-card.claro{background:var(--cream)}.fl-card.amarelo{background:var(--orange)}.fl-card.teal{background:var(--teal);color:var(--cream)}
 .fl-card.forte{color:var(--orange);font-weight:700;font-size:clamp(25px,2.5vw,38px);line-height:1.08;letter-spacing:-.03em;display:flex;align-items:center;text-wrap:balance}
@@ -860,15 +858,31 @@ html.leve .subida-pin{top:calc(var(--lvh)*24)}
   .mp-map{height:calc(var(--svh)*34)}
 }
 html.leve .subida{height:calc(var(--lvh)*118)}
-/* capa só com o logo da Galapagos Experience: ele cresce para ocupar o lugar dos dois */
-.capa-logos.so .logo-ge{height:clamp(110px,min(15vw,25vh),240px)}
-@media(max-width:700px){.capa-logos.so .logo-ge{height:auto;width:min(80vw,370px)}}
 /* Itatiaia: título no meio do céu; o recorte da serra fica por cima dele */
 .st-frente{position:absolute;left:var(--rx,0);width:var(--rw,100%);max-width:none;z-index:4;pointer-events:none;will-change:transform}
 [data-palco=itatiaia] .cx-tit{text-align:center;will-change:transform}
-/* trilha: destaque de um card por vez */
-html.anim .fl-over.segura{display:block;box-sizing:border-box;min-height:0;padding-block:calc(var(--lvh)*26);height:calc(var(--lvh)*52 + var(--fgh,300px) + var(--lvh)*60)}
+/* trilha: cards empilhando na vertical, um a um, levemente tortos como papéis */
+.fl-grid.pilha{width:min(820px,100%);gap:clamp(8px,1.1vh,12px)}
+.fl-grid.pilha .fl-card{font-size:clamp(18px,1.75vw,27px);line-height:1.38;padding:clamp(20px,2.2vw,34px) clamp(22px,2.8vw,44px);transform:rotate(-1deg)}
+.fl-grid.pilha .fl-card:nth-child(2){transform:rotate(.9deg)}
+.fl-grid.pilha .fl-card.forte{transform:rotate(-.6deg);font-size:clamp(26px,3.1vw,48px);line-height:1.06}
+html.anim .fl-over.segura{display:block;box-sizing:border-box;min-height:0;padding-block:calc(var(--lvh)*24);height:calc(var(--lvh)*48 + var(--fgh,300px) + var(--lvh)*85)}
 .segura .fl-grid{position:sticky}
-.fl-grid.tres .fl-card{transition:opacity .5s var(--ease),transform .5s var(--ease),color .5s var(--ease)}
-.fl-grid.tres .fl-card.apagado{opacity:.42;transform:scale(.965);color:transparent}
-@media(max-width:820px){html.anim .fl-over.segura{padding-block:calc(var(--lvh)*17);height:calc(var(--lvh)*34 + var(--fgh,300px) + var(--lvh)*50)}}
+@media(max-width:820px){html.anim .fl-over.segura{padding-block:calc(var(--lvh)*17);height:calc(var(--lvh)*34 + var(--fgh,300px) + var(--lvh)*70)}}
+/* cachoeira: texto grande direto sobre a foto, que escurece quando ele chega */
+.lx-over{background:var(--teal);color:#fff}
+html.anim .lx-over{display:block;min-height:0;padding-block:calc(var(--lvh)*42) calc(var(--lvh)*16);background:linear-gradient(180deg,rgba(0,28,30,0) 0,rgba(0,28,30,.66) calc(var(--lvh)*40),rgba(0,28,30,.74) 100%)}
+.lx{width:min(1280px,100%);margin-inline:auto}
+.lx + .lx{margin-top:clamp(56px,calc(var(--lvh)*34),340px)}
+.lx-g{font-size:clamp(31px,4.7vw,80px);font-weight:700;letter-spacing:-.035em;line-height:1.06;max-width:19em;text-wrap:balance}
+.lx.com .lx-g{font-size:clamp(35px,5.6vw,94px);max-width:14em}
+.lx-g span{font-weight:400}
+.lx-t{display:grid;gap:clamp(16px,3.4vw,56px);margin-top:clamp(26px,3.4vw,52px);font-size:clamp(17px,1.5vw,23px);line-height:1.5;max-width:54em}
+.lx-t p{margin:0;text-wrap:pretty}
+@media(min-width:900px){.lx-t{grid-template-columns:1fr 1.25fr}}
+/* Edição 1: título e selo centralizados, como na Edição 2 */
+[data-palco=ed1] .cx-tit{text-align:center}
+[data-palco=ed1] .cx-kick{margin-inline:auto}
+[data-palco=ed1] .cx-base{left:var(--gut);right:var(--gut);display:flex;justify-content:center}
+@media(min-width:1000px){[data-palco=ed1] .cx-kick{max-width:none;white-space:nowrap}}
+.capa .st-frente{z-index:3}

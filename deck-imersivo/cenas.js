@@ -33,7 +33,11 @@ window.GE_CENAS = {
         0.387
       ],
       "brilho": 0.796,
-      "mini": "data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAAAwBgCdASogABUAPrVOoUwnJCMiKAqo4BaJZACdINmxAKAEdlupKXbVJwKLsXe6nLzudwPDCC5Wn60gAP73Q26ffBnQI6BkRi8+1E9jAT2nsowiKcRcgekqb1ZPtq9l3nz67ibiTKvNodB5kK0EuPnVdKMFhxoSRpZMOmAZbk1qPu3kECyzwveKf5Q0BivcY5dTyNWYzy659uGYtxxOrFbmAv485owFzxX406q9X0awgG1/riUSzdw4vuXuWQiyrRqv5vTBD99OKqt2A1Z6M/tpfhYDlb0dHGgFU/YOF5o0w/zvKBsJ2Ygdziw7q1gaxrQzCt82d7MJFkMFcBPZPLAMnAczbRisn3vDKS1qzNAAAA=="
+      "mini": "data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAAAwBgCdASogABUAPrVOoUwnJCMiKAqo4BaJZACdINmxAKAEdlupKXbVJwKLsXe6nLzudwPDCC5Wn60gAP73Q26ffBnQI6BkRi8+1E9jAT2nsowiKcRcgekqb1ZPtq9l3nz67ibiTKvNodB5kK0EuPnVdKMFhxoSRpZMOmAZbk1qPu3kECyzwveKf5Q0BivcY5dTyNWYzy659uGYtxxOrFbmAv485owFzxX406q9X0awgG1/riUSzdw4vuXuWQiyrRqv5vTBD99OKqt2A1Z6M/tpfhYDlb0dHGgFU/YOF5o0w/zvKBsJ2Ygdziw7q1gaxrQzCt82d7MJFkMFcBPZPLAMnAczbRisn3vDKS1qzNAAAA==",
+      "recorte": [
+        0.380785,
+        0.739895
+      ]
     },
     "alta": {
       "w": 1440,
@@ -57,7 +61,11 @@ window.GE_CENAS = {
         0.387
       ],
       "brilho": 0.772,
-      "mini": "data:image/webp;base64,UklGRkYBAABXRUJQVlA4IDoBAABwBgCdASobACAAPq1Gm0mmI6IhMAwAwBWJagCxHuNkkKtT351Vfx2GteDt/P07iLECLwstIoTw7IzzGZgA/v3FRsvTOZuw1fmg4W+p20ja1X1U3scjdmyrJJMh0E8Ret+yjm6aWjmPl2EdpC9KDFxu3E47m0H5O1bXZr6oBz9KPisUIaXG9rGb/CtllIjsmqahtnSUBDTBh0Ui+gl/wCda3FLsV9uW6X9pnrABipQkO/6g2QH+SnAtwOV5bbRc0Pnv0d3+od0sRa9HgzXGqVH8KutvIXJfCjqciCZCqVSlwbYmjKllRxwCP1XDjWdXbfVAuh0SptH0Vxa3LH5rhCf4hl+3fNIT/bpJKc7f8NhUzglTfookPcJydBSTz3g/f/v13S+JQVZaLuX1KIHRTgTFGVTMUYAwAAAAAA=="
+      "mini": "data:image/webp;base64,UklGRkYBAABXRUJQVlA4IDoBAABwBgCdASobACAAPq1Gm0mmI6IhMAwAwBWJagCxHuNkkKtT351Vfx2GteDt/P07iLECLwstIoTw7IzzGZgA/v3FRsvTOZuw1fmg4W+p20ja1X1U3scjdmyrJJMh0E8Ret+yjm6aWjmPl2EdpC9KDFxu3E47m0H5O1bXZr6oBz9KPisUIaXG9rGb/CtllIjsmqahtnSUBDTBh0Ui+gl/wCda3FLsV9uW6X9pnrABipQkO/6g2QH+SnAtwOV5bbRc0Pnv0d3+od0sRa9HgzXGqVH8KutvIXJfCjqciCZCqVSlwbYmjKllRxwCP1XDjWdXbfVAuh0SptH0Vxa3LH5rhCf4hl+3fNIT/bpJKc7f8NhUzglTfookPcJydBSTz3g/f/v13S+JQVZaLuX1KIHRTgTFGVTMUYAwAAAAAA==",
+      "recorte": [
+        0.380397,
+        0.73979
+      ]
     }
   },
   "trilha": {

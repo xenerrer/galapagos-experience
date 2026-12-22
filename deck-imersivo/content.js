@@ -53,9 +53,16 @@ window.GE_CONTEUDO = {
     pilulas: ["Viver offline primeiro", "Registrar o que fizer sentido", "Compartilhar (pra inspirar) depois"],
     titulo: "A nova conexão é <em>estar desconectado.</em>",
     paragrafos: [
-      "A Galapagos Experience é um projeto proprietário da Galapagos Outdoor e uma das formas mais genuínas de colocar nosso propósito em prática: <b>inspirar as pessoas a se (re)conectarem com a natureza.</b>",
-      "Levamos criadores, artistas e comunicadores para viver dias longe da rotina e das telas, em alguns dos cenários mais impressionantes do Brasil.",
-      "Sem roteiro engessado, sem obrigação de postar em tempo real. A proposta é outra: viver offline primeiro, registrar o que fizer sentido e compartilhar (pra inspirar) depois. Assim, cada experiência ganha vida em histórias que vão além da viagem, aproximam pessoas da natureza e fortalecem uma comunidade que compartilha do mesmo espírito."
+      "A Galapagos Experience é um projeto proprietário da Galapagos Outdoor e uma das formas mais genuínas de colocar nosso propósito em prática: <b>inspirar as pessoas a se (re)conectarem com a natureza.</b>"
+    ],
+    /* texto sobre a cachoeira: "forte" é a frase grande, "leve" continua a frase em peso fino, "textos" são os parágrafos menores */
+    cachoeira: [
+      { forte: "Levamos criadores, artistas e comunicadores para viver dias longe da rotina e das telas,", leve: "em alguns dos cenários mais impressionantes do Brasil." },
+      { forte: "Sem roteiro engessado,", leve: "sem obrigação de postar em tempo real.",
+        textos: [
+          "<b>A proposta é outra:</b> viver offline primeiro, registrar o que fizer sentido e compartilhar (pra inspirar) depois.",
+          "Assim, cada experiência ganha vida em histórias que vão além da viagem, aproximam pessoas da natureza e fortalecem uma comunidade que compartilha do mesmo espírito."
+        ] }
     ]
   },
 
@@ -154,7 +161,7 @@ window.GE_CONTEUDO = {
     kicker: "Edição 2 · Setembro/outubro de 2026 · A primeira coprodução",
     titulo: "Chapada dos Veadeiros",
     local: "Goiás · em parceria com a Chevrolet",
-    logoParceira: "img/logo-chevrolet-br.png",
+    logoParceira: "",
     logoCena: "img/logo-chevrolet-v-br.png",   // logo vertical, em branco, no centro da foto de abertura
     destaque: "4 dias · 10 influenciadores · 7 vídeos oficiais",
     texto: "Em parceria com a Chevrolet, a Experience chegou ao Cerrado a bordo da nova S10 Trail Boss: primeiro pelas estradas off-road, depois a pé, pelas trilhas da Chapada.",

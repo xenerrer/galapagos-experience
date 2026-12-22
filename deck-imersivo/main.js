@@ -115,12 +115,13 @@
 
   function hero() {
     var m = C.marca, c = C.capa, par = m.parceira && m.parceira.logo;
-    return '<header class="stage capa" id="topo" data-palco="capa" style="--viagem:' + (LEVE ? 1.3 : 1.7) + '"><div class="st-pin">' +
+    return '<header class="stage capa" id="topo" data-palco="capa" style="--viagem:' + (LEVE ? 1.5 : 1.8) + '"><div class="st-pin">' +
       palcoBase('capa', ' fetchpriority="high"') + '<div class="capa-luz" aria-hidden="true"></div>' +
-      '<div class="capa-marcas"><p class="capa-kicker">' + c.kicker + '</p>' +
+      '<div class="capa-ceu"><div class="capa-marcas"><p class="capa-kicker">' + c.kicker + '</p>' +
         '<div class="capa-logos' + (par ? '' : ' so') + '"><img class="logo-ge" src="' + attr(m.logo) + '" alt="Galapagos Experience">' +
           (par ? '<span class="plus" aria-hidden="true">+</span><img class="logo-par" src="' + attr(m.parceira.logo) + '" alt="' + attr(m.parceira.nome) + '">' : '') +
-        '</div></div>' +
+        '</div></div></div>' +
+      '<img class="st-frente" src="' + attr(GE_u(CENAS.capa.img + (ALTA && CENAS.capa.alta ? '-m' : '') + '-f.webp')) + '" alt="" decoding="async" aria-hidden="true"><div class="capa-luz2" aria-hidden="true"></div>' +   /* recorte da serra, por cima dos logos: eles descem atrás dela */
       '<div class="capa-base"><h1>' + c.titulo + '</h1><span class="pill">' + c.data + '</span>' +
         '<a class="hint" href="#o-que-e" aria-label="' + attr(c.rolagem) + '"><i></i></a></div>' +
     '</div></header>';
@@ -140,7 +141,7 @@
   }
 
   function oQueE() {
-    var s = C.oQueE, resto = s.paragrafos.slice(1);
+    var s = C.oQueE, resto = s.cachoeira || [];
     /* com animação: "portal". A foto começa numa moldura à direita, com pílulas flutuando, e na rolagem cresce até a tela cheia */
     var abertura = ANIM && !LEVE
       ? '<section class="portal sobe" id="o-que-e" style="--viagem:1.7">' + subida() + '<div class="pt-pin">' +
@@ -157,23 +158,25 @@
           '<div class="col-img" data-rv>' + parImg(s.imagem, 0.06, 'foto32') + '</div>' +
         '</div></section>';
     return abertura +
-      /* entrar na mata: a câmera avança para a cachoeira e os parágrafos passam por ela */
-      (resto.length && CENAS.mata ? flui('mata', '', '', '<div class="fl-grid duas">' + resto.map(function (p) { return '<p class="fl-card teal">' + p + '</p>'; }).join('') + '</div>')
-        : (resto.length ? '<section class="sec teal"><div class="wrap body">' + paras(resto) + '</div></section>' : ''));
+      /* entrar na mata: a câmera avança para a cachoeira e o texto passa por cima dela, sem caixas */
+      (resto.length ? flui('mata', '', '', resto.map(function (b) {
+        return '<div class="lx' + (b.textos ? ' com' : '') + '"><p class="lx-g" data-rv>' + b.forte + (b.leve ? ' <span>' + b.leve + '</span>' : '') + '</p>' +
+          (b.textos ? '<div class="lx-t" data-rv>' + paras(b.textos) + '</div>' : '') + '</div>';
+      }).join(''), 'lx-over') : '');
   }
 
   /* cena "flui": a foto fica parada na tela e o grupo de textos passa por cima com a rolagem normal, todos juntos.
      Nada é redesenhado a cada quadro, por isso não trava no celular. */
-  function flui(id, ancora, titulo, grupo) {
+  function flui(id, ancora, titulo, grupo, cls) {
     return '<section class="stage flui' + (titulo ? '' : ' sem-tit') + '"' + (ancora ? ' id="' + ancora + '"' : '') + ' data-palco="' + id + '" data-coreo="' + (titulo ? 'trilha' : 'voo') + '" style="--viagem:1">' +
       '<div class="st-pin"><div class="st-view">' + palcoBase(id, ' loading="lazy"') +
         (titulo ? '<div class="tr-tit" data-tit><h2 class="st-type" data-camada="0">' + palavras(titulo) + '</h2></div>' : '') +
-      '</div></div><div class="fl-over">' + grupo + '</div></section>';
+      '</div></div><div class="fl-over' + (cls ? ' ' + cls : '') + '">' + grupo + '</div></section>';
   }
 
   function conceito() {
     var s = C.conceito;
-    return flui('trilha', 'conceito', s.titulo, '<div class="fl-grid tres">' +
+    return flui('trilha', 'conceito', s.titulo, '<div class="fl-grid pilha">' +
       s.paragrafos.map(function (p, i) { return '<p class="fl-card ' + (i % 2 ? 'amarelo' : 'claro') + '">' + p + '</p>'; }).join('') +
       '<p class="fl-card teal forte">' + s.destaque + '</p></div>');
   }
@@ -579,7 +582,7 @@
     });
   };
   /* só a capa (profundidade) e a Edição 2 (título atrás do grupo) precisam de WebGL; nas outras a câmera é um zoom igual na foto toda, feito em CSS, bem mais leve */
-  Cena.prototype.leveCss = function () { return this.dom || this.id === 'mata'; };
+  Cena.prototype.leveCss = function () { return this.dom || this.id === 'mata' || !!this.frente; };
   Cena.prototype.ligar = function () {
     var me = this; if (!temGL || this.leveCss()) { this.el.classList.add('sem-gl'); return Promise.resolve(false); }
     return this.palco.ligar().then(function (ok) { me.el.classList.toggle('gl-on', !!ok); me.el.classList.toggle('sem-gl', !ok); return ok; });
@@ -587,7 +590,13 @@
   Cena.prototype.desligar = function () { this.palco.desligar(); this.el.classList.remove('gl-on'); };
 
   /* capa: o título mora no céu, logo acima do cume, sem encostar na pedra */
-  COREO.capa = {};
+  /* capa: os logos ocupam o céu, entre o alto da tela e a crista da serra */
+  COREO.capa = { layout: function (c) {
+    var rc = c.palco.V.recorte, ceu = c.pin.querySelector('.capa-ceu'); if (!rc || !ceu) return;
+    var crista = c.palco.naTela(0, rc[0])[1];
+    ceu.style.height = c.palco.naTela(0, rc[1] - .03)[1] + 'px';   /* abaixo disso os logos já estão escondidos pela serra */
+    ceu.style.setProperty('--ceu', Math.max(190, crista) + 'px');
+  } };
   /* trilha: o título mora no céu entre os dois braços desfocados; some atrás da chapada */
   COREO.trilha = {
     layout: function (c) {
@@ -681,9 +690,11 @@
       .from(c.pin.querySelectorAll('.capa-base > *'), { autoAlpha: 0, y: 18, duration: .8, ease: 'power3.out', stagger: .09 }, .5);
   };
   COREO.capa.linha = function (c, tl, D) {
-    if (!LEVE) tl.to(c.e, { z: .76, duration: D }, 0);
-    tl.to(c.pin.querySelector('.capa-marcas'), { yPercent: -18, autoAlpha: 0, duration: .5 }, .12)
-      .to(c.pin.querySelector('.capa-base'), { autoAlpha: 0, duration: .3 }, .06);
+    var mk = c.pin.querySelector('.capa-marcas'), fim = D - 1 + .4;
+    tl.fromTo(c.plate, { scale: 1 }, { scale: LEVE ? 1.06 : 1.09, duration: D }, 0).fromTo(c.frente, { scale: 1 }, { scale: LEVE ? 1.1 : 1.17, duration: D }, 0)   /* a serra avança mais que o céu: dá a profundidade */
+      .to(c.pin.querySelector('.capa-base'), { autoAlpha: 0, duration: .3 }, .05)
+      .fromTo(mk, { y: 0 }, { y: function () { return c.palco.naTela(0, .58)[1] - mk.firstElementChild.offsetTop; }, duration: fim - .06, ease: 'power1.in' }, .06)
+      .to(mk, { autoAlpha: 0, duration: .04 }, fim);
   };
 
   /* trilha: os braços se abrem e mostram o título; ele se põe atrás da chapada; os textos passam pela câmera */
@@ -717,21 +728,23 @@
 
   /* que parte da rolagem da cena corresponde a uma tela (a cena da trilha é mais longa, por causa do destaque dos cards) */
   function umaTela(c) { return Math.min(1, window.innerHeight / Math.max(1, c.el.offsetHeight - window.innerHeight)); }
-  /* trilha: os três cards ficam parados na tela e acendem um de cada vez; no fim, os três estão acesos */
-  gsap.utils.toArray('.fl-grid.tres').forEach(function (g) {
-    var cs = gsap.utils.toArray(g.children), ov = g.parentNode, n = -1;
-    if (g.offsetHeight > window.innerHeight * .86) return;   /* tela baixa demais para os três caberem: ficam todos acesos */
+  /* trilha: a pilha fica parada na tela e os cards sobem um a um, empilhando na vertical; no fim, os três estão à vista */
+  gsap.utils.toArray('.fl-grid.pilha').forEach(function (g) {
+    var cs = gsap.utils.toArray(g.children), ov = g.parentNode;
+    if (g.offsetHeight > window.innerHeight * .86) return;   /* tela baixa demais para os três caberem: rolam normalmente */
     ov.classList.add('segura');
     var topo = 0, folga = 1, padT = 0;
     var centrar = function () {
       var gh = g.offsetHeight, k = getComputedStyle(ov); padT = parseFloat(k.paddingTop) || 0;
-      topo = Math.max(76, (window.innerHeight - gh) / 2 + 20); g.style.top = topo + 'px'; ov.style.setProperty('--fgh', gh + 'px');
+      topo = Math.max(84, (window.innerHeight - gh) / 2 + 24); g.style.top = topo + 'px'; ov.style.setProperty('--fgh', gh + 'px');
       folga = Math.max(1, ov.offsetHeight - padT - (parseFloat(k.paddingBottom) || 0) - gh);
     };
     centrar(); ScrollTrigger.addEventListener('refreshInit', centrar);
-    var ver = function (s) { acender(s.progress < .26 ? 1 : s.progress < .6 ? 2 : 3); };
-    ScrollTrigger.create({ trigger: ov, start: function () { return 'top ' + (topo - padT) + 'px'; }, end: function () { return '+=' + folga; }, invalidateOnRefresh: true, onUpdate: ver, onRefresh: ver });
-    function acender(k) { if (k === n) return; n = k; cs.forEach(function (e, i) { e.classList.toggle('apagado', i >= k); }); }
+    var tl = gsap.timeline({ defaults: { ease: 'power2.out' }, scrollTrigger: { trigger: ov, start: function () { return 'top ' + (topo - padT) + 'px'; }, end: function () { return '+=' + folga; }, scrub: LEVE ? true : .2, invalidateOnRefresh: true } });
+    tl.to({}, { duration: 1 }, 0);
+    cs.slice(1).forEach(function (e, i) {
+      tl.fromTo(e, { y: function () { return window.innerHeight - topo - e.offsetTop + 60; } }, { y: 0, duration: .4 }, .04 + i * .46);
+    });
   });
   /* o título desce e se esconde atrás do recorte da serra */
   function descer(c, tl, D) {
@@ -745,8 +758,8 @@
     tl.to({}, { duration: D }, 0);
     if (LEVE) {   /* celular: só um zoom leve da foto e o título que some, feitos pelo próprio navegador (sem WebGL) */
       var tit = c.view.querySelectorAll('[data-tit], .cx-base');
-      tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1.1, duration: D }, 0);
-      if (c.frente) { descer(c, tl, D); return; }
+      if (c.co !== COREO.capa) tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1.1, duration: D }, 0);
+      if (c.frente && c.co !== COREO.capa) { descer(c, tl, D); return; }
       if (c.co === COREO.capa) c.co.linha(c, tl, D);
       else if (tit.length && !c.el.hasAttribute('data-fica')) { var ut = c.el.classList.contains('flui') ? umaTela(c) : 0; tl.to(tit, { autoAlpha: 0, duration: D * .28 * (ut || 1) }, D * (ut ? .22 * ut : .45)); }
       return;
@@ -754,8 +767,8 @@
     if (c.leveCss()) {
       var fg = c.palco.V.fuga || [.5, .55], zz = (c.id === 'mata' ? .4 : (c.cfg.z || .25)) * (c.cfg.k0 || .5);
       c.plate.style.transformOrigin = fg[0] * 100 + '% ' + fg[1] * 100 + '%'; c.plate.style.willChange = 'transform';
-      tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1 / (1 - zz), duration: D }, 0);
-      if (c.frente) { descer(c, tl, D); return; }
+      if (c.co !== COREO.capa) tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1 / (1 - zz), duration: D }, 0);
+      if (c.frente && c.co !== COREO.capa) { descer(c, tl, D); return; }
     }
     if (c.co.linha) c.co.linha(c, tl, D);
     if (c.co.chegada && !c.dom) c.co.chegada(c);
