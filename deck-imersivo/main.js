@@ -808,7 +808,7 @@
     var MP = C.itatiaia.mapa, mpMap = null, mpPend = 0, mpPins = [], mpMobile = window.innerWidth < 820;
     var nomes = ['Parque Nacional do Itatiaia'].concat(mpCards.map(function (c) { return c.querySelector('h3').textContent; }));
     var voar = function (i) {
-      if (!mpMap || !mpMap.loaded && !mpMap.isStyleLoaded()) { mpPend = i; return; }
+      if (!mpMap || !mpEstilo) { mpPend = i; return; }
       mpPins.forEach(function (p, k) { p.classList.toggle('on', k === i - 1); });
       if (i === 0) {
         mpMap.flyTo({ center: [MP.geral.lng, MP.geral.lat], zoom: MP.geral.z - (mpMobile ? .4 : 0), pitch: MP.geral.pitch, bearing: 0, duration: 2600, essential: true });
@@ -818,13 +818,13 @@
         mpMap.once('moveend', function () { if (mpAtivo === i) mpMap.rotateTo(brg + 28, { duration: 16000, easing: function (t) { return t; } }); });
       }
     };
-    var mpAtivo = 0;
+    var mpAtivo = 0, mpEstilo = false;
     var ativar = function (i) {
       mpAtivo = i;
       mpCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
       if (mpLeg) mpLeg.textContent = nomes[i];
       if (emReserva) { atualizarReserva(i); return; }
-      if (!mpDog && i > 0) mpDog = setTimeout(function () { if (!mpLoadOk) reserva(); }, 9000);   /* vigia: 9 s com o mapa à vista e nada carregado */
+      if (!mpDog && i > 0) mpDog = setTimeout(function () { if (!mpLoadOk) reserva(); }, 9000);   /* vigia: 9 s com o mapa à vista e nenhum bloco recebido */
       voar(i);
     };
     /* a biblioteca do mapa (210 KB) só é baixada quando a pessoa chega perto: ela não pesa na abertura da página */
@@ -906,8 +906,10 @@
       mpEl.addEventListener('webglcontextlost', function () { reserva(); }, false);
       window.GE_MAPA = mpMap;
       mpMap.on('error', function (e) { if (window.console) console.warn('mapa:', e && e.error && e.error.message); });
-      mpMap.on('load', function () {
-        mpLoadOk = true;
+      mpMap.on('sourcedata', function (e) { if (e.tile) mpLoadOk = true; });   /* para o vigia: já chegou algum bloco */
+      /* a câmera só voa depois do primeiro carregamento completo: se voar antes de o relevo chegar, ela para embaixo da montanha e o quadro fica vazio */
+      mpMap.once('load', function () {
+        mpEstilo = true;
         mpCards.forEach(function (c) {
           var pin = document.createElement('div'); pin.className = 'mp-pin';
           pin.innerHTML = '<i></i><b>' + c.querySelector('h3').textContent + '</b>';
