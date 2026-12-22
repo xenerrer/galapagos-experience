@@ -3,6 +3,7 @@
    Para trocar textos/imagens/números NÃO é preciso mexer aqui: use content.js. */
 (function () {
   var C = window.GE_CONTEUDO;
+  var BASE = window.GE_BASE || '';   /* versões em subpastas (ex.: /apresentacao/) usam os mesmos arquivos da raiz */
   if (!C) { document.getElementById('app').textContent = 'content.js não encontrado.'; return; }
 
   var qs = new URLSearchParams(location.search);
@@ -116,7 +117,7 @@
     return '<header class="stage capa" id="topo" data-palco="capa" style="--viagem:' + (LEVE ? 1.3 : 1.7) + '"><div class="st-pin">' +
       palcoBase('capa', ' fetchpriority="high"') + '<div class="capa-luz" aria-hidden="true"></div>' +
       '<div class="capa-marcas"><p class="capa-kicker">' + c.kicker + '</p>' +
-        '<div class="capa-logos"><img class="logo-ge" src="' + attr(m.logo) + '" alt="Galapagos Experience">' +
+        '<div class="capa-logos' + (par ? '' : ' so') + '"><img class="logo-ge" src="' + attr(m.logo) + '" alt="Galapagos Experience">' +
           (par ? '<span class="plus" aria-hidden="true">+</span><img class="logo-par" src="' + attr(m.parceira.logo) + '" alt="' + attr(m.parceira.nome) + '">' : '') +
         '</div></div>' +
       '<div class="capa-base"><h1>' + c.titulo + '</h1><span class="pill">' + c.data + '</span>' +
@@ -128,7 +129,7 @@
      tipo: "a" (folhas amareladas) ou "b" (louro escuro); lado: "l" ou "r"; pos: "t" (topo) ou "b" (base) */
   function galho(tipo, lado, pos) {
     if (PRINT) return '';
-    return '<div class="galho g-' + lado + ' g-' + pos + '" aria-hidden="true"><img class="g-' + tipo + '" src="img/galho-' + tipo + '.webp" alt="" loading="lazy" decoding="async"></div>';
+    return '<div class="galho g-' + lado + ' g-' + pos + '" aria-hidden="true"><img class="g-' + tipo + '" src="' + BASE + 'img/galho-' + tipo + '.webp" alt="" loading="lazy" decoding="async"></div>';
   }
 
   function nav() {
@@ -180,7 +181,7 @@
     var s = C.porQueAgora;
     return cenaCeu('agora', 'agora', s.titulo) +
       '<section class="sec brown agora-txt sobe">' + subida() +
-        (PRINT ? '' : '<div class="at-topo" aria-hidden="true"><img class="at-curvas" src="' + GE_u('img/topo.svg') + '" alt="">' +
+        (PRINT ? '' : '<div class="at-topo" aria-hidden="true"><img class="at-curvas" src="' + GE_u(BASE + 'img/topo.svg') + '" alt="">' +
           '<svg class="at-rota" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">' +
             '<path class="at-linha" d="M1180,890 C1290,800 1360,720 1340,640 S1470,520 1430,420 S1540,260 1510,160 S1560,70 1580,20" />' +
             '<g class="at-pts"><circle cx="1340" cy="640" r="9"/><circle cx="1430" cy="420" r="9"/><circle cx="1510" cy="160" r="9"/></g>' +
@@ -824,8 +825,8 @@
       if (window.maplibregl) { cb(); return; }
       if (libPronta) { libPronta.push(cb); return; }
       libPronta = [cb];
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/maplibre-gl.css?v=' + (window.GE_V || ''); document.head.appendChild(l);
-      var s = document.createElement('script'); s.src = 'vendor/maplibre-gl.js?v=' + (window.GE_V || ''); s.async = true;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'vendor/maplibre-gl.css?v=' + (window.GE_V || ''); document.head.appendChild(l);
+      var s = document.createElement('script'); s.src = BASE + 'vendor/maplibre-gl.js?v=' + (window.GE_V || ''); s.async = true;
       s.onload = function () { var f = libPronta; libPronta = null; f.forEach(function (fn) { fn(); }); };
       document.head.appendChild(s);
     };
