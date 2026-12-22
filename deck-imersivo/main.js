@@ -688,7 +688,7 @@
 
   /* trilha: os braços se abrem e mostram o título; ele se põe atrás da chapada; os textos passam pela câmera */
   COREO.trilha.linha = function (c, tl, D) {
-    tl.to(c.e, { z: c.cfg.z || .22, duration: D }, 0).to(c.view.querySelector('[data-tit]'), { autoAlpha: 0, duration: D * .26, ease: 'power1.in' }, D * .24);   /* o título some quando os textos chegam */
+    tl.to(c.e, { z: c.cfg.z || .22, duration: D }, 0).to(c.view.querySelector('[data-tit]'), { autoAlpha: 0, duration: D * .26 * umaTela(c), ease: 'power1.in' }, D * .24 * umaTela(c));   /* o título some quando os textos chegam */
   };
   COREO.trilha.chegada = function (c) {
     gsap.fromTo(c.e.A, { iy: .34 }, { iy: 0, ease: 'power2.out', scrollTrigger: { trigger: c.el, start: 'top 80%', end: 'top 8%', scrub: .3 } });
@@ -715,6 +715,24 @@
     if (extras.length) tl.to(extras, { autoAlpha: 0, duration: .3 }, t0);
   };
 
+  /* que parte da rolagem da cena corresponde a uma tela (a cena da trilha é mais longa, por causa do destaque dos cards) */
+  function umaTela(c) { return Math.min(1, window.innerHeight / Math.max(1, c.el.offsetHeight - window.innerHeight)); }
+  /* trilha: os três cards ficam parados na tela e acendem um de cada vez; no fim, os três estão acesos */
+  gsap.utils.toArray('.fl-grid.tres').forEach(function (g) {
+    var cs = gsap.utils.toArray(g.children), ov = g.parentNode, n = -1;
+    if (g.offsetHeight > window.innerHeight * .86) return;   /* tela baixa demais para os três caberem: ficam todos acesos */
+    ov.classList.add('segura');
+    var topo = 0, folga = 1, padT = 0;
+    var centrar = function () {
+      var gh = g.offsetHeight, k = getComputedStyle(ov); padT = parseFloat(k.paddingTop) || 0;
+      topo = Math.max(76, (window.innerHeight - gh) / 2 + 20); g.style.top = topo + 'px'; ov.style.setProperty('--fgh', gh + 'px');
+      folga = Math.max(1, ov.offsetHeight - padT - (parseFloat(k.paddingBottom) || 0) - gh);
+    };
+    centrar(); ScrollTrigger.addEventListener('refreshInit', centrar);
+    var ver = function (s) { acender(s.progress < .26 ? 1 : s.progress < .6 ? 2 : 3); };
+    ScrollTrigger.create({ trigger: ov, start: function () { return 'top ' + (topo - padT) + 'px'; }, end: function () { return '+=' + folga; }, invalidateOnRefresh: true, onUpdate: ver, onRefresh: ver });
+    function acender(k) { if (k === n) return; n = k; cs.forEach(function (e, i) { e.classList.toggle('apagado', i >= k); }); }
+  });
   /* o título desce e se esconde atrás do recorte da serra */
   function descer(c, tl, D) {
     var t = c.view.querySelector('[data-tit]'), fim = D - 1 + .42;
@@ -730,7 +748,7 @@
       tl.fromTo(c.frente ? [c.plate, c.frente] : c.plate, { scale: 1 }, { scale: 1.1, duration: D }, 0);
       if (c.frente) { descer(c, tl, D); return; }
       if (c.co === COREO.capa) c.co.linha(c, tl, D);
-      else if (tit.length && !c.el.hasAttribute('data-fica')) tl.to(tit, { autoAlpha: 0, duration: D * .28 }, D * (c.el.classList.contains('flui') ? .22 : .45));
+      else if (tit.length && !c.el.hasAttribute('data-fica')) { var ut = c.el.classList.contains('flui') ? umaTela(c) : 0; tl.to(tit, { autoAlpha: 0, duration: D * .28 * (ut || 1) }, D * (ut ? .22 * ut : .45)); }
       return;
     }
     if (c.leveCss()) {

@@ -866,3 +866,9 @@ html.leve .subida{height:calc(var(--lvh)*118)}
 /* Itatiaia: título no meio do céu; o recorte da serra fica por cima dele */
 .st-frente{position:absolute;left:var(--rx,0);width:var(--rw,100%);max-width:none;z-index:4;pointer-events:none;will-change:transform}
 [data-palco=itatiaia] .cx-tit{text-align:center;will-change:transform}
+/* trilha: destaque de um card por vez */
+html.anim .fl-over.segura{display:block;box-sizing:border-box;min-height:0;padding-block:calc(var(--lvh)*26);height:calc(var(--lvh)*52 + var(--fgh,300px) + var(--lvh)*60)}
+.segura .fl-grid{position:sticky}
+.fl-grid.tres .fl-card{transition:opacity .5s var(--ease),transform .5s var(--ease),color .5s var(--ease)}
+.fl-grid.tres .fl-card.apagado{opacity:.42;transform:scale(.965);color:transparent}
+@media(max-width:820px){html.anim .fl-over.segura{padding-block:calc(var(--lvh)*17);height:calc(var(--lvh)*34 + var(--fgh,300px) + var(--lvh)*50)}}
