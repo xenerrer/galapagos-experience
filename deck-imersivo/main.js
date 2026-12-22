@@ -23,6 +23,9 @@
   var CENAS = window.GE_CENAS || {};
   var ANIM = !STATIC && typeof gsap !== 'undefined';
   if (ANIM) document.documentElement.classList.add('anim');
+  /* modo leve (celular e tablet): fotos sem WebGL, rolagem nativa, menos animação presa à rolagem e cenas mais curtas */
+  var LEVE = ANIM && (window.innerWidth < 820 || window.matchMedia('(hover: none)').matches);
+  if (LEVE) document.documentElement.classList.add('leve');
 
   /* ---------- helpers ---------- */
   function fmt(v, d) { return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
@@ -100,31 +103,24 @@
     o = o || {};
     var c = CENAS[id] || {}, noite = c.letra === 'clara';
     return '<div class="stage ceu' + (noite ? ' noite' : '') + (o.cls ? ' ' + o.cls : '') + '" id="' + ancora + '" data-palco="' + id + '" data-coreo="ceu"' + (o.fica ? ' data-fica="1"' : '') +
-      ' style="--viagem:' + (o.viagem || 1.9) + '"><div class="st-pin"><div class="st-view">' +
+      ' style="--viagem:' + (LEVE ? (o.fica ? .3 : 1.35) : (o.viagem || 1.6)) + '"><div class="st-pin"><div class="st-view">' +
       palcoBase(id, ' loading="lazy"') +
       '<div class="cx-tit" data-tit>' + (o.kicker ? '<p class="cx-kick">' + o.kicker + '</p>' : '') +
-        '<h2 class="st-type" data-camada="0">' + palavras(titulo) + '</h2></div>' +
+        '<h2 class="st-type" data-camada="0">' + palavras(titulo) + '</h2>' + (o.apos || '') + '</div>' +
       (o.extra || '') +
     '</div></div></div>';
   }
 
   function hero() {
     var m = C.marca, c = C.capa, par = m.parceira && m.parceira.logo;
-    var linhas = String(c.titulo).split(/<br\s*\/?>/i).map(function (l, i) { return '<span class="ln" data-camada="' + Math.min(i, 1) + '">' + palavras(l) + '</span>'; }).join(' ');
-    return '<header class="stage capa" id="topo" data-palco="capa" style="--viagem:2.2"><div class="st-pin">' +
-      palcoBase('capa', ' fetchpriority="high"') +
-      '<div class="capa-tit" data-tit>' +
-        '<p class="capa-kicker"><span>' + c.kicker + '</span></p>' +
-        '<h1 class="st-type">' + linhas + '</h1>' +
-      '</div>' +
-      '<div class="capa-ui">' +
-        '<div class="capa-top">' +
-          '<img class="logo-ge" src="' + attr(m.logoEscuro || m.logo) + '" alt="Galapagos Experience">' +
-          (par ? '<span class="plus" aria-hidden="true">+</span><img class="logo-par" src="' + attr(m.parceira.logoEscuro || m.parceira.logo) + '" alt="' + attr(m.parceira.nome) + '">' : '') +
-        '</div>' +
-        '<div class="capa-base"><span class="pill">' + c.data + '</span>' +
-          '<a class="hint" href="#o-que-e" aria-label="' + attr(c.rolagem) + '"><i></i></a></div>' +
-      '</div>' +
+    return '<header class="stage capa" id="topo" data-palco="capa" style="--viagem:' + (LEVE ? 1.3 : 1.7) + '"><div class="st-pin">' +
+      palcoBase('capa', ' fetchpriority="high"') + '<div class="capa-luz" aria-hidden="true"></div>' +
+      '<div class="capa-marcas"><p class="capa-kicker">' + c.kicker + '</p>' +
+        '<div class="capa-logos"><img class="logo-ge" src="' + attr(m.logo) + '" alt="Galapagos Experience">' +
+          (par ? '<span class="plus" aria-hidden="true">+</span><img class="logo-par" src="' + attr(m.parceira.logo) + '" alt="' + attr(m.parceira.nome) + '">' : '') +
+        '</div></div>' +
+      '<div class="capa-base"><h1>' + c.titulo + '</h1><span class="pill">' + c.data + '</span>' +
+        '<a class="hint" href="#o-que-e" aria-label="' + attr(c.rolagem) + '"><i></i></a></div>' +
     '</div></header>';
   }
 
@@ -144,7 +140,7 @@
   function oQueE() {
     var s = C.oQueE, resto = s.paragrafos.slice(1);
     /* com animação: "portal". A foto começa numa moldura à direita, com pílulas flutuando, e na rolagem cresce até a tela cheia */
-    var abertura = ANIM
+    var abertura = ANIM && !LEVE
       ? '<section class="portal sobe" id="o-que-e" style="--viagem:1.7">' + subida() + '<div class="pt-pin">' +
           '<div class="pt-frame"><img src="' + attr(GE_u(s.imagem)) + '" alt="" decoding="async"></div>' +
           '<div class="pt-txt"><div class="pt-in"><h2 class="display">' + s.titulo + '</h2><div class="body">' + paras(s.paragrafos.slice(0, 1)) + '</div></div></div>' +
@@ -156,27 +152,28 @@
             '<h2 class="display" data-rv>' + s.titulo + '</h2>' +
             '<div class="body" data-rv>' + paras(s.paragrafos.slice(0, 1)) + '</div>' +
           '</div>' +
-          '<div class="col-img" data-rv>' + parImg(s.imagem, 0.1, 'tall') + '</div>' +
+          '<div class="col-img" data-rv>' + parImg(s.imagem, 0.06, 'foto32') + '</div>' +
         '</div></section>';
     return abertura +
       /* entrar na mata: a câmera avança para a cachoeira e os parágrafos passam por ela */
-      (resto.length && CENAS.mata ? '<div class="stage voo" data-palco="mata" data-coreo="voo" style="--viagem:' + (0.5 + resto.length * 1.3) + '"><div class="st-pin"><div class="st-view">' +
-        palcoBase('mata', ' loading="lazy"') + '</div>' +
-        '<div class="vo-over">' + resto.map(function (p) { return '<p class="vo-txt">' + p + '</p>'; }).join('') + '</div>' +
-      '</div></div>' : (resto.length ? '<section class="sec teal"><div class="wrap body">' + paras(resto) + '</div></section>' : ''));
+      (resto.length && CENAS.mata ? flui('mata', '', '', '<div class="fl-grid duas">' + resto.map(function (p) { return '<p class="fl-card teal">' + p + '</p>'; }).join('') + '</div>')
+        : (resto.length ? '<section class="sec teal"><div class="wrap body">' + paras(resto) + '</div></section>' : ''));
+  }
+
+  /* cena "flui": a foto fica parada na tela e o grupo de textos passa por cima com a rolagem normal, todos juntos.
+     Nada é redesenhado a cada quadro, por isso não trava no celular. */
+  function flui(id, ancora, titulo, grupo) {
+    return '<section class="stage flui' + (titulo ? '' : ' sem-tit') + '"' + (ancora ? ' id="' + ancora + '"' : '') + ' data-palco="' + id + '" data-coreo="' + (titulo ? 'trilha' : 'voo') + '" style="--viagem:1">' +
+      '<div class="st-pin"><div class="st-view">' + palcoBase(id, ' loading="lazy"') +
+        (titulo ? '<div class="tr-tit" data-tit><h2 class="st-type" data-camada="0">' + palavras(titulo) + '</h2></div>' : '') +
+      '</div></div><div class="fl-over">' + grupo + '</div></section>';
   }
 
   function conceito() {
     var s = C.conceito;
-    return '<section class="stage trilha" id="conceito" data-palco="trilha" style="--viagem:' + (window.innerWidth < 820 ? 5.9 : 5) + '"><div class="st-pin">' +
-      '<div class="st-view">' + palcoBase('trilha', ' loading="lazy"') +
-        '<div class="tr-tit" data-tit><h2 class="st-type" data-camada="0">' + palavras(s.titulo) + '</h2></div>' +
-      '</div>' +
-      '<div class="tr-over">' +
-        s.paragrafos.map(function (p, i) { return '<p class="tr-card k' + (i % 2) + '">' + p + '</p>'; }).join('') +
-        '<p class="tr-frase">' + s.destaque + '</p>' +
-      '</div>' +
-    '</div></section>';
+    return flui('trilha', 'conceito', s.titulo, '<div class="fl-grid tres">' +
+      s.paragrafos.map(function (p, i) { return '<p class="fl-card ' + (i % 2 ? 'amarelo' : 'claro') + '">' + p + '</p>'; }).join('') +
+      '<p class="fl-card teal forte">' + s.destaque + '</p></div>');
   }
 
   function agora() {
@@ -273,7 +270,7 @@
     return (s10 ? '<div class="stage s10" id="' + id + '" data-palco="s10" data-coreo="s10" style="--viagem:1.7"><div class="st-pin"><div class="st-view">' +
         palcoBase('s10', ' loading="lazy"') + '<div class="s10-tit" data-tit><p class="st-type" data-camada="0">' + palavras(s.kicker) + '</p></div>' +
       '</div></div></div>' : '') +
-      cenaCeu(cena, s10 ? id + '-titulo' : id, s.titulo, { kicker: s10 ? '' : s.kicker, cls: 'ed-cena', extra: '<p class="cx-base"><span class="cx-local">' + s.local + logoP + '</span></p>' }) +
+      cenaCeu(cena, s10 ? id + '-titulo' : id, s.titulo, { kicker: s10 ? '' : s.kicker, cls: 'ed-cena', apos: s.logoCena ? '<p class="cx-com"><span>com</span><img src="' + attr(s.logoCena) + '" alt="Chevrolet"></p>' : '', extra: '<p class="cx-base"><span class="cx-local">' + s.local + logoP + '</span></p>' }) +
       '<section class="sec ed ' + tone + ' sobe">' + subida() +
       '<div class="wrap">' +
         '<div class="ed-intro">' +
@@ -295,14 +292,13 @@
       return '<figure class="quote q' + (i % 3) + '" data-rv><blockquote>' + p.texto + '</blockquote><figcaption><b>' + p.nome + '</b> ' + p.handle + '</figcaption></figure>';
     }).join('');
     if (ch.texto) cards += '<figure class="quote qchev" data-rv><blockquote>' + ch.texto + '</blockquote><figcaption><b>' + (ch.autor || 'Chevrolet') + '</b></figcaption></figure>';
-    var pills = s.comentarios.map(function (c) { return '<span class="pillc"><b>' + c.u + '</b> ' + c.t + '</span>'; });
-    var half = Math.ceil(pills.length / 2);
-    function row(arr, cls) { var h = arr.join(''); return '<div class="mq ' + cls + '"><div class="mq-in">' + h + '<div class="dup" aria-hidden="true">' + h + '</div></div></div>'; }
+    var mural = s.comentarios.map(function (c) { return '<div class="com"><b>' + c.u + '</b> ' + c.t + '</div>'; }).join('');
     return '<section class="sec cream vozes" id="vozes"><div class="wrap">' +
       '<h2 class="display dark" data-rv>' + s.titulo + '</h2>' +
       '<div class="quotes">' + cards + '</div>' +
       '<h3 class="mq-title" data-rv>' + s.comentariosTitulo + '</h3>' +
-    '</div>' + row(pills.slice(0, half), 'a') + row(pills.slice(half), 'b') + '</section>';
+      '<div class="mural-w"><div class="mural">' + mural + '</div><button class="mural-b" type="button">' + (s.verTodos || 'Ver todos os comentários') + '</button></div>' +
+    '</div></section>';
   }
 
   function parceiros() {
@@ -327,16 +323,16 @@
 
   function terceira() {
     var s = C.terceiraEdicao;
-    return '<section class="sec orange3 ter" id="terceira">' + galho('b', 'r', 'b') + '<div class="wrap">' +
+    return (s.abertura ? '<section class="sec sep dark-teal" id="edicao-2027"><div class="wrap"><h2 class="display xl" data-rv>' + s.abertura + '</h2></div></section>' : '') +
+      '<section class="sec orange3 ter" id="terceira"><div class="wrap">' +
       '<p class="kick dark" data-rv>' + s.kicker + '</p>' +
       '<h2 class="display xl dark" data-rv>' + s.titulo + '</h2>' +
       '<p class="body dark ter-txt" data-rv>' + s.texto + '</p>' +
       '<div class="ter-big">' + s.numeros.map(function (n, i) {
         var pal = String(n.rotulo).split(' '), w = pal.shift(), resto = pal.join(' ');
-        var deco = [['deco-flor', 'd-a'], ['deco-beija', 'd-b'], ['deco-brom', 'd-c']][i] || ['deco-flor', 'd-c'];
         return '<div class="tb tb' + i + '" data-rv><span class="tb-n">' + num({ valor: n.valor, casas: 0 }) + '</span>' +
           '<span class="tb-w">' + w + '</span>' + (resto ? '<span class="tb-c">' + resto + '</span>' : '') +
-          (PRINT ? '' : '<img class="tb-d ' + deco[1] + '" src="img/' + deco[0] + '.webp" alt="" aria-hidden="true" loading="lazy">' + (i === 0 ? '<img class="tb-d d-e" src="img/deco-bastao.webp" alt="" aria-hidden="true" loading="lazy">' : '')) + '</div>';
+          '</div>';
       }).join('') + '</div>' +
       (s.nota ? '<p class="ter-nota" data-rv>' + s.nota + '</p>' : '') +
     '</div></section>';
@@ -491,11 +487,24 @@
     edicao(C.edicao1, 'edicao-1', 'teal', 'ed1') + edicao(C.edicao2, 'edicao-2', 'brown', 'ed2') +
     vozes() + parceiros() + terceira() + itatiaia() + mapaPicos() + quemVai() + plano() + cotas() + contato();
 
-  /* letreiro de comentários: a duração acompanha a largura da fila, então a velocidade
-     (em px por segundo) fica a mesma quando comentários entram ou saem do content.js */
-  if (!STATIC) document.querySelectorAll('.mq-in').forEach(function (m, i) {
-    m.style.animationDuration = Math.max(30, Math.round(m.scrollWidth / 2 / (i ? 58 : 76))) + 's';
-  });
+  /* depoimentos e comentários em colunas de verdade (as colunas do CSS se sobrepõem no Safari): cada item entra na coluna mais curta */
+  function colunas(el, n) {
+    if (!el || el.__n === n) return; el.__n = n;
+    var its = el.__its || (el.__its = Array.prototype.slice.call(el.children)), alt = [], cs = [], i;
+    el.textContent = '';
+    for (i = 0; i < n; i++) { var d = document.createElement(el.tagName === 'UL' ? 'li' : 'div'); d.className = 'col'; alt.push(0); cs.push(d); el.appendChild(d); }
+    its.forEach(function (it) { var k = alt.indexOf(Math.min.apply(null, alt)); cs[k].appendChild(it); alt[k] += 70 + it.textContent.length; });
+  }
+  function distribuir() {
+    var w = PRINT ? (parseFloat(qs.get('pw')) || window.innerWidth) : window.innerWidth;
+    colunas(document.querySelector('.quotes'), w < 700 ? 1 : w < 1050 ? 2 : 3);
+    colunas(document.querySelector('.mural'), w < 700 ? 2 : w < 1050 ? 3 : 4);
+  }
+  distribuir(); window.addEventListener('resize', distribuir);
+
+  /* celular: o mural começa recolhido; o botão abre todos os comentários */
+  var mub = document.querySelector('.mural-b');
+  if (mub) mub.addEventListener('click', function () { mub.parentNode.classList.add('aberto'); if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh(); });
 
   /* ---------- animações ---------- */
   if (PRINT) window.addEventListener('load', function () { setTimeout(function () { document.documentElement.setAttribute('data-h', document.documentElement.scrollHeight); }, 400); });
@@ -505,7 +514,7 @@
     if (/\.webp$/.test(u)) i.setAttribute('src', u.replace('img/', 'img/print/').replace(/\.webp$/, '.jpg'));
   });
   /* ---------- cenas imersivas: medida, título e texto dentro da foto ---------- */
-  var temGL = ANIM && !!(window.GE_Palco && GE_Palco.suportado), cenas = [], COREO = {};
+  var temGL = ANIM && !LEVE && !!(window.GE_Palco && GE_Palco.suportado), cenas = [], COREO = {};
   function gutPx() { return Math.min(72, Math.max(20, window.innerWidth * .05)); }
 
   /* acha o maior tamanho de letra em que o título cabe entre y0 e a linha de base yb (px dentro do palco) */
@@ -530,6 +539,7 @@
   function Cena(el) {
     this.el = el; this.id = el.getAttribute('data-palco'); this.cfg = CENAS[this.id]; this.pin = el.querySelector('.st-pin');
     this.view = el.querySelector('.st-view') || this.pin; this.plate = el.querySelector('.st-plate');
+    this.dom = !!this.cfg.semMascara; if (this.dom) el.classList.add('tit-dom');   /* sem máscara de terreno, o título é texto normal por cima da foto */
     this.palco = new GE_Palco(el.querySelector('.st-gl'), this.cfg); this.e = this.palco.e; this.cv = []; this.co = COREO[el.getAttribute('data-coreo') || this.id] || {}; this.chave = '';
   }
   Cena.prototype.medir = function (forcar) {
@@ -548,7 +558,7 @@
     var me = this, P = this.palco, c = P.c, R = c.getBoundingClientRect();
     [0, 1].forEach(function (i) {
       var ws = me.view.querySelectorAll('[data-camada="' + i + '"] .w');
-      if (!ws.length) { P.texto(i, null); return; }
+      if (!ws.length || me.dom) { P.texto(i, null); return; }
       var cv = me.cv[i] || (me.cv[i] = document.createElement('canvas')); cv.width = c.width; cv.height = c.height;
       var x = cv.getContext('2d'); x.setTransform(P.dpr, 0, 0, P.dpr, 0, 0); x.textBaseline = 'alphabetic';
       Array.prototype.forEach.call(ws, function (w) {
@@ -566,14 +576,7 @@
   Cena.prototype.desligar = function () { this.palco.desligar(); this.el.classList.remove('gl-on'); };
 
   /* capa: o título mora no céu, logo acima do cume, sem encostar na pedra */
-  COREO.capa = {
-    layout: function (c) {
-      var P = c.palco, topo = c.pin.querySelector('.capa-top'), g = gutPx();
-      var cume = P.naTela(0, P.V.ancora[0])[1], folga = Math.max(22, P.vh * .045);
-      encaixar(c.pin.querySelector('.capa-tit'), g, P.vw - g, topo.offsetTop + topo.offsetHeight + Math.max(10, P.vh * .035), cume - folga);
-      c.e.A.mult = c.e.B.mult = .55;
-    }
-  };
+  COREO.capa = {};
   /* trilha: o título mora no céu entre os dois braços desfocados; some atrás da chapada */
   COREO.trilha = {
     layout: function (c) {
@@ -581,7 +584,7 @@
       /* título menor, no meio da tela e no meio do céu (entre o menu e a crista) */
       var t = c.view.querySelector('.tr-tit'), y0 = nh + Math.max(12, P.vh * .025), yb = P.naTela(0, b[3])[1] - Math.max(12, P.vh * .02);
       encaixar(t, g, P.vw - g, y0, yb);
-      t.style.top = (y0 + Math.max(0, parseFloat(t.style.top) - y0) * .5) + 'px';
+      t.style.top = (y0 + Math.max(0, parseFloat(t.style.top) - y0) * .45) + 'px';
       c.e.A.mult = .5;
     }
   };
@@ -659,64 +662,29 @@
     });
   });
 
-  /* capa: o título nasce de trás do maciço; na rolagem a câmera avança e o título se põe atrás da pedra */
+  /* capa: os logos entram; na rolagem a câmera avança e eles sobem e somem */
   COREO.capa.intro = function (c) {
-    var e = c.e, ui = c.pin, noTopo = window.pageYOffset < window.innerHeight * .4;
-    if (!noTopo) { e.A.iy = e.B.iy = 0; return; }
+    if (window.pageYOffset > window.innerHeight * .4) return;
     gsap.timeline({ delay: .1 })
-      .to(e.A, { iy: 0, duration: 1.7, ease: 'expo.out' }, 0)
-      .to(e.B, { iy: 0, duration: 1.7, ease: 'expo.out' }, .15)
-      .from(ui.querySelectorAll('.capa-top > *'), { autoAlpha: 0, y: -14, duration: .8, ease: 'power3.out', stagger: .08 }, .55)
-      .from(ui.querySelector('.capa-kicker span'), { autoAlpha: 0, y: 16, duration: .8, ease: 'power3.out' }, .95)
-      .from(ui.querySelector('.capa-base .pill'), { autoAlpha: 0, y: 18, duration: .7, ease: 'power3.out' }, 1.05)
-      .from(ui.querySelector('.hint'), { autoAlpha: 0, duration: .6 }, 1.35);
+      .from(c.pin.querySelectorAll('.capa-kicker, .capa-logos > *'), { autoAlpha: 0, y: 22, duration: .9, ease: 'power3.out', stagger: .09 }, .05)
+      .from(c.pin.querySelectorAll('.capa-base > *'), { autoAlpha: 0, y: 18, duration: .8, ease: 'power3.out', stagger: .09 }, .5);
   };
   COREO.capa.linha = function (c, tl, D) {
-    var e = c.e;
-    tl.to(e, { z: .76, duration: D }, 0)
-      .to([c.pin.querySelector('.capa-ui'), c.pin.querySelector('.capa-kicker')], { autoAlpha: 0, duration: .32 }, .02)
-      .to(e.B, { dy: .46, duration: 1.0, ease: 'power1.in' }, .05)
-      .to(e.A, { dy: .52, duration: 1.05, ease: 'power1.in' }, .14)
-      .to([e.A, e.B], { a: 0, duration: .28 }, .6);   /* some por completo: nenhuma letra sobra ao lado do pico */
+    if (!LEVE) tl.to(c.e, { z: .76, duration: D }, 0);
+    tl.to(c.pin.querySelector('.capa-marcas'), { yPercent: -18, autoAlpha: 0, duration: .5 }, .12)
+      .to(c.pin.querySelector('.capa-base'), { autoAlpha: 0, duration: .3 }, .06);
   };
 
   /* trilha: os braços se abrem e mostram o título; ele se põe atrás da chapada; os textos passam pela câmera */
   COREO.trilha.linha = function (c, tl, D) {
-    var e = c.e, P = c.palco, cards = c.pin.querySelectorAll('.tr-card'), frase = c.pin.querySelector('.tr-frase');
-    function de(card, u, eixo) {
-      return function () {
-        var F = P.naTela(P.V.fuga[0], P.V.fuga[1]);
-        return eixo ? (card.offsetTop + card.offsetHeight / 2 - F[1]) * (u - 1) : (card.offsetLeft + card.offsetWidth / 2 - F[0]) * (u - 1);
-      };
-    }
-    e.zf = .3;   /* os braços avançam só um pouco mais que o fundo: quase não revelam o que está atrás deles (sem espelho visível) */
-    var passo = window.innerWidth < 820 ? 1.32 : .78, fimCards = 1.55 + (cards.length - 1) * passo + 1.45;   /* no celular, um texto de cada vez */
-    tl.to(e, { z: c.cfg.z || .5, duration: D }, 0)
-      .to(e.A, c.cfg.semMascara ? { a: 0, duration: .6, ease: 'power1.in' } : { dy: .4, duration: .8, ease: 'power1.in' }, 1.0);   /* sem máscara de terreno o título some em fade em vez de descer */
-    Array.prototype.forEach.call(cards, function (card, i) {
-      var t0 = 1.55 + i * passo;
-      tl.fromTo(card, { x: de(card, .3, 0), y: de(card, .3, 1), scale: .3, autoAlpha: 0 }, { x: 0, y: 0, scale: 1, autoAlpha: 1, duration: .55, ease: 'power2.out' }, t0)
-        .to(card, { x: de(card, 1.06, 0), y: de(card, 1.06, 1), scale: 1.06, duration: .45 }, t0 + .55)
-        .to(card, { x: de(card, 2.2, 0), y: de(card, 2.2, 1), scale: 2.2, autoAlpha: 0, duration: .45, ease: 'power2.in' }, t0 + 1.0);
-    });
-    tl.to(e, { fog: .82, duration: .6, ease: 'power1.inOut' }, fimCards - .4)
-      .fromTo(frase, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power2.out' }, fimCards - .08);
+    tl.to(c.e, { z: c.cfg.z || .22, duration: D }, 0).to(c.view.querySelector('[data-tit]'), { autoAlpha: 0, duration: D * .26, ease: 'power1.in' }, D * .24);   /* o título some quando os textos chegam */
   };
   COREO.trilha.chegada = function (c) {
     gsap.fromTo(c.e.A, { iy: .34 }, { iy: 0, ease: 'power2.out', scrollTrigger: { trigger: c.el, start: 'top 80%', end: 'top 8%', scrub: .3 } });
   };
 
   /* textos que passam pela câmera enquanto ela avança (cena sem título dentro da foto) */
-  COREO.voo.linha = function (c, tl, D) {
-    var e = c.e, ts = c.pin.querySelectorAll('.vo-txt');
-    tl.to(e, { z: c.cfg.z || .8, duration: D }, 0).to(e, { fog: .3, duration: .4 }, .15).to(e, { fog: 0, duration: .35 }, D - .45);
-    Array.prototype.forEach.call(ts, function (t, i) {
-      var t0 = .25 + i * 1.3;
-      tl.fromTo(t, { autoAlpha: 0, scale: .84, y: 34 }, { autoAlpha: 1, scale: 1, y: 0, duration: .45, ease: 'power2.out' }, t0)
-        .to(t, { scale: 1.04, duration: .5 }, t0 + .45)
-        .to(t, { autoAlpha: 0, scale: 1.2, y: -26, duration: .35, ease: 'power2.in' }, t0 + .95);
-    });
-  };
+  COREO.voo.linha = function (c, tl, D) { tl.to(c.e, { z: .4, duration: D }, 0); };
   /* dentro da S10: a moldura (volante, mãos, motorista) passa pela câmera e sobra a estrada */
   COREO.s10.linha = function (c, tl, D) {
     var e = c.e;
@@ -727,24 +695,31 @@
   };
   COREO.ceu.chegada = COREO.trilha.chegada;
   COREO.ceu.linha = function (c, tl, D) {
-    var e = c.e, fica = c.el.hasAttribute('data-fica'), extras = c.view.querySelectorAll('.cx-kick, .cx-base');
+    var e = c.e, fica = c.el.hasAttribute('data-fica'), extras = c.view.querySelectorAll('.cx-kick, .cx-base, .cx-com');
     tl.to(e, { z: c.cfg.z || (fica ? .35 : .6), duration: D }, 0);
     if (fica) return;
     var t0 = Math.max(.3, D - 1.5);
-    if (c.cfg.semMascara) tl.to(e.A, { a: 0, duration: .7, ease: 'power1.in' }, t0);   /* sem máscara: o título some em vez de descer atrás do terreno */
+    if (c.dom) tl.to(c.view.querySelector('[data-tit]'), { autoAlpha: 0, duration: .5, ease: 'power1.in' }, t0);   /* sem máscara: o título some em vez de descer atrás do terreno */
     else tl.to(e.A, { dy: .44, duration: .85, ease: 'power1.in' }, t0);
     if (extras.length) tl.to(extras, { autoAlpha: 0, duration: .3 }, t0);
   };
 
   cenas.forEach(function (c) {
     var D = parseFloat(getComputedStyle(c.el).getPropertyValue('--viagem')) || 2;
-    var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: c.el, start: 'top top', end: 'bottom bottom', scrub: TOQUE ? .5 : .15, invalidateOnRefresh: true } });
+    var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: c.el, start: 'top top', end: 'bottom bottom', scrub: LEVE ? true : (TOQUE ? .5 : .15), invalidateOnRefresh: true } });
     tl.to({}, { duration: D }, 0);
+    if (LEVE) {   /* celular: só um zoom leve da foto e o título que some, feitos pelo próprio navegador (sem WebGL) */
+      var tit = c.view.querySelectorAll('[data-tit], .cx-base');
+      tl.fromTo(c.plate, { scale: 1 }, { scale: 1.1, duration: D }, 0);
+      if (c.co === COREO.capa) c.co.linha(c, tl, D);
+      else if (tit.length && !c.el.hasAttribute('data-fica')) tl.to(tit, { autoAlpha: 0, duration: D * .28 }, D * (c.el.classList.contains('flui') ? .22 : .45));
+      return;
+    }
     if (c.co.linha) c.co.linha(c, tl, D);
-    if (c.co.chegada) c.co.chegada(c);
+    if (c.co.chegada && !c.dom) c.co.chegada(c);
   });
   if (cenas[0] && cenas[0].co.intro) {
-    var c0 = cenas[0]; c0.e.A.iy = c0.e.B.iy = .62;
+    var c0 = cenas[0];
     Promise.race([c0.ligar(), new Promise(function (ok) { setTimeout(ok, 1800); })]).then(function () { c0.co.intro(c0); });
   }
   /* a serra da seção seguinte sobe em dois planos */
@@ -791,11 +766,6 @@
       .to(pti, { scale: 1, xPercent: 0, duration: .8, ease: 'power2.inOut' }, .52)
       .to({}, { duration: .3 });
   }
-
-  /* números gigantes da 3ª edição: as folhas flutuam em velocidades diferentes e balançam */
-  gsap.utils.toArray('.tb-d').forEach(function (el, i) {
-    gsap.fromTo(el, { yPercent: 18 - i * 4, rotate: (i % 2 ? 8 : -10) }, { yPercent: -22, rotate: (i % 2 ? -6 : 8), ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: .8 } });
-  });
 
   /* transição orgânica: a "costa" sobe do fundo, a camada de trás primeiro, e as ilhas crescem e derivam; o ruído do filtro se move com a rolagem */
   /* a borda da seção que sobe já nasce orgânica (nada de aparecer de baixo); as duas cristas andam em sentidos opostos com a rolagem */
@@ -932,13 +902,13 @@
   }
 
   /* galhos: um leve vaivém com a rolagem (o balanço fica no CSS, na imagem) */
-  gsap.utils.toArray('.galho').forEach(function (g) {
+  if (!LEVE) gsap.utils.toArray('.galho').forEach(function (g) {
     var sec = g.parentNode, dir = g.classList.contains('g-b') ? -1 : 1;
     gsap.fromTo(g, { yPercent: -8 * dir, xPercent: g.classList.contains('g-l') ? -4 : 4 }, { yPercent: 8 * dir, xPercent: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
 
   /* parallax de imagens */
-  gsap.utils.toArray('img.par').forEach(function (img) {
+  if (!LEVE) gsap.utils.toArray('img.par').forEach(function (img) {
     var sp = parseFloat(img.dataset.speed) || 0.12, host = img.closest('.pw') || img.parentElement;
     gsap.fromTo(img, { yPercent: -sp * 50 }, { yPercent: sp * 50, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
@@ -946,6 +916,7 @@
   /* entradas */
   var DO_FUNDO = '.opp-card, .stat, .plano-list li, .parc-list li, .cota, .quote, .ter-nums > div';   /* estes chegam "de longe", crescendo */
   gsap.utils.toArray('[data-rv]').forEach(function (el) {
+    if (LEVE) { gsap.from(el, { y: 16, opacity: 0, duration: .45, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 98%', once: true } }); return; }   /* celular: entrada curta, sem escada de atrasos */
     var z = el.matches(DO_FUNDO), i = z ? Array.prototype.indexOf.call(el.parentNode.children, el) % 4 : 0;
     gsap.from(el, { y: z ? 54 : 36, scale: z ? .82 : 1, opacity: 0, duration: z ? 1.05 : .9, delay: i * .07, ease: 'power3.out', transformOrigin: '50% 70%', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
@@ -994,7 +965,7 @@
     /* a rota termina de se desenhar antes de a seção sair da tela: o trecho vai do momento em que o gráfico fixa
        (topo a 11% da altura) até o momento em que ele solta (a base da seção encosta no fim do gráfico) */
     var subPin = document.querySelector('.subida-pin');
-    gsap.timeline({ scrollTrigger: { trigger: '.subida', start: 'top 11%', end: function () { return 'bottom ' + Math.round(window.innerHeight * .11 + subPin.offsetHeight) + 'px'; }, scrub: .25, invalidateOnRefresh: true } })
+    gsap.timeline({ scrollTrigger: { trigger: '.subida', start: LEVE ? 'top 24%' : 'top 11%', end: function () { return 'bottom ' + Math.round(window.innerHeight * (LEVE ? .24 : .11) + subPin.offsetHeight) + 'px'; }, scrub: .25, invalidateOnRefresh: true } })
       .to(sub, { p: 1, duration: .82, ease: 'none', onUpdate: pintar })
       .to({}, { duration: .18 });
     pintar();

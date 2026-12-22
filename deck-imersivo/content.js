@@ -33,7 +33,7 @@ window.GE_CONTEUDO = {
     capitulos: [
       { rotulo: "O projeto", alvo: "#o-que-e" },
       { rotulo: "Edições", alvo: "#edicao-1" },
-      { rotulo: "Itatiaia 2027", alvo: "#terceira" },
+      { rotulo: "Itatiaia 2027", alvo: "#edicao-2027" },
       { rotulo: "Plano", alvo: "#plano" }
     ]
   },
@@ -41,14 +41,14 @@ window.GE_CONTEUDO = {
   /* 01 · Capa */
   capa: {
     kicker: "Edição 5 anos",
-    titulo: "Parque Nacional<br>do Itatiaia",
+    titulo: "Parque Nacional do Itatiaia",
     data: "Mai/Jun 2027",
     rolagem: "Role para conhecer"
   },
 
   /* 02 · O que é */
   oQueE: {
-    imagem: "img/o-que-e.webp",
+    imagem: "img/o-que-e-2.webp",
     /* três ideias do texto, que flutuam em volta da foto na segunda dobra */
     pilulas: ["Viver offline primeiro", "Registrar o que fizer sentido", "Compartilhar (pra inspirar) depois"],
     titulo: "A nova conexão é <em>estar desconectado.</em>",
@@ -146,7 +146,7 @@ window.GE_CONTEUDO = {
       { nome: "Sofia e Edu (Ponto Azul)", handle: "@pontoazulbr", seg: "264 mil", foto: "img/p/pontoazulbr.webp" },
       { nome: "Edu (Médico Abmar)", handle: "@dudu.teles", seg: "3,3 mil", foto: "img/p/dudu.teles.webp" }
     ],
-    fotos: ["img/pati-1.webp", "img/pati-6.webp", "img/pati-3.webp", "img/pati-4b.webp", "img/pati-5.webp", "img/pati-2.webp"]
+    fotos: ["img/pati-1.webp", "img/pati-6.webp", "img/pati-7.webp", "img/pati-4b.webp", "img/pati-5.webp", "img/pati-2.webp"]
   },
 
   /* 08 · Edição 2 */
@@ -155,6 +155,7 @@ window.GE_CONTEUDO = {
     titulo: "Chapada dos Veadeiros",
     local: "Goiás · em parceria com a Chevrolet",
     logoParceira: "img/logo-chevrolet-br.png",
+    logoCena: "img/logo-chevrolet-v-br.png",   // logo vertical, em branco, no centro da foto de abertura
     destaque: "4 dias · 10 influenciadores · 7 vídeos oficiais",
     texto: "Em parceria com a Chevrolet, a Experience chegou ao Cerrado a bordo da nova S10 Trail Boss: primeiro pelas estradas off-road, depois a pé, pelas trilhas da Chapada.",
     numeros: [
@@ -177,22 +178,23 @@ window.GE_CONTEUDO = {
       { nome: "Lucas Xaparral", handle: "@lucasxaparral", seg: "160 mil", foto: "img/p/lucasxaparral.webp" },
       { nome: "Amanda Foster", handle: "@fostertheamanda", seg: "82,2 mil", foto: "img/p/fostertheamanda.webp" }
     ],
-    fotos: ["img/chapada-1.webp", "img/chapada-3.webp", "img/chapada-2.webp", "img/chapada-6.webp", "img/chapada-5.webp"]
+    fotos: ["img/chapada-7.webp", "img/chapada-1.webp", "img/chapada-8.webp", "img/chapada-9.webp", "img/chapada-10.webp"]
   },
 
   /* 09 · Vozes da Experience (textos redigitados dos prints enviados, na grafia original e sem os emojis) */
   vozes: {
     titulo: "Vozes <em>da Experience.</em>",
     participantes: [
-      { nome: "Victor Benecke", handle: "@victorbenecke", texto: "Preciso expressar aqui que eu não esperava que uma expedição de 3 dias poderia ser tão marcante como essa. [...] Sou muito grato por ter tido a oportunidade de dividir esse pedaço da vida com vocês, que por mais curto que tenha sido, foi intenso e transformador. [...] Sou grato por levar um pedaço de cada um de vocês na minha história a partir de hoje!! BORA VIVER MODERADAMENTE." },
+      { nome: "Victor Benecke", handle: "@victorbenecke", texto: "Preciso expressar aqui que eu não esperava que uma expedição de 3 dias poderia ser tão marcante como essa. [...] Sou muito grato por ter tido a oportunidade de dividir esse pedaço da vida com vocês, que por mais curto que tenha sido, foi intenso e transformador. [...] Sou grato por levar um pedaço de cada um de vocês na minha história a partir de hoje!!" },
       { nome: "Vincent Lacerda", handle: "@vincentlacerda", texto: "Vocês são foda. Um privilégio essa troca que tivemos. A vida é sobre conexões e essa que construímos na viagem foi uma das mais marcantes e bonitas que já tive a honra de vivenciar. Parece que ficamos juntos por dias e dias." },
-      { nome: "Livia Koeler", handle: "@liviakoeler", texto: "Não sei falar bonito igual vocês mas o que eu tô sentindo voltando pra casa agora é surreal... um misto de gratidão e um aperto no peito do que a gente viveu. [...] Eu nunca vou ter palavras suficientes pra agradecer a Galapagos por ter me apresentado esse mundo e ter me convidado pra uma trip dessa que de início não tinha nadaaaa a ver comigo." },
-      { nome: "Edu (Ponto Azul)", handle: "@pontoazulbr", texto: "Foi dahora demais trocar ideia com cada um de vocês, aprendi muito! Muitas visões de mundo de muita gente foda! Um agradecimento especial à Cami que fez tudo isso acontecer com maestria, você é brabaaaa. Obrigado por tanto, um prazer enorme, e espero reencontrar com cada um docês dnv!" },
+      { nome: "Livia Koeler", handle: "@liviakoeler", texto: "O que eu tô sentindo voltando pra casa agora é surreal... um misto de gratidão e um aperto no peito do que a gente viveu. [...] Eu nunca vou ter palavras suficientes pra agradecer a Galapagos por ter me apresentado esse mundo e ter me convidado pra uma trip dessa que de início não tinha nadaaaa a ver comigo." },
+      { nome: "Edu (Ponto Azul)", handle: "@pontoazulbr", texto: "Foi dahora demais trocar ideia com cada um de vocês, aprendi muito! Muitas visões de mundo de muita gente foda! Um agradecimento especial à Galapagos que fez tudo isso acontecer com maestria. Obrigado por tanto, um prazer enorme, e espero reencontrar com cada um docês dnv!" },
       { nome: "Maicon Adventure", handle: "@maicon.adventure", texto: "Passando pra agradecer a vocês por esses dias, foi muito legal compartilhar esses momentos com vocês, os desafios, superações, risadas, vivências... tudo isso em um local lindo e com pessoas muito bem capacitadas nos guiando e com a energia fora da curva." }
     ],
     /* Depoimento da Chevrolet: aguardando envio. Preencha "texto" e "autor" para exibir. */
     chevrolet: { texto: "", autor: "" },
     comentariosTitulo: "E quem assistiu, sentiu também",
+    verTodos: "Ver todos os comentários",   // botão que aparece só no celular
     comentarios: [
       { u: "liviakoeler", t: "a experiência mais transformadora da minha vida, obrigada por isso" },
       { u: "felippegoncalves", t: "Nunca comprei da marca, esse conteúdo me convenceu! Parabéns por vender com verdade!" },
@@ -244,8 +246,9 @@ window.GE_CONTEUDO = {
     ]
   },
 
-  /* 11 · 3ª edição */
+  /* 11 · 3ª edição. "abertura" é a tela de separação que vem antes dela */
   terceiraEdicao: {
+    abertura: "A edição 2027 <em>da qual sua marca vai participar.</em>",
     kicker: "3ª edição · Especial de 5 anos",
     titulo: "5 anos de Galapagos. <em>5 dias de expedição.</em>",
     texto: "A 3ª edição acontece na <b>última semana de maio de 2027</b>, na Parte Alta do Parque Nacional do Itatiaia, onde estão algumas das montanhas mais altas do Brasil. É a edição mais desafiadora até aqui: mais técnica, mais tempo de exposição.",
