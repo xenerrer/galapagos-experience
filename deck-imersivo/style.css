@@ -821,3 +821,42 @@ html.anim .stage.tit-dom .st-type{opacity:1}
 }
 .pt-pill.p1{top:63%}
 html.leve .subida-pin{top:calc(var(--lvh)*24)}
+
+/* ==== pente fino no celular (22/12) ==== */
+.mp-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .6s var(--ease),transform 5s ease-out}
+.mp-still.on{opacity:1;transform:none}
+.cx-kick{text-wrap:balance}
+@media(max-width:700px){
+  /* blocos curtos em duas colunas: menos rolagem e mais informação por tela */
+  .stats,.stats.n3,.stats.n4,.stats.n5{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .stats .stat:last-child:nth-child(odd){grid-column:1/-1}
+  .stat{gap:6px}
+  .opp-card{padding:22px 20px}
+  .opp-card h3{padding-right:66px;min-height:46px;display:flex;align-items:center}
+  .parc-list{grid-template-columns:1fr 1fr;gap:10px}
+  .parc-list li{padding:18px 16px;min-height:150px;gap:14px;border-width:1.5px}
+  .parc-list img{max-width:100%;height:auto;max-height:26px}
+  .parc-list img[src*="boutique"]{height:auto;max-height:46px}.parc-list img[src*="zerezes"]{height:auto;max-height:32px}
+  .parc-list p{font-size:15px}
+  .plano-list{grid-template-columns:1fr 1fr;gap:10px}
+  .plano-list li{padding:18px 16px;gap:8px}
+  .mosaic{gap:10px}
+  #edicao-1~.ed:not(.brown) .mo:nth-child(3),#edicao-1~.ed:not(.brown) .mo:nth-child(4),.ed:not(.brown) .mo:nth-child(3),.ed:not(.brown) .mo:nth-child(4){grid-column:span 3}
+  .ed:not(.brown) .mo:nth-child(3) .pw,.ed:not(.brown) .mo:nth-child(4) .pw{aspect-ratio:4/5}
+  /* cotas: um cartão só, sem caixa dentro de caixa */
+  .cota .grp,.cota .grp+.grp{background:none;border-radius:0;padding:18px 0 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+  .cota .grps .grp:first-child{border-top:0;padding-top:4px}
+  /* a parceria já está no centro da foto: a etiqueta de baixo fica em uma linha e não cobre o grupo */
+  [data-palco=ed2] .cx-local img{display:none}
+  .sec{padding-block:64px}
+  .sep{min-height:calc(var(--svh)*50)}
+  .sec:has(.parc-list) h2{max-width:68%}
+  /* folhas menores, sem encostar nos títulos */
+  .galho,.galho:has(.g-b){width:34vw}
+  .galho.g-t{top:-11vw}
+  /* card do cume inteiro embaixo do mapa */
+  .mp-cardfoto{aspect-ratio:auto;height:clamp(150px,calc(var(--svh)*30),260px);width:100%}
+  .mp-card{min-height:calc(var(--svh)*50);justify-content:flex-start}
+  .mp-map{height:calc(var(--svh)*34)}
+}
+html.leve .subida{height:calc(var(--lvh)*118)}

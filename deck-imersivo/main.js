@@ -392,7 +392,7 @@
         return '<li class="mp-card" data-i="' + (i + 1) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '" data-brg="' + (p.brg || 0) + '"><span class="mp-n">0' + (i + 1) + '</span><h3>' + p.nome + '</h3><p class="mp-alt">' + fmt(p.alt) + ' m</p>' +
           (p.foto ? '<figure class="mp-cardfoto"><img src="' + attr(p.foto) + '" alt="' + attr(p.nome) + '" loading="lazy" decoding="async"></figure>' : '') + '</li>';
       }).join('') + '</ol>' +
-      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : '<div id="mp-gl"></div>') + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
+      '<div class="mp-map" aria-hidden="true"><div class="mp-frame">' + (PRINT ? '' : (LEVE && s.mapa.quadros ? s.mapa.quadros.map(function (q, i) { return '<img class="mp-still' + (i ? '' : ' on') + '" src="' + attr(q) + '" alt="" loading="lazy" decoding="async">'; }).join('') : '<div id="mp-gl"></div>')) + '<span class="mp-leg">Parque Nacional do Itatiaia</span></div></div></div>' +
       '<ul class="it-list mp-lista">' + s.itens.map(function (i) {
         return '<li data-rv><h3>' + i.t + '</h3>' + (i.d ? '<p>' + i.d + '</p>' : '') + '</li>';
       }).join('') + '</ul>' +
@@ -774,6 +774,18 @@
     gsap.fromTo(rb, { x: -70, y: 20 }, { x: 50, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
     gsap.fromTo(rf, { x: 50, y: 8 }, { x: -40, y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 108%', end: 'top 20%', scrub: .8 } });
   });
+  /* celular: no lugar do mapa 3D (que travava a rolagem), quatro imagens prontas do mesmo mapa, trocadas conforme o card */
+  var stills = gsap.utils.toArray('.mp-still');
+  if (stills.length) {
+    var stCards = gsap.utils.toArray('.mp-card'), stLeg = document.querySelector('.mp-leg'), stGeral = stLeg.textContent;
+    var stAtivar = function (i) {
+      stills.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+      stCards.forEach(function (c, k) { c.classList.toggle('on', k === i - 1); });
+      stLeg.textContent = i ? stCards[i - 1].querySelector('h3').textContent : stGeral;
+    };
+    stCards.forEach(function (card, i) { ScrollTrigger.create({ trigger: card, start: 'top 74%', end: 'bottom 74%', onToggle: function (self) { if (self.isActive) stAtivar(i + 1); } }); });
+    ScrollTrigger.create({ trigger: stCards[0], start: 'top 85%', onLeaveBack: function () { stAtivar(0); } });
+  }
   /* mapa 3D (MapLibre, sem chave): voa para o cume do card que está no centro da tela */
   var mpCards = gsap.utils.toArray('.mp-card'), mpEl = document.getElementById('mp-gl'), mpLeg = document.querySelector('.mp-leg');
   if (mpCards.length && mpEl) {
@@ -916,7 +928,7 @@
   /* entradas */
   var DO_FUNDO = '.opp-card, .stat, .plano-list li, .parc-list li, .cota, .quote, .ter-nums > div';   /* estes chegam "de longe", crescendo */
   gsap.utils.toArray('[data-rv]').forEach(function (el) {
-    if (LEVE) { gsap.from(el, { y: 16, opacity: 0, duration: .45, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 98%', once: true } }); return; }   /* celular: entrada curta, sem escada de atrasos */
+    if (LEVE) { gsap.from(el, { y: 12, opacity: 0, duration: .32, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 98%', once: true } }); return; }   /* celular: entrada curta, sem escada de atrasos */
     var z = el.matches(DO_FUNDO), i = z ? Array.prototype.indexOf.call(el.parentNode.children, el) % 4 : 0;
     gsap.from(el, { y: z ? 54 : 36, scale: z ? .82 : 1, opacity: 0, duration: z ? 1.05 : .9, delay: i * .07, ease: 'power3.out', transformOrigin: '50% 70%', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
@@ -925,6 +937,7 @@
   gsap.utils.toArray('.num').forEach(function (el) {
     var to = parseFloat(el.dataset.to), d = parseInt(el.dataset.d, 10) || 0, v = el.querySelector('.v');
     var o = { v: 0 }, tw = null;
+    if (LEVE) { v.textContent = fmt(to, d); return; }   /* celular: o número já aparece no valor final */
     v.textContent = fmt(0, d);
     finais.push(function () { if (tw) tw.kill(); o.v = to; v.textContent = fmt(to, d); });
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () {
@@ -935,6 +948,7 @@
   /* barra de audiência */
   gsap.utils.toArray('.aud-bar span').forEach(function (s) {
     var w = s.dataset.w;
+    if (LEVE) { s.style.width = w + '%'; return; }
     gsap.fromTo(s, { width: '0%' }, { width: w + '%', duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: s.parentElement, start: 'top 85%', once: true } });
     finais.push(function () { gsap.killTweensOf(s); s.style.width = w + '%'; });
   });
