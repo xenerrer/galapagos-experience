@@ -66,6 +66,16 @@ window.GE_CONTEUDO = {
     ]
   },
 
+  /* Aftermovie em destaque, logo depois de "O que é". "previa" é o clipe curto, sem som, que roda na página; "video" abre em tela cheia, com som.
+     "link" é a publicação original: usada no PDF e se o vídeo não carregar. Para esconder a seção, apague o bloco. */
+  aftermovie: {
+    titulo: "Aftermovie <em>oficial</em>",
+    texto: "A Galapagos Experience é um movimento criado pra tirar pessoas do automático, desacelerar o ritmo e mostrar, na prática, o que acontece quando a gente se reconecta com a natureza.",
+    botao: "Assistir com som",
+    video: "https://deck-experience.galapagosoutdoor.com.br/img/video/aftermovie.mp4", previa: "img/video/aftermovie-previa.mp4", capa: "img/video/aftermovie.webp",
+    link: "https://www.instagram.com/reel/DWOrp9CDhDf/", tempo: "3:16"
+  },
+
   /* 03 · Conceito central */
   conceito: {
     titulo: "O maior desafio nem sempre é <em>a trilha.</em>",
@@ -153,6 +163,15 @@ window.GE_CONTEUDO = {
       { nome: "Sofia e Edu (Ponto Azul)", handle: "@pontoazulbr", seg: "264 mil", foto: "img/p/pontoazulbr.webp" },
       { nome: "Edu (Médico Abmar)", handle: "@dudu.teles", seg: "3,3 mil", foto: "img/p/dudu.teles.webp" }
     ],
+    /* vídeos da edição, na ordem em que aparecem. "letreiro" é o texto sobre a capa (as capas dos episódios já trazem o texto na imagem) e "altura" é a posição dele, em % */
+    videosTitulo: "Vídeos oficiais",
+    videos: [
+      { nome: "Teaser", letreiro: "teaser", altura: 63, video: "https://deck-experience.galapagosoutdoor.com.br/img/video/pati-teaser.mp4", capa: "img/video/pati-teaser.webp", link: "https://www.instagram.com/reel/DV6Ag0pjpfh/", tempo: "1:02" },
+      { nome: "Episódio 1", video: "https://deck-experience.galapagosoutdoor.com.br/img/video/pati-ep1.mp4", capa: "img/video/pati-ep1.webp", link: "https://www.instagram.com/reel/DV_ORzQDeKC/", tempo: "3:15" },
+      { nome: "Episódio 2", video: "https://deck-experience.galapagosoutdoor.com.br/img/video/pati-ep2.mp4", capa: "img/video/pati-ep2.webp", link: "https://www.instagram.com/reel/DWEnZqwkWLs/", tempo: "7:24" },
+      { nome: "Episódio 3", video: "https://deck-experience.galapagosoutdoor.com.br/img/video/pati-ep3.mp4", capa: "img/video/pati-ep3.webp", link: "https://www.instagram.com/reel/DWJdYJMjm4C/", tempo: "8:03" },
+      { nome: "Highlights", letreiro: "highlights", video: "https://deck-experience.galapagosoutdoor.com.br/img/video/pati-highlights.mp4", capa: "img/video/pati-highlights.webp", link: "https://www.instagram.com/reel/DWR6Q4mCXcW/", tempo: "1:17" }
+    ],
     fotos: ["img/pati-1.webp", "img/pati-6.webp", "img/pati-7.webp", "img/pati-4b.webp", "img/pati-5.webp", "img/pati-2.webp"]
   },
 
@@ -184,6 +203,14 @@ window.GE_CONTEUDO = {
       { nome: "Tati (Trip To Follow)", handle: "@triptofollow", seg: "171 mil", foto: "img/p/triptofollow.webp" },
       { nome: "Lucas Xaparral", handle: "@lucasxaparral", seg: "160 mil", foto: "img/p/lucasxaparral.webp" },
       { nome: "Amanda Foster", handle: "@fostertheamanda", seg: "82,2 mil", foto: "img/p/fostertheamanda.webp" }
+    ],
+    /* vídeos da edição, na ordem em que aparecem. "letreiro" é o texto sobre a capa (as capas dos episódios já trazem o texto na imagem) e "altura" é a posição dele, em % */
+    videosTitulo: "Vídeos oficiais",
+    videos: [
+      { nome: "Teaser", letreiro: "teaser", altura: 20, video: "https://deck-experience.galapagosoutdoor.com.br/img/video/chapada-teaser.mp4", capa: "img/video/chapada-teaser.webp", link: "https://www.instagram.com/reel/DeHcVYGujZi/", tempo: "1:41" },
+      { nome: "Episódio 1", video: "https://deck-experience.galapagosoutdoor.com.br/img/video/chapada-ep1.mp4", capa: "img/video/chapada-ep1.webp", link: "https://www.instagram.com/reel/DeMhzgYO3Jt/", tempo: "4:10" },
+      { nome: "Episódio 2", video: "https://deck-experience.galapagosoutdoor.com.br/img/video/chapada-ep2.mp4", capa: "img/video/chapada-ep2.webp", link: "https://www.instagram.com/reel/DeR4Lc6xUy0/", tempo: "6:11" },
+      { nome: "Episódio 3", video: "https://deck-experience.galapagosoutdoor.com.br/img/video/chapada-ep3.mp4", capa: "img/video/chapada-ep3.webp", link: "https://www.instagram.com/reel/DeXDIG_u_0Q/", tempo: "8:54" }
     ],
     fotos: ["img/chapada-7.webp", "img/chapada-1.webp", "img/chapada-8.webp", "img/chapada-9.webp", "img/chapada-10.webp"]
   },

@@ -295,13 +295,40 @@
           destaqueEd(s.destaque) +
           '<p class="body" data-rv>' + s.texto + '</p>' +
         '</div>' +
-        '<div class="mosaic">' + fotos + '</div>' +
+        '<div class="mosaic">' + fotos + '</div>' + videos(s, id) +
         '<div class="stats n' + s.numeros.length + '">' + s.numeros.map(function (n) {
           return '<div class="stat" data-rv><span class="stat-n">' + num(n) + '</span><span class="stat-l">' + n.rotulo + '</span></div>';
         }).join('') + '</div>' +
         '<p class="cauda" data-rv>' + s.caudaLonga + '</p>' +
         '<div class="who"><h3 data-rv>' + s.participantesTitulo + '</h3>' + bubbles(s.participantes) + '</div>' +
       '</div></section>';
+  }
+
+  /* ---------- vídeos ---------- */
+  var TOCA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4c.6-.4.6-1.3 0-1.7L8.6 3.7C7.9 3.3 7 3.8 7 4.6z"/></svg>';
+  /* cada capa é um link para a publicação original; o clique abre o vídeo em tela cheia aqui mesmo */
+  function abreVideo(v, nome, grupo) {
+    return 'href="' + attr(v.link) + '" target="_blank" rel="noopener" data-video="' + attr(v.video) + '" data-capa="' + attr(v.capa) + '" data-nome="' + attr(nome) + '" data-grupo="' + grupo + '"';
+  }
+  function aftermovie() {
+    var s = C.aftermovie; if (!s || !s.video) return '';
+    var nome = String(s.titulo).replace(/<[^>]+>/g, '');
+    return '<section class="sec teal after sobe" id="aftermovie">' + subida() + '<div class="wrap af-in">' +
+      '<div class="af-txt"><h2 class="display xl" data-rv>' + s.titulo + '</h2><p class="body" data-rv>' + s.texto + '</p>' +
+        '<a class="af-b" data-rv ' + abreVideo(s, nome, 'after') + '>' + TOCA + '<span>' + s.botao + '</span><small>' + s.tempo + '</small></a></div>' +
+      '<div class="af-q" data-rv><a class="af-v" aria-label="' + attr('Assistir: ' + nome) + '" ' + abreVideo(s, nome, 'after') + '>' +
+        '<img src="' + attr(s.capa) + '" alt="" loading="lazy" decoding="async">' +
+        (s.previa && !STATIC ? '<video muted loop playsinline preload="none" disableremoteplayback tabindex="-1" aria-hidden="true" data-previa="' + attr(s.previa) + '"></video>' : '') +
+        '<i class="af-p">' + TOCA + '</i></a></div>' +
+    '</div></section>';
+  }
+  function videos(s, id) {
+    var l = s.videos || []; if (!l.length) return '';
+    return '<div class="vds"><h3 data-rv>' + s.videosTitulo + '</h3><ul class="vd-l n' + l.length + '"' + (LEVE ? ' data-rv' : '') + '>' + l.map(function (v) {
+      return '<li' + (LEVE ? '' : ' data-rv') + '><a class="vd" aria-label="' + attr('Assistir: ' + v.nome + ', ' + s.titulo) + '" ' + abreVideo(v, s.titulo + ' · ' + v.nome, id) + '>' +
+        '<img src="' + attr(v.capa) + '" alt="" loading="lazy" decoding="async">' + (v.letreiro ? '<b class="vd-t"' + (v.altura ? ' style="top:' + v.altura + '%"' : '') + '>' + v.letreiro + '</b>' : '') +
+        '<span class="vd-p">' + TOCA + v.tempo + '</span></a></li>';
+    }).join('') + '</ul></div>';
   }
 
   function vozes() {
@@ -522,7 +549,7 @@
   document.title = C.meta.titulo;
   var md = document.querySelector('meta[name=description]'); if (md) md.content = C.meta.descricao;
   document.getElementById('app').innerHTML =
-    nav() + hero() + oQueE() + conceito() + agora() + quemSomos() + oportunidade() +
+    nav() + hero() + oQueE() + aftermovie() + conceito() + agora() + quemSomos() + oportunidade() +
     edicao(C.edicao1, 'edicao-1', 'teal', 'ed1') + edicao(C.edicao2, 'edicao-2', 'brown', 'ed2') +
     vozes() + parceiros() + terceira() + itatiaia() + mapaPicos() + quemVai() + plano() + cotas() + contato();
 
@@ -544,6 +571,55 @@
   /* celular: o mural começa recolhido; o botão abre todos os comentários */
   var mub = document.querySelector('.mural-b');
   if (mub) mub.addEventListener('click', function () { mub.parentNode.classList.add('aberto'); if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh(); });
+
+  /* vídeo em tela cheia: um só tocador para a página toda; anterior/próximo andam dentro da mesma edição */
+  (function () {
+    var as = Array.prototype.slice.call(document.querySelectorAll('a[data-video]')); if (!as.length || PRINT || !window.HTMLDialogElement) return;
+    var d = document.createElement('dialog'), fila = [], n = 0, dono = null; d.className = 'tv'; d.tabIndex = -1;
+    var seta = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>'; };
+    d.innerHTML = '<div class="tv-in"><div class="tv-bar"><p aria-live="polite"></p>' +
+      '<button type="button" class="tv-a" aria-label="Vídeo anterior">' + seta('M15 5l-7 7 7 7') + '</button><button type="button" class="tv-n" aria-label="Próximo vídeo">' + seta('M9 5l7 7-7 7') + '</button>' +
+      '<button type="button" class="tv-x" aria-label="Fechar">' + seta('M6 6l12 12M18 6L6 18') + '</button></div>' +
+      '<div class="tv-v"><video controls playsinline preload="metadata"></video><p class="tv-e" hidden>O vídeo não carregou. <a target="_blank" rel="noopener">Assistir no Instagram</a></p></div></div>';
+    document.body.appendChild(d);
+    var v = d.querySelector('video'), t = d.querySelector('.tv-bar p'), a = d.querySelector('.tv-a'), p = d.querySelector('.tv-n'), e = d.querySelector('.tv-e');
+    function tocar(i) {
+      n = i; var k = fila[i]; t.textContent = k.dataset.nome; e.hidden = true; e.querySelector('a').href = k.href;
+      a.hidden = p.hidden = fila.length < 2; a.disabled = i === 0; p.disabled = i === fila.length - 1;
+      v.poster = k.dataset.capa; v.src = k.dataset.video; var r = v.play(); if (r) r.catch(function () {});
+    }
+    as.forEach(function (k) {
+      k.addEventListener('click', function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault(); dono = k;
+        var g = k.dataset.grupo; fila = g === 'after' ? [k] : as.filter(function (o) { return o.dataset.grupo === g; });
+        d.showModal(); d.focus(); if (window.GE && GE.lenis) GE.lenis.stop();
+        document.dispatchEvent(new Event('ge-tv')); tocar(fila.indexOf(k));
+      });
+    });
+    a.addEventListener('click', function () { if (n > 0) tocar(n - 1); });
+    p.addEventListener('click', function () { if (n < fila.length - 1) tocar(n + 1); });
+    v.addEventListener('ended', function () { if (n < fila.length - 1) tocar(n + 1); });
+    v.addEventListener('error', function () { if (v.getAttribute('src')) e.hidden = false; });
+    d.querySelector('.tv-x').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (ev) { if (ev.target === d || ev.target.className === 'tv-in' || ev.target.className === 'tv-v') d.close(); });
+    d.addEventListener('close', function () {
+      if (d.open) return;   /* o aviso de fechamento chega atrasado: outro vídeo já pode ter aberto */
+      v.pause(); v.removeAttribute('src'); v.load(); if (window.GE && GE.lenis) GE.lenis.start();
+      if (dono) dono.focus({ preventScroll: true }); document.dispatchEvent(new Event('ge-tv'));
+    });
+  })();
+  /* aftermovie: o clipe sem som só carrega quando a seção chega perto e para quando ela sai da tela ou o tocador abre */
+  (function () {
+    var v = document.querySelector('video[data-previa]'); if (!v || !('IntersectionObserver' in window)) return;
+    var perto = false; v.muted = true; v.defaultMuted = true;
+    var ajustar = function () {
+      if (perto && !document.querySelector('dialog.tv[open]')) { if (!v.src) v.src = v.dataset.previa; var r = v.play(); if (r) r.catch(function () {}); } else v.pause();
+    };
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    new IntersectionObserver(function (es) { perto = es[es.length - 1].isIntersecting; ajustar(); }, { rootMargin: '25% 0px' }).observe(v.parentNode);
+    document.addEventListener('ge-tv', ajustar);
+  })();
 
   /* ---------- animações ---------- */
   if (PRINT) window.addEventListener('load', function () { setTimeout(function () { document.documentElement.setAttribute('data-h', document.documentElement.scrollHeight); }, 400); });
