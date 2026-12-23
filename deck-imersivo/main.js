@@ -306,7 +306,7 @@
 
   /* ---------- vídeos ---------- */
   var TOCA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l11.6-7.4c.6-.4.6-1.3 0-1.7L8.6 3.7C7.9 3.3 7 3.8 7 4.6z"/></svg>';
-  /* cada capa é um link para a publicação original; o clique abre o vídeo em tela cheia aqui mesmo */
+  /* cada capa é um link para a publicação original; o clique toca o vídeo aqui mesmo, no lugar da capa */
   function abreVideo(v, nome, grupo) {
     return 'href="' + attr(v.link) + '" target="_blank" rel="noopener" data-video="' + attr(v.video) + '" data-capa="' + attr(v.capa) + '" data-nome="' + attr(nome) + '" data-grupo="' + grupo + '"';
   }
@@ -572,53 +572,83 @@
   var mub = document.querySelector('.mural-b');
   if (mub) mub.addEventListener('click', function () { mub.parentNode.classList.add('aberto'); if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh(); });
 
-  /* vídeo em tela cheia: um só tocador para a página toda; anterior/próximo andam dentro da mesma edição */
+  /* vídeos tocam na própria página, no lugar da capa. Existe um só tocador, que muda de capa em capa: assim nunca tocam dois juntos,
+     e o iPhone deixa o próximo começar com som. Nas edições, a capa escolhida cresce e as outras ficam ao lado (no celular, embaixo). */
   (function () {
-    var as = Array.prototype.slice.call(document.querySelectorAll('a[data-video]')); if (!as.length || PRINT || !window.HTMLDialogElement) return;
-    var d = document.createElement('dialog'), fila = [], n = 0, dono = null; d.className = 'tv'; d.tabIndex = -1;
-    var seta = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>'; };
-    d.innerHTML = '<div class="tv-in"><div class="tv-bar"><p aria-live="polite"></p>' +
-      '<button type="button" class="tv-a" aria-label="Vídeo anterior">' + seta('M15 5l-7 7 7 7') + '</button><button type="button" class="tv-n" aria-label="Próximo vídeo">' + seta('M9 5l7 7-7 7') + '</button>' +
-      '<button type="button" class="tv-x" aria-label="Fechar">' + seta('M6 6l12 12M18 6L6 18') + '</button></div>' +
-      '<div class="tv-v"><video controls playsinline preload="metadata"></video><p class="tv-e" hidden>O vídeo não carregou. <a target="_blank" rel="noopener">Assistir no Instagram</a></p></div></div>';
-    document.body.appendChild(d);
-    var v = d.querySelector('video'), t = d.querySelector('.tv-bar p'), a = d.querySelector('.tv-a'), p = d.querySelector('.tv-n'), e = d.querySelector('.tv-e');
-    function tocar(i) {
-      n = i; var k = fila[i]; t.textContent = k.dataset.nome; e.hidden = true; e.querySelector('a').href = k.href;
-      a.hidden = p.hidden = fila.length < 2; a.disabled = i === 0; p.disabled = i === fila.length - 1;
-      v.poster = k.dataset.capa; v.src = k.dataset.video; var r = v.play(); if (r) r.catch(function () {});
+    var as = Array.prototype.slice.call(document.querySelectorAll('a[data-video]')); if (!as.length || PRINT) return;
+    var cx = document.createElement('div'), atual = null, previa = document.querySelector('video[data-previa]'), pertoPrevia = false; cx.className = 'toc';
+    cx.innerHTML = '<video controls playsinline preload="metadata"></video><p class="toc-e" hidden>O vídeo não carregou. <a target="_blank" rel="noopener">Assistir no Instagram</a></p>';
+    var v = cx.querySelector('video'), erro = cx.querySelector('.toc-e'), raiz = document.documentElement;
+    var casa = function (a) { return a.classList.contains('af-b') ? document.querySelector('.af-q') : a.parentNode; };
+    var empilha = function () { return window.innerWidth <= 700; };
+    var cheia = function () { return document.fullscreenElement === v || v.webkitDisplayingFullscreen || document.pictureInPictureElement === v; };
+    var atualizar = function () { if (typeof ScrollTrigger !== 'undefined' && ANIM) ScrollTrigger.refresh(); };
+    function rodarPrevia() {
+      if (!previa) return;
+      if (pertoPrevia && !cx.closest('.af-q')) { if (!previa.src) previa.src = previa.dataset.previa; var r = previa.play(); if (r) r.catch(function () {}); } else previa.pause();
     }
-    as.forEach(function (k) {
-      k.addEventListener('click', function (ev) {
+    /* largura da capa que está tocando: a maior que cabe inteira na tela, abaixo do menu */
+    function crescer(li) {
+      var ul = li.parentNode, n = ul.children.length, vao = parseFloat(getComputedStyle(ul).columnGap) || 0, livre = ul.clientWidth - vao * (n - 1);
+      var w = Math.min((window.innerHeight - 120) * 9 / 16, livre * .42, 470), base = livre / n; w = Math.max(w, base);
+      li.style.flexGrow = empilha() ? '' : (n - 1) * w / (livre - w);
+      return w * 16 / 9;
+    }
+    function recolher(ul) { ul.classList.remove('ativa'); Array.prototype.forEach.call(ul.children, function (l) { l.classList.remove('on'); l.style.flexGrow = ''; }); }
+    function parar() {
+      var c = cx.parentNode; if (!c) return;
+      v.pause(); v.removeAttribute('src'); v.load(); c.removeChild(cx); c.classList.remove('tocando'); atual = null;
+      if (c.tagName === 'LI') recolher(c.parentNode);
+    }
+    function rolar(y) {
+      y = Math.max(0, Math.round(y)); if (window.GE && GE.lenis) GE.lenis.scrollTo(y, { duration: .9 }); else window.scrollTo({ top: y, behavior: REDUCED ? 'instant' : 'smooth' });
+    }
+    function tocar(a, sozinho, teclado) {
+      var c = casa(a), ul = c.tagName === 'LI' ? c.parentNode : null, antes = cx.parentNode, ulAntes = antes && antes.tagName === 'LI' ? antes.parentNode : null;
+      if (antes) antes.classList.remove('tocando');
+      if (ulAntes && ulAntes !== ul) {   /* a outra edição volta ao tamanho normal sem mexer no que está na tela */
+        var t0 = c.getBoundingClientRect().top; raiz.style.overflowAnchor = 'none'; ulAntes.classList.add('seco'); recolher(ulAntes);
+        var dif = c.getBoundingClientRect().top - t0; if (dif) { var y = window.pageYOffset + dif; if (window.GE && GE.lenis) GE.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo({ top: y, behavior: 'instant' }); }
+        requestAnimationFrame(function () { ulAntes.classList.remove('seco'); raiz.style.overflowAnchor = ''; });
+      }
+      atual = a; erro.hidden = true; erro.querySelector('a').href = a.href;
+      v.setAttribute('aria-label', a.dataset.nome); v.poster = a.dataset.capa; c.appendChild(cx); c.classList.add('tocando');
+      v.src = a.dataset.video; var r = v.play(); if (r) r.catch(function () {});
+      var alt = c.offsetHeight;
+      if (ul) {
+        Array.prototype.forEach.call(ul.children, function (l) { if (l !== c) { l.classList.remove('on'); l.style.flexGrow = ''; } });
+        ul.classList.add('ativa'); c.classList.add('on'); alt = crescer(c);
+        if (empilha() || REDUCED) atualizar(); else setTimeout(atualizar, 620);
+      }
+      if (!sozinho) {
+        if (teclado) v.focus({ preventScroll: true });
+        var cel = ul && empilha(), alvo = cel ? ul : c, q = alvo.getBoundingClientRect(), topo = (ul && !cel ? ul.getBoundingClientRect().top : q.top) + window.pageYOffset; if (cel) alt = c.offsetHeight;
+        rolar(topo - Math.max(84, (window.innerHeight - alt) / 2 + 24));   /* no meio da tela, sem ficar embaixo do menu */
+      }
+      rodarPrevia();
+    }
+    as.forEach(function (a) {
+      a.addEventListener('click', function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
-        ev.preventDefault(); dono = k;
-        var g = k.dataset.grupo; fila = g === 'after' ? [k] : as.filter(function (o) { return o.dataset.grupo === g; });
-        d.showModal(); d.focus(); if (window.GE && GE.lenis) GE.lenis.stop();
-        document.dispatchEvent(new Event('ge-tv')); tocar(fila.indexOf(k));
+        ev.preventDefault(); if (atual && casa(atual) === casa(a)) { v.play(); return; } tocar(a, false, ev.detail === 0);
       });
     });
-    a.addEventListener('click', function () { if (n > 0) tocar(n - 1); });
-    p.addEventListener('click', function () { if (n < fila.length - 1) tocar(n + 1); });
-    v.addEventListener('ended', function () { if (n < fila.length - 1) tocar(n + 1); });
-    v.addEventListener('error', function () { if (v.getAttribute('src')) e.hidden = false; });
-    d.querySelector('.tv-x').addEventListener('click', function () { d.close(); });
-    d.addEventListener('click', function (ev) { if (ev.target === d || ev.target.className === 'tv-in' || ev.target.className === 'tv-v') d.close(); });
-    d.addEventListener('close', function () {
-      if (d.open) return;   /* o aviso de fechamento chega atrasado: outro vídeo já pode ter aberto */
-      v.pause(); v.removeAttribute('src'); v.load(); if (window.GE && GE.lenis) GE.lenis.start();
-      if (dono) dono.focus({ preventScroll: true }); document.dispatchEvent(new Event('ge-tv'));
+    /* acabou: na edição, começa o próximo; no aftermovie, volta a prévia */
+    v.addEventListener('ended', function () {
+      if (cheia() || !atual) return;
+      var c = casa(atual), prox = c.tagName === 'LI' && c.nextElementSibling;
+      if (prox) tocar(prox.querySelector('a[data-video]'), true); else if (c.tagName !== 'LI') { parar(); rodarPrevia(); }
     });
-  })();
-  /* aftermovie: o clipe sem som só carrega quando a seção chega perto e para quando ela sai da tela ou o tocador abre */
-  (function () {
-    var v = document.querySelector('video[data-previa]'); if (!v || !('IntersectionObserver' in window)) return;
-    var perto = false; v.muted = true; v.defaultMuted = true;
-    var ajustar = function () {
-      if (perto && !document.querySelector('dialog.tv[open]')) { if (!v.src) v.src = v.dataset.previa; var r = v.play(); if (r) r.catch(function () {}); } else v.pause();
-    };
-    v.addEventListener('playing', function () { v.classList.add('on'); });
-    new IntersectionObserver(function (es) { perto = es[es.length - 1].isIntersecting; ajustar(); }, { rootMargin: '25% 0px' }).observe(v.parentNode);
-    document.addEventListener('ge-tv', ajustar);
+    v.addEventListener('error', function () { if (v.getAttribute('src')) erro.hidden = false; });
+    if ('IntersectionObserver' in window) {
+      /* saiu da tela: pausa, para o som não ficar tocando sozinho */
+      new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting && cx.parentNode && !cheia()) v.pause(); }).observe(cx);
+      if (previa) {
+        previa.muted = true; previa.defaultMuted = true; previa.addEventListener('playing', function () { previa.classList.add('on'); });
+        new IntersectionObserver(function (es) { pertoPrevia = es[es.length - 1].isIntersecting; rodarPrevia(); }, { rootMargin: '25% 0px' }).observe(document.querySelector('.af-q'));
+      }
+    }
+    var lg = window.innerWidth; window.addEventListener('resize', function () { if (window.innerWidth === lg) return; lg = window.innerWidth; var l = document.querySelector('.vd-l li.on'); if (l) crescer(l); });
   })();
 
   /* ---------- animações ---------- */

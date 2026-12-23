@@ -66,7 +66,7 @@ window.GE_CONTEUDO = {
     ]
   },
 
-  /* Aftermovie em destaque, logo depois de "O que é". "previa" é o clipe curto, sem som, que roda na página; "video" abre em tela cheia, com som.
+  /* Aftermovie em destaque, logo depois de "O que é". "previa" é o clipe curto, sem som, que roda na página; "video" toca no mesmo lugar, com som, quando a pessoa aperta o play.
      "link" é a publicação original: usada no PDF e se o vídeo não carregar. Para esconder a seção, apague o bloco. */
   aftermovie: {
     titulo: "Aftermovie <em>oficial</em>",
