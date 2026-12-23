@@ -648,7 +648,9 @@
     layout: function (c) {
       var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetTop + nav.offsetHeight : 0;
       var x0 = Math.max(g, P.naTela(Math.max(0, b[0]), 0)[0]), x1 = Math.min(P.vw - g, P.naTela(Math.min(1, b[2]), 0)[0]);
-      encaixar(c.view.querySelector('[data-tit]'), x0, x1, nh + Math.max(10, P.vh * .025), P.naTela(0, b[3])[1] - Math.max(12, P.vh * .028));
+      var t = c.view.querySelector('[data-tit]'), y0 = nh + Math.max(10, P.vh * .025);
+      encaixar(t, x0, x1, y0, P.naTela(0, b[3])[1] - Math.max(12, P.vh * .028));
+      if (c.frente && P.nome === 'larga') t.style.top = y0 + Math.max(0, parseFloat(t.style.top) - y0) * .55 + 'px';   /* Itatiaia no computador: título no meio do céu */
       c.e.A.mult = c.el.classList.contains('noite') ? 0 : .5;
       c.e.A.rec = c.cfg.semMascara ? 0 : 1;   /* cena em que o terreno não separa bem do céu (neblina): o título fica sempre inteiro por cima */
     }

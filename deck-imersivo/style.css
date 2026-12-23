@@ -988,3 +988,8 @@ html.leve #conceito .fl-over{padding-top:calc(var(--svh)*64)}
 /* cachoeira: palavras que vão do branco ao amarelo com a rolagem */
 .lx-g .ac{font-style:normal;transition:color .35s linear}
 .lx-g .ac.on,html.static .lx-g .ac,html.print .lx-g .ac{color:var(--orange)}
+/* Itatiaia no computador: título em duas linhas, com 2/3 do tamanho máximo que caberia no céu */
+@media(min-width:820px) and (min-aspect-ratio:1/1){
+  [data-palco=itatiaia] .cx-tit{font-size:clamp(44px,calc(46px + 2.85vw),112px)}
+  [data-palco=itatiaia] .st-type em{display:block}
+}
