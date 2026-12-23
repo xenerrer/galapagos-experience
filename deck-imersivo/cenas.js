@@ -127,43 +127,43 @@ window.GE_CENAS = {
     "z": 0.3,
     "larga": {
       "w": 2720,
-      "h": 1530,
+      "h": 1813,
       "foco": [
-        0.75,
-        0.55
+        0.5,
+        0.47
       ],
       "fuga": [
-        0.75,
-        0.55
+        0.58,
+        0.42
       ],
       "ceu": [
         0.03,
         0,
+        0.48,
+        0.43
+      ],
+      "brilho": 0.742,
+      "mini": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAABwBgCdASogABUAPrVOn0snJCKhsBgIAOAWiWgAsR7aZb8lA36yUO5+4Xop2t/Uv0q7XxzWr0mVoGT5t8AA/NdXdp+nZILJg+9z1b3Hgil80TOWJvxlPNDcNBmNI1Nf45oj1pWPSKR+Qf13rEaV0T9+Mp/cKopnrEIlKh/ZRicNMw4S1mImW6mZhxW/xGzWrQuP7ZT2XkJLlkzz9pghUZQt/sZhdOIMpmQbJ2CrrhhAeBxfWscsxU62y9ug2nH2HcH6mPy2ehkr+DmYcIrtVM+AzO+pca9vn9msvx2G9M/J/JvLCtTLf/a4TVjX9GUTHPseZOxo2NbK1ZJ7/x9YUzXhEYqvfsW+QAA="
+    },
+    "alta": {
+      "w": 1300,
+      "h": 2200,
+      "foco": [
         0.5,
         0.4
       ],
-      "brilho": 0.742,
-      "mini": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAQBQCdASogABIAPrVOokwnJCMiKAqo4BaJQBYjepBZ/WNW8qmU1C3fYMiUcOblnCMAAP7vxLSiwPWTXoezw3NqLzRO4NDheHcTnRvv84exs/v3+N8eY/tcEpiDq9BGZp2prY4zqZG2mXXk/UTwqa0tD2lNgkfHik4NglB6enJDA08PFrMpz1jT6j0vQnNu0MwPVpmCUpOVyE6uhtDgnyGVSDXHo8UoSVA3O5YtOI4bgyIsTaIUKt4AAAA="
-    },
-    "alta": {
-      "w": 800,
-      "h": 1530,
-      "foco": [
-        0.5,
-        0.42
-      ],
       "fuga": [
-        0.6,
+        0.5,
         0.55
       ],
       "ceu": [
-        0.0,
+        0,
         0,
         1,
-        0.27
+        0.3
       ],
       "brilho": 0.742,
-      "mini": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBQCdASoRACAAPrVMn0snJCKhsBgIAOAWiWIAnTMhhSH8zDVeHWtTZnP5BBOZhasB9AAA/sU9gim7Y1XXhEvofyb975ZWIFuiFKGQye3WeoXveohY2W5QsHplJpCeff6r+96fsyEcJKQaB/IpyoM5CCW3ZC/nUc8UaDzsZjYl1TrilaumaqjxoOyHBjL0KwqKcy4Ry/rbwlGQUyUkXee1081j6MrxDOkoXy6fD1SYcvAA"
+      "mini": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAABQBQCdASoTACAAPrVQoEynJKMiKAqo4BaJQBad040XUiNycztk72ceiTVdI6NQ4A8kr1AA/vfoW/MO7vTNZRsWbdpg1m6Mg/J9j+wHI61hX8Rt2GzsX7JQBMWUxsgpwamxy62VquhijvTUqkh6JmTEfhnklgzdyZDACAEiE8YHzqxzKX4UrX+usDCsHmFi2PriezPkijtSJ0QmFZDSIRtXsUl0HF4cAyWwjuvKrU79uN4rX+gfLVSkD2Kaqoo18BhQpmAjAKs3AAAA"
     },
     "semMascara": true
   },

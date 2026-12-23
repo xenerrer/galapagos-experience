@@ -205,7 +205,6 @@ window.GE_CONTEUDO = {
     comentarios: [
       { u: "liviakoeler", t: "a experiência mais transformadora da minha vida, obrigada por isso" },
       { u: "felippegoncalves", t: "Nunca comprei da marca, esse conteúdo me convenceu! Parabéns por vender com verdade!" },
-      { u: "thata_falcao", t: "Que tudooo" },
       { u: "_leticiafonseca_", t: "vocês conseguiram transformar uma simples viagem em uma experiência transformadora pra todos que estavam lá! obrigada por tudo!" },
       { u: "gabrielacortez__", t: "Pelo amor de deus eu tô com FOMO dessa experiência!!!!" },
       { u: "_adrianacotrim", t: "Que vídeo gostoso" },
@@ -213,27 +212,23 @@ window.GE_CONTEUDO = {
       { u: "_eduardofortes", t: "Galapagos, vcs são foda. Conseguem transformar um vídeo em um sentimento, vontade de desbravar novos horizontes. Surreal. Bora viver" },
       { u: "lecopenna", t: "Silêncio! minha novela preferida começou ..." },
       { u: "eduardadelboccio", t: "Acompanhei tudo por aqui no instagram. Que energia incrível! Estou apaixonada pela marca e por toda essa aventura!" },
-      { u: "b.lunelli", t: "Maravilhosos" },
       { u: "victorbenecke", t: "Realmente essa expedição não chegou ao fim, ela ainda vive e reverbera muita coisa aqui dentro! Obrigado por isso família" },
       { u: "estellafirmino", t: "Amei essa trip. Abre aí p os clientes, Galápagos" },
       { u: "transitinerante", t: "Arrepiadooooo q isssoooo" },
       { u: "carolsmvm", t: "Um sonho: ser patrocinada por uma marca como a @galapagos.outdoor pra fazer um trekking. E sim, a Chapada é simplesmente incrível!!! O vídeo conseguiu trazer um pouco do sentimento." },
       { u: "dcrocomo", t: "Totalmente influenciada! Quero muito viver isso!" },
-      { u: "beladuartt", t: "Já tô doida pra ver hahah" },
       { u: "livia_loregian", t: "Eu preciso viver issoooo que trabalho lindo. Deus abençoe vocês sempre" },
-      { u: "angericktravel", t: "Fizemos e vivemos o vale do pati com as roupas técnicas da @galapagos.outdoor também. Incrível demais né não?" },
       { u: "marinaviabone", t: "aaaaaaa quero assistir tudo" },
       { u: "milena_moraes_", t: "Sedenta para viver uma experiência dessa hein. Vale do Pati entrou no meu radar" },
       { u: "thaycarrilio", t: "Que incrível esse vídeo. E nem tô falando de edição. Quem vive a natureza, sente a essência dessa expedição." },
       { u: "___raw", t: "aff queria taí" },
       { u: "annaceciliasanches", t: "Juntaram toooodos q eu sigo e tacaram na trilha, se postaram é pq ta td bem ufa meu entretenimento ta a salvo" },
       { u: "nataliacastro_fotografa", t: "Meu deus que delícia de role" },
-      { u: "caroltavaresfer", t: "Ceis levaram a Giovana, num creio kkkkkk ela sobreviveu? Passa bem?" },
       { u: "alexejuliaventuras", t: "Que vibe incrivel" },
       { u: "mauriciothomsen", t: "Que experiência épica!! o vídeo ficou sensacional kkkk" },
       { u: "eubiancasenra", t: "ahhhh que demais! Quero na próxima rs" },
       { u: "thaisfingerm", t: "quando sai mais??" },
-      { u: "_naara.s", t: "Kdkskskskskskskskks amei. Nossa até me bateu vontade agora" },
+      { u: "_naara.s", t: "amei. Nossa até me bateu vontade agora" },
       { u: "mayarasenisefotografia", t: "Que vontade de viver tudo isso!" },
       { u: "jpeg.mundo", t: "Que vídeo gostoso de assistir" },
       { u: "daniellecota_", t: "Quero tanto viver esse momento, deve ser mágico" },
@@ -397,8 +392,9 @@ window.GE_CONTEUDO = {
     link: ""
   },
 
-  rodape: "Galapagos Experience · Edição 5 anos · Material confidencial",
+  rodape: "Galapagos Experience · Edição 5 anos",
 
-  /* Crédito obrigatório das fotos do Itatiaia (licença Creative Commons). Se trocar essas fotos, atualize aqui. */
+  /* Crédito obrigatório das fotos do Itatiaia (licença Creative Commons) e do mapa. Fica na página /creditos/, com um link pequeno no rodapé.
+     Se trocar essas fotos, atualize aqui. */
   creditos: "Fotos do Parque Nacional do Itatiaia via Wikimedia Commons: Marcio Metello, Henriquelb e Gilcimar Soares Liberato (CC BY-SA 4.0); KarlaFPaiva e Henrique Boney (CC BY-SA 3.0). Mapa 3D: imagens de satélite Esri, Maxar, Earthstar Geographics; relevo Mapzen / AWS Terrain Tiles; MapLibre GL JS."
 };

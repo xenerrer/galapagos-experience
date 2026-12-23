@@ -130,12 +130,12 @@
     var m = C.marca, c = C.capa, par = m.parceira && m.parceira.logo;
     return '<header class="stage capa" id="topo" data-palco="capa" style="--viagem:' + (LEVE ? 1.5 : 1.8) + '"><div class="st-pin">' +
       palcoBase('capa', ' fetchpriority="high"') + '<div class="capa-luz" aria-hidden="true"></div>' +
-      '<div class="capa-ceu"><div class="capa-marcas"><p class="capa-kicker">' + c.kicker + '</p>' +
+      '<div class="capa-ceu"><div class="capa-marcas">' +
         '<div class="capa-logos' + (par ? '' : ' so') + '"><img class="logo-ge" src="' + attr(m.logo) + '" alt="Galapagos Experience">' +
           (par ? '<span class="plus" aria-hidden="true">+</span><img class="logo-par" src="' + attr(m.parceira.logo) + '" alt="' + attr(m.parceira.nome) + '">' : '') +
         '</div></div></div>' +
       '<img class="st-frente" src="' + attr(GE_u(CENAS.capa.img + (ALTA && CENAS.capa.alta ? '-m' : '') + '-f.webp')) + '" alt="" decoding="async" aria-hidden="true"><div class="capa-luz2" aria-hidden="true"></div>' +   /* recorte da serra, por cima dos logos: eles descem atrás dela */
-      '<div class="capa-base"><h1>' + c.titulo + '</h1><span class="pill">' + c.data + '</span>' +
+      '<div class="capa-base"><p class="capa-kicker">' + c.kicker + '</p><h1>' + c.titulo + '</h1><span class="pill">' + c.data + '</span>' +
         '<a class="hint" href="#o-que-e" aria-label="' + attr(c.rolagem) + '"><i></i></a></div>' +
     '</div></header>';
   }
@@ -515,7 +515,7 @@
     var s = C.contato;
     return cenaCeu('contato', 'contato', s.titulo, { fica: true, viagem: 1.1, cls: 'fim-cena', extra:
         '<div class="cx-cta"><p>' + s.texto + '</p>' + (s.link ? '<a class="btn" href="' + attr(s.link) + '">' + s.botao + '</a>' : '') + '</div>' }) +
-      '<footer class="foot-sec"><div class="foot wrap"><img src="' + attr(C.marca.logoGalapagos) + '" alt="Galapagos"><span>' + C.rodape + '</span>' + (C.creditos ? '<small class="cred">' + C.creditos + '</small>' : '') + '</div></footer>';
+      '<footer class="foot-sec"><div class="foot wrap"><img src="' + attr(C.marca.logoGalapagos) + '" alt="Galapagos"><span>' + C.rodape + '</span>' + (C.creditos ? '<a class="cred" href="' + BASE + 'creditos/">Créditos</a>' : '') + '</div></footer>';
   }
 
   /* ---------- montar ---------- */
@@ -636,7 +636,7 @@
     layout: function (c) {
       var P = c.palco, b = P.V.ceu, g = gutPx(), nav = document.querySelector('.nav'), nh = ANIM && nav ? nav.offsetTop + nav.offsetHeight : 0;
       /* título menor, no meio da tela e no meio do céu (entre o menu e a crista) */
-      var t = c.view.querySelector('.tr-tit'), y0 = nh + Math.max(12, P.vh * .025), yb = P.naTela(0, b[3])[1] - Math.max(12, P.vh * .02);
+      var t = c.view.querySelector('.tr-tit'), corte = Math.max(0, -c.view.offsetTop), y0 = corte + nh + Math.max(12, P.vh * .025), yb = P.naTela(0, b[3])[1] - Math.max(12, P.vh * .02);
       encaixar(t, g, P.vw - g, y0, yb);
       t.style.top = (y0 + Math.max(0, parseFloat(t.style.top) - y0) * .45) + 'px';
       c.e.A.mult = .5;
@@ -726,7 +726,7 @@
     if (window.pageYOffset > window.innerHeight * .4) return;
     if (LEVE) { nascer(c.pin.querySelector('.capa-marcas'), c, .58, .15); gsap.from(c.pin.querySelectorAll('.capa-base > *'), { autoAlpha: 0, duration: .8, stagger: .1, delay: .9 }); return; }
     gsap.timeline({ delay: .1 })
-      .from(c.pin.querySelectorAll('.capa-kicker, .capa-logos > *'), { autoAlpha: 0, y: 22, duration: .9, ease: 'power3.out', stagger: .09 }, .05)
+      .from(c.pin.querySelectorAll('.capa-logos > *'), { autoAlpha: 0, y: 22, duration: .9, ease: 'power3.out', stagger: .09 }, .05)
       .from(c.pin.querySelectorAll('.capa-base > *'), { autoAlpha: 0, y: 18, duration: .8, ease: 'power3.out', stagger: .09 }, .5);
   };
   COREO.capa.linha = function (c, tl, D) {
@@ -778,11 +778,18 @@
     var topo = t.offsetTop, filho = t.firstElementChild, y = c.palco.naTela(0, ate)[1] - topo - (c.co === COREO.capa && filho ? filho.offsetTop : 0);
     gsap.fromTo(t, { y: Math.max(60, y) }, { y: 0, duration: 1.7, delay: espera || 0, ease: 'power3.out', clearProps: 'transform' });
   }
+  var SOBE = { trilha: 90, agora: 46, ed1: 40, contato: 46 };   /* px */
   if (LEVE) {
     cenas.forEach(function (c) {
       if (c.id !== 'itatiaia') return;
       var t = c.view.querySelector('[data-tit]'); t.style.visibility = 'hidden';
       aoVer(c.view, .5, function () { t.style.visibility = ''; nascer(t, c, .6, 0); });
+    });
+    /* a foto sobe devagar por trás do título quando a cena chega (a sobra fica embaixo, fora da vista) */
+    cenas.forEach(function (c) {
+      if (!SOBE[c.id]) return;
+      c.plate.classList.add('folga'); gsap.set(c.plate, { y: 0 });
+      aoVer(c.el.querySelector('.st-type') || c.view, .1, function () { gsap.to(c.plate, { y: -SOBE[c.id], duration: 2, ease: 'power3.out' }); });
     });
     gsap.utils.toArray('.pilha .fl-card').forEach(function (e, i) {
       var giro = [-1, .9, -.6][i % 3]; gsap.set(e, { opacity: 0, y: 70, rotation: giro * 5 });
@@ -1102,10 +1109,26 @@
     gsap.fromTo(img, { yPercent: -sp * 50 }, { yPercent: sp * 50, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
+  /* celular: cada bloco sobe e aparece uma única vez, por tempo, assim que começa a entrar na tela (nada é movido durante a rolagem).
+     O que já passou da tela aparece pronto, para nunca sobrar um vazio ao voltar. */
+  function chegar(el) {
+    if (!('IntersectionObserver' in window) || el.getBoundingClientRect().top < window.innerHeight * .9) return;
+    var g = el.matches('.stat, .plano-list li, .parc-list li, .mo') ? Array.prototype.indexOf.call(el.parentNode.children, el) % 2 : 0;
+    var fim = parseFloat(getComputedStyle(el).opacity); el.style.opacity = 0;
+    var io = new IntersectionObserver(function (es) {
+      var en = es[es.length - 1], passou = en.boundingClientRect.bottom < 0;
+      if (!en.isIntersecting && !passou) return;
+      io.disconnect();
+      if (passou) { el.style.opacity = ''; return; }
+      gsap.fromTo(el, { y: 34, opacity: 0 }, { y: 0, opacity: fim, duration: .8, delay: g * .09, ease: 'power3.out', clearProps: 'transform,opacity' });
+    }, { rootMargin: '0px 0px -5% 0px' });
+    io.observe(el);
+  }
+
   /* entradas */
   var DO_FUNDO = '.opp-card, .stat, .plano-list li, .parc-list li, .cota, .quote, .ter-nums > div';   /* estes chegam "de longe", crescendo */
   gsap.utils.toArray('[data-rv]').forEach(function (el) {
-    if (LEVE) return;   /* celular: o conteúdo já está no lugar; aparecer bloco a bloco parecia piscar */
+    if (LEVE) { chegar(el); return; }
     var z = el.matches(DO_FUNDO), i = z ? Array.prototype.indexOf.call(el.parentNode.children, el) % 4 : 0;
     gsap.from(el, { y: z ? 54 : 36, scale: z ? .82 : 1, opacity: 0, duration: z ? 1.05 : .9, delay: i * .07, ease: 'power3.out', transformOrigin: '50% 70%', clearProps: 'transform,opacity', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
@@ -1114,18 +1137,21 @@
   gsap.utils.toArray('.num').forEach(function (el) {
     var to = parseFloat(el.dataset.to), d = parseInt(el.dataset.d, 10) || 0, v = el.querySelector('.v');
     var o = { v: 0 }, tw = null;
-    if (LEVE) { v.textContent = fmt(to, d); return; }   /* celular: o número já aparece no valor final */
+    if (LEVE) { el.style.display = 'inline-block'; el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + 'px'; }   /* celular: guarda a largura final, para nada andar enquanto o número conta */
     v.textContent = fmt(0, d);
     finais.push(function () { if (tw) tw.kill(); o.v = to; v.textContent = fmt(to, d); });
-    ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () {
-      tw = gsap.to(o, { v: to, duration: 1.8, ease: 'power2.out', onUpdate: function () { v.textContent = fmt(o.v, d); } });
-    } });
+    var contar = function () { tw = gsap.to(o, { v: to, duration: LEVE ? 1.6 : 1.8, ease: 'power2.out', onUpdate: function () { v.textContent = fmt(o.v, d); } }); };
+    if (LEVE) aoVer(el, .6, contar); else ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: contar });
   });
 
   /* barra de audiência */
   gsap.utils.toArray('.aud-bar span').forEach(function (s) {
     var w = s.dataset.w;
-    if (LEVE) { s.style.width = w + '%'; return; }
+    if (LEVE) {
+      s.style.width = w + '%'; gsap.set(s, { clipPath: 'inset(0 100% 0 0)' });
+      aoVer(s.parentElement, .6, function () { gsap.to(s, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, delay: s.className === 'm' ? .25 : 0, ease: 'power3.out', clearProps: 'clipPath' }); });
+      return;
+    }
     gsap.fromTo(s, { width: '0%' }, { width: w + '%', duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: s.parentElement, start: 'top 85%', once: true } });
     finais.push(function () { gsap.killTweensOf(s); s.style.width = w + '%'; });
   });
