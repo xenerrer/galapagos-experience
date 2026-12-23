@@ -1027,11 +1027,12 @@ html.anim .stage+.after.sobe{margin-top:0}
 @media(max-width:899px){
   .af-q{width:min(100%,calc(var(--svh)*82*9/16));margin-inline:auto}
 }
-/* celular: as capas passam para o lado, com o dedo */
+/* celular: todas as capas à vista, sem arrastar (4 = duas por linha; 5 = duas em cima e três embaixo) */
 @media(max-width:700px){
-  .vd-l,.vd-l.n4,.vd-l.n5{display:flex;gap:10px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .vd-l::-webkit-scrollbar{display:none}
-  .vd-l li{flex:0 0 min(56vw,250px);scroll-snap-align:start}
+  .vd-l{gap:10px}
+  .vd-l.n4{grid-template-columns:1fr 1fr}
+  .vd-l.n5{grid-template-columns:repeat(6,1fr)}
+  .vd-l.n5 li{grid-column:span 2}.vd-l.n5 li:nth-child(-n+2){grid-column:span 3}
 }
 /* tocador em tela cheia */
 .tv{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--teal-3);color:var(--cream);outline:none;overscroll-behavior:contain}
