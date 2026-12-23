@@ -33,7 +33,7 @@ window.GE_CONTEUDO = {
     capitulos: [
       { rotulo: "O projeto", alvo: "#o-que-e" },
       { rotulo: "Edições", alvo: "#edicao-1" },
-      { rotulo: "Itatiaia 2027", alvo: "#edicao-2027" },
+      { rotulo: "Edição 2027", alvo: "#edicao-2027" },
       { rotulo: "Plano", alvo: "#plano" }
     ]
   },
