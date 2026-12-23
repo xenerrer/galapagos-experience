@@ -173,7 +173,7 @@
     return abertura +
       /* entrar na mata: a câmera avança para a cachoeira e o texto passa por cima dela, sem caixas */
       (resto.length ? flui('mata', '', '', resto.map(function (b) {
-        return '<div class="lx' + (b.textos ? ' com' : '') + '"><p class="lx-g" data-rv>' + b.forte + (b.leve ? ' <span>' + b.leve + '</span>' : '') + '</p>' +
+        return '<div class="lx' + (b.textos ? ' com' : '') + '"><p class="lx-g" data-rv>' + b.forte.split(/\s+/).map(function (p) { return '<i class="ac">' + p + '</i>'; }).join(' ') + (b.leve ? ' <span>' + b.leve + '</span>' : '') + '</p>' +
           (b.textos ? '<div class="lx-t" data-rv>' + paras(b.textos) + '</div>' : '') + '</div>';
       }).join(''), 'lx-over') : '');
   }
@@ -909,6 +909,17 @@
   /* a serra da seção seguinte sobe em dois planos */
   if (!LEVE) gsap.utils.toArray('.rise .rb').forEach(function (p) {
     gsap.fromTo(p, { yPercent: 38 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: p.closest('.sec'), start: 'top bottom', end: 'top 35%', scrub: true } });
+  });
+
+  /* cachoeira: a parte forte de cada frase vai do branco ao amarelo, palavra por palavra, conforme a rolagem (e volta ao subir).
+     Só a cor muda, nada se move: por isso pode seguir a rolagem também no celular. */
+  gsap.utils.toArray('.lx-g').forEach(function (p) {
+    var ws = gsap.utils.toArray(p.querySelectorAll('.ac')), n = 0; if (!ws.length) return;
+    var acender = function (self) {
+      var k = Math.round(self.progress * ws.length); if (k === n) return; n = k;
+      ws.forEach(function (w, i) { w.classList.toggle('on', i < k); });
+    };
+    ScrollTrigger.create({ trigger: p, start: 'top 74%', end: function () { return 'bottom ' + (ws.length > 5 ? 60 : 56) + '%'; }, onUpdate: acender, onRefresh: acender });
   });
 
   /* texto "O offline virou o novo luxo": a foto do pôr do sol continua ao fundo, escurecida, e as palavras acendem com a rolagem */
