@@ -576,7 +576,7 @@
      e o iPhone deixa o próximo começar com som. Nas edições, a capa escolhida cresce e as outras ficam ao lado (no celular, embaixo). */
   (function () {
     var as = Array.prototype.slice.call(document.querySelectorAll('a[data-video]')); if (!as.length || PRINT) return;
-    var cx = document.createElement('div'), atual = null, previa = document.querySelector('video[data-previa]'), pertoPrevia = false; cx.className = 'toc';
+    var cx = document.createElement('div'), atual = null, previa = document.querySelector('video[data-previa]'), pertoPrevia = false, visto = false; cx.className = 'toc';
     cx.innerHTML = '<video controls playsinline preload="metadata"></video><p class="toc-e" hidden>O vídeo não carregou. <a target="_blank" rel="noopener">Assistir no Instagram</a></p>';
     var v = cx.querySelector('video'), erro = cx.querySelector('.toc-e'), raiz = document.documentElement;
     var casa = function (a) { return a.classList.contains('af-b') ? document.querySelector('.af-q') : a.parentNode; };
@@ -611,7 +611,7 @@
         var dif = c.getBoundingClientRect().top - t0; if (dif) { var y = window.pageYOffset + dif; if (window.GE && GE.lenis) GE.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo({ top: y, behavior: 'instant' }); }
         requestAnimationFrame(function () { ulAntes.classList.remove('seco'); raiz.style.overflowAnchor = ''; });
       }
-      atual = a; erro.hidden = true; erro.querySelector('a').href = a.href;
+      atual = a; visto = false; erro.hidden = true; erro.querySelector('a').href = a.href;
       v.setAttribute('aria-label', a.dataset.nome); v.poster = a.dataset.capa; c.appendChild(cx); c.classList.add('tocando');
       v.src = a.dataset.video; var r = v.play(); if (r) r.catch(function () {});
       var alt = c.offsetHeight;
@@ -642,7 +642,9 @@
     v.addEventListener('error', function () { if (v.getAttribute('src')) erro.hidden = false; });
     if ('IntersectionObserver' in window) {
       /* saiu da tela: pausa, para o som não ficar tocando sozinho */
-      new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting && cx.parentNode && !cheia()) v.pause(); }).observe(cx);
+      new IntersectionObserver(function (es) {
+        if (es[es.length - 1].isIntersecting) visto = true; else if (visto && cx.parentNode && !cheia()) v.pause();   /* só depois de ter aparecido: o play pode vir antes de a rolagem chegar no vídeo */
+      }).observe(cx);
       if (previa) {
         previa.muted = true; previa.defaultMuted = true; previa.addEventListener('playing', function () { previa.classList.add('on'); });
         new IntersectionObserver(function (es) { pertoPrevia = es[es.length - 1].isIntersecting; rodarPrevia(); }, { rootMargin: '25% 0px' }).observe(document.querySelector('.af-q'));
