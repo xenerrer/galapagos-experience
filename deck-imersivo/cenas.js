@@ -278,7 +278,7 @@ window.GE_CENAS = {
       "h": 2133,
       "foco": [
         0.5,
-        0.55
+        0.38
       ],
       "fuga": [
         0.5,
@@ -288,7 +288,7 @@ window.GE_CENAS = {
         0.03,
         0,
         0.97,
-        0.33
+        0.362
       ],
       "brilho": 0.799,
       "mini": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAACQBgCdASogABUAPrVOokwnJCMiKAqo4BaJZACdMyS6HZAR6IcCMA7Qiwq5hdxlf52hMrr4fW+ze2UvkOWgAP73Q1gy6Bos7o6+gZLjgMYrdqU2xmOix1vSFyYD9P71r+rD32KQV0zP85u2loa77uoIRiuelp3dVtsZBU68TYRZW9iszPC9ohSxne95k9gEFTHoCbkBVAxGtDQ/P0QHQMH+MxNt8zvhHd2pjjDYT9QRnnDXecmNUbWOfaMdij5b/zemCH70ajcWUqeDXsXIdS2GcZ8ySLiKsosI3MQ4iboSiHhSgbMCZb6g7UjbMKkoBE21V8kparjiPERk8DjhP0JSzETEzArVyAA=",
